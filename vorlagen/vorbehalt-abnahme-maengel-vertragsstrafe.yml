@@ -1,0 +1,66 @@
+titel: Vorbehalt bei der Abnahme
+untertitel: Musterschreiben für Mängel und Vertragsstrafe
+kurzform: vorbehalt-abnahme-maengel-vertragsstrafe
+typ: Musterschreiben
+stand: 2026-12-01
+dateien: [docx, pdf]
+einleitung: "Mit diesem Musterschreiben erklären Sie als Auftraggeber bei der Abnahme, dass Sie sich wegen bekannter Mängel und wegen einer vereinbarten Vertragsstrafe Ihre Rechte vorbehalten. Das Schreiben gehört zur Abnahme: Übergeben Sie es im Abnahmetermin oder fügen Sie es dem Abnahmeprotokoll bei. Ersetzen Sie die Platzhalter in eckigen Klammern, streichen Sie Absätze, die nicht passen, und gehen Sie vor dem Termin die Prüfliste durch."
+
+brief:
+  betreff: "Abnahme unter Vorbehalt bekannter Mängel und der Vertragsstrafe – Bauvorhaben [Bezeichnung], [Leistung]"
+  anrede: Sehr geehrte Damen und Herren,
+  absaetze:
+    - "zwischen uns besteht der Vertrag vom [Datum] über [Leistung, z. B. die Fliesenarbeiten im Erdgeschoss]. [Zutreffendes wählen: In den Vertrag ist die VOB/B einbezogen. / Für den Vertrag gelten die Vorschriften des Bürgerlichen Gesetzbuchs.]"
+    - "Die Abnahme Ihrer Leistung findet am [Datum] statt. Dieses Schreiben gehört zu meiner Abnahmeerklärung. Ich übergebe es Ihnen im Abnahmetermin und füge es dem Abnahmeprotokoll bei."
+    - "Bei der Abnahme sind mir die Mängel bekannt, die in der Anlage 1 aufgeführt sind, zum Beispiel: [Mangel 1: Ort und Beschreibung, z. B. Bad, Fuge am Wannenrand offen, Foto 3] und [Mangel 2: Ort und Beschreibung, z. B. Flur, Fliese vor der Wohnungstür hohl klingend, Foto 7]."
+    - "Wegen dieser Mängel behalte ich mir ausdrücklich alle meine Rechte vor. Das gilt insbesondere für die Beseitigung der Mängel und für die weiteren Rechte, die das Gesetz bei Mängeln vorsieht."
+    - "Ich behalte mir außerdem alle Rechte wegen Mängeln vor, die mir heute noch nicht bekannt sind."
+    - "[Absatz nur verwenden, wenn der Vertrag eine Vertragsstrafe vorsieht:] Im Vertrag ist in [Fundstelle, z. B. § 5 Absatz 2] eine Vertragsstrafe für [Verstoß, z. B. die verspätete Fertigstellung] vereinbart. Ich behalte mir die Vertragsstrafe bei der Annahme Ihrer Leistung ausdrücklich vor. Ob und in welcher Höhe sie verwirkt ist, bleibt der weiteren Prüfung vorbehalten."
+    - "Mit der Abnahme und meiner Unterschrift unter das Protokoll verzichte ich nicht auf die hier vorbehaltenen Rechte."
+    - "[Optional:] Bitte teilen Sie mir bis zum [Datum] schriftlich mit, wann Sie die Mängel aus der Anlage 1 beseitigen werden."
+    - "Bitte bestätigen Sie den Empfang dieses Schreibens auf der beigefügten Kopie. Für Rückfragen erreichen Sie mich unter [Telefon] oder [E-Mail]."
+  gruss: Mit freundlichen Grüßen
+  anlagen:
+    - Anlage 1 – Mängelliste mit Ort, Beschreibung und Fotonummer
+    - Fotos der Mängel mit Datum
+    - Kopie dieses Schreibens zur Empfangsbestätigung
+
+tabelle:
+  titel: Vor dem Abnahmetermin prüfen
+  spalten: ["Nr.", Prüfpunkt, erledigt]
+  breiten: [1, 12, 2]
+  zeilen:
+    - ["1", "Die Vertragsgrundlage ist geklärt: Vertrag nach dem Bürgerlichen Gesetzbuch oder Vertrag mit einbezogener VOB/B.", ""]
+    - ["2", "Der Vertrag ist daraufhin gelesen, ob er eine Vertragsstrafe, eine eigene Abnahmeregelung oder eine Frist für Vorbehalte enthält.", ""]
+    - ["3", "Der Termin der Abnahme steht fest, und das Schreiben ist für diesen Tag vorbereitet.", ""]
+    - ["4", "Alle Mängel, die Sie kennen, sind einzeln aufgeschrieben, mit Ort und Beschreibung.", ""]
+    - ["5", "Auch Mängel aus früheren Begehungen, die noch nicht beseitigt sind, stehen in der Mängelliste.", ""]
+    - ["6", "Zu jedem Mangel gibt es ein Foto mit Datum, und die Fotonummer steht in der Liste.", ""]
+    - ["7", "Auch Punkte, bei denen Sie nur Zweifel haben, sind in die Liste aufgenommen.", ""]
+    - ["8", "Die Vorbehalte sind ausdrücklich formuliert, und die Mängel stehen einzeln in der Liste.", ""]
+    - ["9", "Der Vorbehalt der Vertragsstrafe steht im Schreiben, wenn der Vertrag eine Vertragsstrafe vorsieht.", ""]
+    - ["10", "Absätze, die nicht passen, sind gestrichen; alle Platzhalter sind ersetzt.", ""]
+    - ["11", "Das Schreiben ist unterschrieben und in doppelter Ausfertigung vorhanden.", ""]
+    - ["12", "Der Vorbehalt steht zusätzlich im Abnahmeprotokoll, bevor Sie dieses unterschreiben.", ""]
+    - ["13", "Das Protokoll sagt eindeutig, ob die Abnahme erklärt oder verweigert wird.", ""]
+    - ["14", "Das Schreiben ist der Person übergeben, die für den Auftragnehmer an der Abnahme teilnimmt; die Übergabe ist im Protokoll vermerkt.", ""]
+    - ["15", "Der Empfang ist auf Ihrer Kopie bestätigt, oder eine Zeugin oder ein Zeuge hat die Übergabe beobachtet.", ""]
+    - ["16", "Eine Kopie des Schreibens, die Mängelliste und die Fotos liegen in Ihrer Bauakte.", ""]
+    - ["17", "Das Datum für die Beseitigung der Mängel ist als Wiedervorlage notiert.", ""]
+    - ["18", "Bei hohen Beträgen, schweren Mängeln oder Streit ist eine anwaltliche Prüfung vor dem Termin erwogen.", ""]
+  leerzeilen: 2
+
+hinweise:
+  - "Platzhalter in eckigen Klammern durch eigene Angaben ersetzen. Absätze, die nicht zutreffen, ersatzlos streichen. Wer allein Auftraggeber ist, schreibt „ich“, mehrere Auftraggeber schreiben „wir“."
+  - "Der Vorbehalt muss bei der Abnahme erklärt werden. Ein Brief, der erst nach dem Termin eintrifft, kommt dafür in der Regel zu spät. Für die Vertragsstrafe kann der Vertrag einen späteren Zeitpunkt festlegen. Lesen Sie deshalb Ihren Vertrag."
+  - "Tragen Sie die Vorbehalte auch in das Abnahmeprotokoll ein, bevor Sie unterschreiben. Bei einer förmlichen Abnahme nach der VOB/B gehören sie in die gemeinsame Niederschrift."
+  - "Führen Sie die Mängel einzeln auf. Je genauer die Mängelliste, desto klarer ist, wofür Sie sich Rechte vorbehalten."
+  - "Der Zusatz „unter Vorbehalt“ ersetzt keine Verweigerung der Abnahme. Bei schweren Mängeln kann die Verweigerung der bessere Weg sein. Das klärt ein Rechtsanwalt oder ein Sachverständiger im Einzelfall."
+  - "Die Unterschrift unter ein Protokoll ist keine Anerkennung der Vertragsstrafe. Sie bestätigt, dass Sie den Inhalt zur Kenntnis genommen haben."
+  - "Das Muster bereitet keine Kündigung, keine Anfechtung und keine Klage vor. Dafür braucht es einen Rechtsanwalt."
+  - "Dieses Muster ist keine Rechtsberatung. Bei hohen Beträgen, schweren Mängeln oder Streit sollte ein Rechtsanwalt das Schreiben vor dem Abnahmetermin prüfen."
+
+quellen:
+  - "§ 640 Abs. 3 BGB und § 341 Abs. 3 BGB, Gesetzestext nach dejure.org, abgerufen am 01.12.2026"
+  - "§ 12 Abs. 4 Nr. 1 VOB/B, Wiedergabe bei Haufe, abgerufen am 01.12.2026"
+  - "Verbraucherzentrale: Handwerker – Was bei einem Auftrag zu beachten ist, Stand 03.02.2026"
