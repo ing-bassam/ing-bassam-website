@@ -72,7 +72,7 @@ Ein typisiertes Beispiel: Ein Auftraggeber hat eine Bauleistung für einen feste
 
 ## Was das Urteil nicht sagt
 
-Das Urteil betrifft einen bestimmten Vertrag. Die Revision hatte das Berufungsgericht zugelassen (Rn. 5), und der Bundesgerichtshof hat sie zurückgewiesen (Rn. 6). Der Streit um die 94.778,24 Euro ist damit entschieden. Das Verfahren über die Mehrkosten wegen der verlängerten Zuschlagsfrist war nicht Gegenstand (Rn. 3). Die Vertragsauslegung war Sache des Berufungsgerichts; der Senat prüfte sie nur auf Rechtsfehler (Rn. 15) und hielt sie für möglich (Rn. 16). Offen ließ der Senat, ob die Parteien auf die Schriftform einer Kündigung verzichten können (Rn. 18). Zur Höhe sagte er nur, dass der vom Berufungsgericht für gerechtfertigt gehaltene Betrag revisionsrechtlich keinen Bedenken begegnet; die Revision griff die Höhe im Übrigen nicht an (Rn. 21).
+Das Urteil betrifft einen bestimmten Vertrag. Die Revision hatte das Berufungsgericht zugelassen (Rn. 5), und der Bundesgerichtshof hat sie zurückgewiesen (Rn. 6). Das Verfahren über die Mehrkosten wegen der verlängerten Zuschlagsfrist war nicht Gegenstand (Rn. 3). Die Vertragsauslegung war Sache des Berufungsgerichts; der Senat prüfte sie nur auf Rechtsfehler (Rn. 15) und hielt sie für möglich (Rn. 16). Offen ließ der Senat, ob die Parteien auf die Schriftform einer Kündigung verzichten können (Rn. 18). Zur Höhe sagte er nur, dass der vom Berufungsgericht für gerechtfertigt gehaltene Betrag revisionsrechtlich keinen Bedenken begegnet; die Revision griff die Höhe im Übrigen nicht an (Rn. 21).
 
 Das Urteil stammt von 2018. Der Senat wandte das Bürgerliche Gesetzbuch in der bis zum 31. Dezember 2017 geltenden Fassung an (Rn. 7) und verglich § 8 Nr. 1 Abs. 2 VOB/B (2002) mit § 649 Satz 2 BGB (Rn. 19). Heute regelt § 648 BGB das Kündigungsrecht des Bestellers. Auch dort kann der Unternehmer die vereinbarte Vergütung verlangen, muss sich aber ersparte Aufwendungen und anderweitigen Erwerb anrechnen lassen.[^2] Ob die heute vereinbarte Fassung der VOB/B in § 8 gleich lautet, wurde für diesen Beitrag nicht verglichen.
 
@@ -90,9 +90,9 @@ Das Berufungsgericht nahm eine stillschweigende, teilweise Aufhebung des Vertrag
 
 Im entschiedenen Fall ja. Der Firma stand die vereinbarte Vergütung zu, sie musste sich aber ersparte Kosten sowie Erwerb aus anderweitiger Verwendung ihres Betriebs anrechnen lassen (Rn. 21). Zum Erwerb gehört auch, was sie böswillig nicht erwirbt (Rn. 21).
 
-**Ist der Streit endgültig entschieden?**
+**Wie endete das Verfahren vor dem Bundesgerichtshof?**
 
-Der Bundesgerichtshof hat die Revision des Auftraggebers zurückgewiesen (Rn. 6). Der Streit um die 94.778,24 Euro war damit entschieden. Das Verfahren über die Mehrkosten wegen der verlängerten Zuschlagsfrist lief getrennt (Rn. 3).
+Der Bundesgerichtshof hat die Revision des Auftraggebers zurückgewiesen (Rn. 6). Das Verfahren über die Mehrkosten wegen der verlängerten Zuschlagsfrist lief getrennt (Rn. 3).
 
 ## Hinweis
 
