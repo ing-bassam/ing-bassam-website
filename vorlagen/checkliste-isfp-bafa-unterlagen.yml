@@ -72,8 +72,8 @@ abschnitte:
         ja_nein: true
       - text: "Angebote für die geplanten Maßnahmen liegen vor."
         ja_nein: true
-      - text: "Sie haben noch keinen Auftrag erteilt und keinen Vertrag ohne Förderbedingung unterschrieben."
-        hinweis: "Wer vor dem Antrag beauftragt, kann die Förderung verlieren. Fragen Sie vorher beim Berater oder beim BAFA nach."
+      - text: "Sie haben keinen Vertrag ohne Förderbedingung unterschrieben und mit den Arbeiten noch nicht begonnen."
+        hinweis: "Wer vor dem Antrag mit den Arbeiten beginnt, kann die Förderung verlieren. Fragen Sie vorher beim Berater oder beim BAFA nach."
         ja_nein: true
       - text: "Sie haben geprüft, ob die aktuellen Förderbedingungen zu Ihrem Gebäude passen."
         ja_nein: true
