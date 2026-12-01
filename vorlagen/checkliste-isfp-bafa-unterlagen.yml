@@ -1,0 +1,104 @@
+titel: Checkliste Unterlagen für iSFP und BAFA-Antrag
+untertitel: "Was Sie für Sanierungsfahrplan und Förderantrag sammeln"
+kurzform: checkliste-isfp-bafa-unterlagen
+typ: Checkliste
+stand: 2026-12-01
+dateien: [pdf]
+einleitung: "Diese Checkliste hilft Ihnen, Unterlagen und Angaben für den individuellen Sanierungsfahrplan (iSFP) und für einen späteren Förderantrag beim BAFA zusammenzutragen. Sie geht vom Gebäude über Pläne und Verbrauch bis zum Antrag und den Nachweisen. Was Ihr Energieberater im Einzelfall braucht, fragen Sie vor dem ersten Termin bei ihm nach."
+kopffelder:
+  - Gebäude und Anschrift
+  - Baujahr laut Unterlagen
+  - Anzahl der Wohneinheiten
+  - Name des Energieberaters
+  - Datum des ersten Beratungstermins
+abschnitte:
+  - titel: Gebäude und Eigentum
+    bewertung: false
+    punkte:
+      - text: "Ein Nachweis über das Eigentum liegt bereit, zum Beispiel ein aktueller Grundbuchauszug."
+        hinweis: "Wer nicht Eigentümer ist, klärt vorab, ob die Eigentümer zustimmen."
+        ja_nein: true
+      - text: "Das Baujahr des Gebäudes ist anhand der Baugenehmigung oder anderer Unterlagen belegt."
+        ja_nein: true
+      - text: "Es ist klar, wie viele Wohneinheiten das Gebäude hat."
+        ja_nein: true
+  - titel: Pläne und Baubeschreibung
+    bewertung: false
+    punkte:
+      - text: "Grundrisse, Schnitte und Ansichten des Gebäudes liegen vor."
+        hinweis: "Fehlen Pläne, kann der Berater das Gebäude vor Ort aufmessen; das kostet in der Regel mehr Zeit."
+        ja_nein: true
+      - text: "Die Baugenehmigung und eine Baubeschreibung liegen vor, soweit vorhanden."
+        ja_nein: true
+      - text: "Genehmigungen für spätere Anbauten, Dachausbauten oder Umbauten sind gesammelt."
+        ja_nein: true
+      - text: "Der Energieausweis liegt vor, falls einer ausgestellt wurde."
+        ja_nein: true
+  - titel: Verbrauch und Haustechnik
+    bewertung: false
+    punkte:
+      - text: "Heizkostenabrechnungen oder Zählerstände der letzten Jahre liegen vor."
+        hinweis: "Der Berater nutzt Verbrauchswerte, um zu sehen, wie das Gebäude im Alltag abschneidet."
+        ja_nein: true
+      - text: "Strom- und Gasrechnungen oder Rechnungen für Heizöl und Pellets liegen vor."
+        ja_nein: true
+      - text: "Die Art der Heizung ist festgehalten."
+        auswahl: [Gas, Öl, Fernwärme, andere, unbekannt]
+        hinweis: "Das Typenschild am Heizkessel nennt Hersteller und Baujahr."
+      - text: "Das Baujahr der Heizung ist notiert."
+        ja_nein: true
+      - text: "Rechnungen und Datenblätter früherer Modernisierungen liegen vor, etwa zu Fenstern, Dach, Dämmung oder Heizung."
+        hinweis: "Notieren Sie zu jeder Maßnahme das Jahr, auch wenn Sie keine Rechnung mehr haben."
+        ja_nein: true
+  - titel: Ihre Wünsche und Ihr Budget
+    bewertung: false
+    punkte:
+      - text: "Sie haben aufgeschrieben, was Sie am Gebäude stört, zum Beispiel kalte Räume, Zugluft oder hohe Kosten."
+        ja_nein: true
+      - text: "Gewünschte Raumtemperaturen und Zeiten, in denen Sie zu Hause sind, sind notiert."
+        hinweis: "Dieses Nutzungsverhalten fließt in die Planung des Beraters ein."
+        ja_nein: true
+      - text: "Sie haben überlegt, wie viel Geld Sie für Sanierungen einsetzen können."
+        ja_nein: true
+      - text: "Sie wissen, ob Sie in den nächsten Jahren Maßnahmen umsetzen wollen oder zunächst nur einen Überblick suchen."
+        ja_nein: true
+  - titel: Berater und Förderantrag
+    bewertung: false
+    punkte:
+      - text: "Ein Energieeffizienz-Experte aus der offiziellen Expertenliste ist ausgewählt."
+        hinweis: "Die Liste führt die Deutsche Energie-Agentur (dena); sie ist frei zugänglich."
+        ja_nein: true
+      - text: "Sie wissen, wer den Antrag stellt, und eine nötige Vollmacht ist geklärt."
+        ja_nein: true
+      - text: "Angebote für die geplanten Maßnahmen liegen vor."
+        ja_nein: true
+      - text: "Sie haben keinen Vertrag ohne Förderbedingung unterschrieben und mit den Arbeiten noch nicht begonnen."
+        hinweis: "Wer vor dem Antrag mit den Arbeiten beginnt, kann die Förderung verlieren. Fragen Sie vorher beim Berater oder beim BAFA nach."
+        ja_nein: true
+      - text: "Sie haben geprüft, ob die aktuellen Förderbedingungen zu Ihrem Gebäude passen."
+        ja_nein: true
+  - titel: Nachweise für Boni und nach dem Bau
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: "Der fertige Sanierungsfahrplan liegt vor, falls Sie den iSFP-Bonus nutzen wollen."
+        ja_nein: true
+      - text: "Für einen Einkommensbonus liegen die nötigen Steuerbescheide bereit."
+        hinweis: "Welche Nachweise je Bonus gelten, steht in der Förderbeschreibung des Bundes."
+        ja_nein: true
+      - text: "Eine Meldebescheinigung und ein Grundbuchauszug sind besorgt, wo ein Bonus sie verlangt."
+        ja_nein: true
+      - text: "Rechnungen und Zahlungsbelege werden ab dem ersten Auftrag gesammelt."
+        hinweis: "Für den Verwendungsnachweis brauchen Sie Rechnungen und den Nachweis, dass Sie bezahlt haben, zum Beispiel Kontoauszüge."
+        ja_nein: true
+auswertung:
+  - "Fehlen Unterlagen, fragen Sie Ihren Energieberater, ob er sie braucht oder anders beschaffen kann."
+  - "Bei offenen Fragen zur Förderung wenden Sie sich vor jeder Beauftragung an das BAFA oder einen Energieeffizienz-Experten."
+hinweise:
+  - "Die Förderbedingungen ändern sich. Prüfen Sie vor dem Antrag die aktuellen Angaben des BAFA."
+  - "Diese Checkliste gibt den fachlichen Kenntnisstand zum Stand-Datum wieder. Sie ist keine Rechtsberatung und ersetzt keine Beratung im Einzelfall."
+quellen:
+  - "Verbraucherzentrale: Individueller Sanierungsfahrplan, Stand der Seite 28.10.2025"
+  - "Förderdatenbank des Bundes: Bundesförderung für effiziente Gebäude – Einzelmaßnahmen, abgerufen am 01.12.2026"
+  - "BAFA: Einzelmaßnahmen an der Gebäudehülle, abgerufen am 01.12.2026"
+  - "dena: Energieeffizienz-Expertenliste, Informationen für private Bauherren"
