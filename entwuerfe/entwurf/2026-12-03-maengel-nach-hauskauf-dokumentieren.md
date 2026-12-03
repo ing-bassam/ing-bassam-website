@@ -64,7 +64,7 @@ Ursache und Alter eines Mangels nach dem Hauskauf lassen sich nicht an einem ein
 
 Für das Alter eines Mangels liefern bestimmte Spuren Anhaltspunkte. Mehrere Ränder an einem Wasserfleck deuten darauf hin, dass die Stelle mehrfach nass und wieder trocken wurde. Weiße Salzausblühungen, tiefer Rost, morsches Holz oder dunkler Bewuchs entstehen nicht über Nacht. Auch Anstrichschichten, die über einem Schaden liegen, Staub in einem offenen Hohlraum oder eine ältere Reparaturstelle erzählen etwas über die Zeitfolge. Fotografieren Sie diese Merkmale gezielt, auch wenn sie unscheinbar wirken.
 
-Verlässliche Altersangaben liefern solche Spuren nur als Zeitraum, nie als Datum. Ein Sachverständiger kann nach Untersuchung mitunter sagen, ein Schaden sei länger als einige Wochen entstanden und könne deshalb schon zur Zeit der Übergabe bestanden haben. Das Ergebnis bleibt eine fachliche Einordnung mit Unsicherheit. Wer bei einem Mangel nach dem Hauskauf auf den Monat genaue Aussagen erwartet, wird enttäuscht. Umso wichtiger sind die belegbaren Fixpunkte: der Tag der Übergabe, der Tag der Entdeckung und alles, was dazwischen dokumentiert ist.
+Verlässliche Altersangaben liefern solche Spuren nur als Zeitraum, nie als Datum. Ein Sachverständiger kann nach Untersuchung mitunter sagen, ein Schaden bestehe seit mehr als einigen Wochen und könne deshalb schon zur Zeit der Übergabe bestanden haben. Das Ergebnis bleibt eine fachliche Einordnung mit Unsicherheit. Wer bei einem Mangel nach dem Hauskauf auf den Monat genaue Aussagen erwartet, wird enttäuscht. Umso wichtiger sind die belegbaren Fixpunkte: der Tag der Übergabe, der Tag der Entdeckung und alles, was dazwischen dokumentiert ist.
 
 Frische Befunde sind vergänglich, ältere bleiben erhalten. Eine nasse Stelle trocknet, ein Geruch verfliegt, loses Material fällt ab, und Sie reinigen aus Gewohnheit. Halten Sie deshalb gerade das Flüchtige zuerst fest. Fotografieren Sie auch, was auf den ersten Blick nichts mit dem Mangel zu tun hat: die Umgebung, benachbarte Räume, die Außenseite derselben Wand, Dachrinnen, Fallrohre und Geländeanschlüsse. Ob dort eine Ursache liegt, entscheidet später der Fachmann.
 
@@ -150,7 +150,7 @@ Ein Sachverständiger kann das Alter eines Mangels nach Untersuchung in der Rege
 
 **Was unterscheidet ein Privatgutachten vom selbständigen Beweisverfahren?**
 
-Ein Privatgutachten beauftragen Sie selbst, und der Sachverständige arbeitet für Sie. Im selbständigen Beweisverfahren beauftragt das Gericht den Sachverständigen, nachdem eine Partei die Begutachtung beantragt hat.[^4] Die Zustellung des Antrags hemmt die Verjährung.[^5] Welches Vorgehen für Ihren Fall in Betracht kommt, klärt ein Rechtsanwalt.
+Ein Privatgutachten beauftragen Sie selbst, und der Sachverständige arbeitet für Sie. Im selbständigen Beweisverfahren beantragt eine Partei die schriftliche Begutachtung durch einen Sachverständigen.[^4] Die Zustellung des Antrags hemmt die Verjährung.[^5] Welches Vorgehen für Ihren Fall in Betracht kommt, klärt ein Rechtsanwalt.
 
 **Muss ich den Verkäufer sofort über einen Mangel nach dem Hauskauf informieren?**
 
