@@ -10,7 +10,6 @@ export const UI = {
   de: {
     titel_seite: "Kaufbegutachtung – Preise und Leistungen | BIB",
     oeffnen: "Ihre Preisübersicht wird geöffnet …",
-    eyebrow: "Preisübersicht",
     titel: "Kaufbegutachtung:",
     titel_akzent: "Preise und Leistungen",
     unterzeile: "Sie wählen Ihre Leistungen und sehen sofort den Gesamtpreis. Verbindlich wird er mit unserem Angebot.",
@@ -120,7 +119,6 @@ export const UI = {
   en: {
     titel_seite: "Pre-purchase inspection – prices and services | BIB",
     oeffnen: "Opening your price overview …",
-    eyebrow: "Price overview",
     titel: "Pre-purchase inspection:",
     titel_akzent: "prices and services",
     unterzeile: "Choose your services and see the total price straight away. It becomes binding with our quote.",
