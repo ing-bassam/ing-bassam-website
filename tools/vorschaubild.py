@@ -23,7 +23,7 @@ def main() -> None:
     bild = Image.new("RGB", (b, h), INK)
     z = ImageDraw.Draw(bild)
     fira = lambda g: ImageFont.truetype(str(SCHRIFTEN / "FiraSans-300.ttf"), g)  # noqa: E731
-    titel = lambda g: ImageFont.truetype(str(SCHRIFTEN / "SpaceGrotesk-600.ttf"), g)  # noqa: E731
+    titel = lambda g: ImageFont.truetype(str(SCHRIFTEN / "FiraSans-600.ttf"), g)  # noqa: E731
     text = lambda g: ImageFont.truetype(str(SCHRIFTEN / "Inter-400.ttf"), g)  # noqa: E731
 
     # Wort-Bild-Marke wie im Kopf der Website
