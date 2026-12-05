@@ -63,20 +63,20 @@ function quelle(q) {
   return el("p", { class: "quelle" }, `${t().quelle}: `, titel);
 }
 
-function abschnitt(id, nummer, titel, text, ...inhalt) {
+function abschnitt(id, titel, text, ...inhalt) {
   return el("section", { class: "angebot-abschnitt", id, "aria-labelledby": `${id}-titel` },
-    el("h2", { class: "schritt-titel", id: `${id}-titel` }, el("span", { class: "schritt-nr", "aria-hidden": "true" }, nummer), titel),
+    el("h2", { class: "schritt-titel", id: `${id}-titel` }, titel),
     text ? el("p", { class: "schritt-text", text }) : null,
     ...inhalt);
 }
 
 /** Abschnitt, der zugeklappt startet: Die Seite bleibt übersichtlich, der Inhalt ist einen Klick entfernt. */
-function klappAbschnitt(id, nummer, titel, text, ...inhalt) {
+function klappAbschnitt(id, titel, text, ...inhalt) {
   return el("details", {
     class: "angebot-abschnitt klapp", id, open: zustand.offen.has(id),
     ontoggle: (ereignis) => { if (ereignis.target.open) zustand.offen.add(id); else zustand.offen.delete(id); },
   },
-    el("summary", {}, el("h2", { class: "schritt-titel", id: `${id}-titel` }, el("span", { class: "schritt-nr", "aria-hidden": "true" }, nummer), titel)),
+    el("summary", {}, el("h2", { class: "schritt-titel", id: `${id}-titel` }, titel)),
     text ? el("p", { class: "schritt-text", text }) : null,
     ...inhalt);
 }
@@ -240,7 +240,7 @@ function preisBauen() {
     el("a", { class: "btn btn-primary", href: "#senden", text: t().zur_auswahl }),
     r.ansage);
 
-  return abschnitt("preis", "01", t().preis_titel, t().preis_text,
+  return abschnitt("preis", t().preis_titel, t().preis_text,
     el("div", { class: "preis-raster" }, el("div", { class: "preis-auswahl" }, grundpaket, zuschlaege, extras), summe));
 }
 
@@ -255,7 +255,7 @@ function objektBauen() {
     zustand.alleHinweise = !zustand.alleHinweise;
     aktualisieren();
   });
-  return klappAbschnitt("objekt", "02", t().objekt_titel, t().objekt_text,
+  return klappAbschnitt("objekt", t().objekt_titel, t().objekt_text,
     el("div", { class: "zeile" },
       zahlFeld({ id: "baujahr", label: t().baujahr, min: 1800, max: 2030, step: 1, inputmode: "numeric" }),
       auswahlFeld("heizung", t().heizung, daten.eingaben.heizung),
@@ -273,7 +273,7 @@ function objektBauen() {
 function unterlagenBauen() {
   r.fortschrittText = el("p", { class: "fortschritt-text" });
   r.unterlagen = el("div", { class: "unterlagen-gruppen" });
-  return klappAbschnitt("unterlagen", "03", t().unterlagen_titel, t().unterlagen_text,
+  return klappAbschnitt("unterlagen", t().unterlagen_titel, t().unterlagen_text,
     r.fortschrittText,
     r.unterlagen);
 }
@@ -291,7 +291,7 @@ function ablaufBauen() {
       wann ? el("span", { class: "s-wann", text: wann }) : null,
       el("span", { class: "s-text", text: x.d }));
   }));
-  return abschnitt("ablauf", "04", t().ablauf_titel, "", liste);
+  return abschnitt("ablauf", t().ablauf_titel, "", liste);
 }
 
 function sendenBauen() {
@@ -321,7 +321,7 @@ function sendenBauen() {
       r.mailText.select();
     }
   });
-  return abschnitt("senden", "05", t().senden_titel, t().senden_text,
+  return abschnitt("senden", t().senden_titel, t().senden_text,
     el("div", { class: "senden-felder" },
       textfeld("adresse", t().feld_adresse),
       textfeld("termin", t().feld_termin, t().feld_termin_hilfe),
