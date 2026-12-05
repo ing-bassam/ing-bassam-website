@@ -70,7 +70,7 @@ p{margin:0;}
   background:
     repeating-linear-gradient(90deg, var(--ink-line-2) 0 1px, transparent 1px 96px) top left / 100% 7px no-repeat,
     repeating-linear-gradient(180deg, var(--ink-line-2) 0 1px, transparent 1px 96px) top left / 7px 100% no-repeat;}
-.eyebrow{display:inline-block; margin-bottom:20px; font-family:var(--font-plan); font-size:.8125rem; font-weight:400; letter-spacing:.04em; color:var(--on-ink-3);}
+.eyebrow{display:inline-block; margin-bottom:20px; font-family:var(--font-body); font-size:.8125rem; font-weight:400; color:var(--on-ink-3);}
 .hero h1{font-size:clamp(1.875rem, 4.3vw, 3.25rem); line-height:1.05; letter-spacing:-.025em; color:#fff; max-width:18ch;}
 .hero h1 .accent{color:inherit;}
 .hero-lead{max-width:52ch; margin-top:22px; font-size:clamp(1rem, 1.3vw, 1.125rem); line-height:1.65; color:var(--on-ink-2);}
@@ -449,7 +449,7 @@ dl.parameter dd{margin:0; font-weight:500; color:var(--text);}
 .nutzen-liste li{display:grid; gap:4px; align-content:start; padding:14px 0 0; border-top:1px solid var(--ink-line-2);}
 .nutzen-liste b{font-family:var(--font-display); font-weight:600; font-size:1.0625rem; color:#fff;}
 .nutzen-liste span{font-size:.9375rem; line-height:1.5; color:var(--on-ink-2);}
-.nutzen-liste small{font-family:var(--font-plan); font-size:.75rem; letter-spacing:.04em; color:var(--on-ink-3);}
+.nutzen-liste small{font-family:var(--font-body); font-size:.75rem; color:var(--on-ink-3);}
 .vertrauen-satz{max-width:62ch; margin-top:22px; padding-left:16px; border-left:1px solid var(--ink-line-2); font-size:1rem; line-height:1.6; color:var(--on-ink);}
 
 .kauf-anker{display:block; height:0; scroll-margin-top:16px;}
@@ -517,7 +517,7 @@ details.hinweis > summary{min-height:56px; padding-block:10px;}
 .unterlagen-liste{margin:0; padding:0; list-style:none;}
 .unterlagen-liste li{display:grid; gap:2px; padding:8px 0; border-bottom:1px solid var(--line); color:var(--text);}
 .unterlagen-liste small{font-size:.875rem; color:var(--text-3);}
-.ablauf .wann{display:inline-block; margin:0 6px; font-family:var(--font-plan); font-size:.8125rem; color:var(--text-3);}
+.ablauf .wann{display:inline-block; margin:0 6px; font-family:var(--font-body); font-size:.8125rem; color:var(--text-3);}
 .liste-haken, .liste-grenzen{margin:0; padding:0; list-style:none; display:grid; gap:8px;}
 .liste-haken li, .liste-grenzen li{position:relative; padding-left:28px; color:var(--text-2); line-height:1.55;}
 .liste-haken li::before{content:""; position:absolute; left:2px; top:.45em; width:12px; height:7px; border-left:2px solid var(--ok); border-bottom:2px solid var(--ok); transform:rotate(-45deg);}
