@@ -42,7 +42,7 @@ Regeln:
 
 ## 3. Schrift und Abstände
 
-Schriften bleiben (Inter, Space Grotesk, Fira Sans für das Logo, Systemschrift mit fester Breite für Beschriftungen). Geändert werden Größen, Zeilenlängen und Abstände für kleine Bildschirme.
+Schriften bleiben (Inter für Text, Fira Sans für Überschriften und das Logo). Geändert werden Größen, Zeilenlängen und Abstände für kleine Bildschirme.
 
 | Element | bisher | neu |
 |---|---|---|
