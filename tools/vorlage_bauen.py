@@ -311,7 +311,7 @@ def _schriften_registrieren() -> None:
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     for name, datei in (("Inter", "Inter-400.ttf"), ("Inter-SemiBold", "Inter-600.ttf"),
-                        ("SpaceGrotesk", "SpaceGrotesk-600.ttf"), ("FiraSans-Light", "FiraSans-300.ttf")):
+                        ("FiraSans-SemiBold", "FiraSans-600.ttf"), ("FiraSans-Light", "FiraSans-300.ttf")):
         if name not in pdfmetrics.getRegisteredFontNames():
             pdfmetrics.registerFont(TTFont(name, str(SCHRIFTEN / datei)))
     # <b> in Absätzen soll die halbfette Inter verwenden
@@ -337,7 +337,7 @@ def pdf_bauen(d: dict, ziel: Path, ausfuellbar: bool) -> Path:
     stand = datum_deutsch(str(d["stand"]))
     fuss = f"{FIRMA_KURZ} · {WEBSITE} · Stand {stand}"
 
-    st_titel = ParagraphStyle("t", fontName="SpaceGrotesk", fontSize=19, leading=23,
+    st_titel = ParagraphStyle("t", fontName="FiraSans-SemiBold", fontSize=19, leading=23,
                               textColor=farbe(INK_TEXT), spaceAfter=2)
     st_unter = ParagraphStyle("u", fontName="Inter", fontSize=10.5, leading=14, textColor=farbe(TEXT_2),
                               spaceAfter=8)
@@ -345,7 +345,7 @@ def pdf_bauen(d: dict, ziel: Path, ausfuellbar: bool) -> Path:
                              alignment=TA_LEFT)
     st_hinweis = ParagraphStyle("h", parent=st_text, fontSize=8.2, leading=11, textColor=farbe(TEXT_2))
     st_klein = ParagraphStyle("k", parent=st_text, fontSize=7.8, leading=10.5, textColor=farbe(TEXT_2))
-    st_h2 = ParagraphStyle("h2", fontName="SpaceGrotesk", fontSize=12, leading=15,
+    st_h2 = ParagraphStyle("h2", fontName="FiraSans-SemiBold", fontSize=12, leading=15,
                            textColor=farbe(INK_TEXT), spaceBefore=10, spaceAfter=4)
 
     breite = seite[0] - 2 * rand
@@ -555,7 +555,7 @@ def pdf_bauen(d: dict, ziel: Path, ausfuellbar: bool) -> Path:
         canv.saveState()
         # Wasserzeichen: dezent, diagonal, hinter dem Text
         canv.setFillColor(colors.Color(0.06, 0.1, 0.16, alpha=0.06))
-        canv.setFont("SpaceGrotesk", 60 if not quer else 70)
+        canv.setFont("FiraSans-SemiBold", 60 if not quer else 70)
         canv.translate(seite[0] / 2, seite[1] / 2)
         canv.rotate(35)
         canv.drawCentredString(0, 0, WEBSITE)

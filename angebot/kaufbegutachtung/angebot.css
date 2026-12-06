@@ -10,7 +10,7 @@
 .angebot-status .meldung p + p{margin-top:8px;}
 
 /* Sprachumschalter im Kopf */
-.sprache-knopf{display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--ink-line-2); border-radius:var(--radius-sm); background:transparent; color:var(--on-ink-2); font-family:var(--font-plan); font-size:.8125rem; letter-spacing:.04em; cursor:pointer;}
+.sprache-knopf{display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--ink-line-2); border-radius:var(--radius-sm); background:transparent; color:var(--on-ink-2); font-family:var(--font-body); font-size:.8125rem; cursor:pointer;}
 .sprache-knopf:hover{border-color:rgba(255,255,255,.45); color:#fff;}
 
 /* ------------------------------------------------------------ Kopf */
@@ -21,7 +21,7 @@
 /* Sprungziele („Zum Inhalt springen“, „Angebot anfordern“) erhalten den Fokus für Tastatur und Screenreader, ohne Rahmen */
 #inhalt:focus, .angebot-abschnitt:focus{outline:none;}
 .objektwahl{margin-top:28px; border:0; padding:0; min-width:0;}
-.objektwahl legend{margin-bottom:10px; font-family:var(--font-plan); font-size:.8125rem; letter-spacing:.04em; color:var(--on-ink-3);}
+.objektwahl legend{margin-bottom:10px; font-family:var(--font-body); font-size:.8125rem; color:var(--on-ink-3);}
 .umschalter{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:560px; border:1px solid var(--ink-line-2);}
 .umschalter label{position:relative; display:grid; row-gap:2px; padding:14px 16px; color:var(--on-ink); cursor:pointer; transition:background-color var(--dur) var(--ease);}
 .umschalter label + label{border-left:1px solid var(--ink-line-2);}
@@ -43,11 +43,10 @@
 .angebot-abschnitt{min-width:0; padding-block:clamp(26px, 4vw, 44px); border-bottom:1px solid var(--line-strong);}
 .angebot-abschnitt:last-child{border-bottom:0;}
 .angebot-abschnitt .schritt-titel{align-items:baseline; gap:14px; margin-bottom:18px; font-size:clamp(1.25rem, 2.2vw, 1.5rem);}
-.angebot-abschnitt .schritt-nr{display:inline; width:auto; height:auto; border-radius:0; background:none; color:var(--text-3); font-family:var(--font-plan); font-size:.8125rem; font-weight:400; letter-spacing:.04em;}
 .angebot-abschnitt .schritt-text{margin:0 0 22px;}
 .angebot-abschnitt h3{font-size:1.0625rem; margin:0 0 10px;}
 .hilfe-text{margin:0 0 16px; font-size:.9375rem; color:var(--text-2); max-width:68ch;}
-.klein-titel{font-family:var(--font-plan); font-size:.8125rem; letter-spacing:.04em; color:var(--text-3); margin-bottom:8px;}
+.klein-titel{font-family:var(--font-body); font-size:.8125rem; color:var(--text-3); margin-bottom:8px;}
 .angebot-abschnitt .block > label{font-size:1rem;}
 .angebot-abschnitt .fehler{font-size:.875rem;}
 .angebot-abschnitt .optional, .angebot-abschnitt .hilfe{font-size:.875rem;}
@@ -56,7 +55,7 @@
 .klapp{padding-block:0;}
 .klapp > summary{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding-block:clamp(20px, 3vw, 28px); list-style:none; cursor:pointer;}
 .klapp > summary::-webkit-details-marker{display:none;}
-.klapp > summary::after{content:"+"; font-family:var(--font-plan); font-size:1.125rem; line-height:1; color:var(--text-3);}
+.klapp > summary::after{content:"+"; font-family:var(--font-body); font-size:1.125rem; line-height:1; color:var(--text-3);}
 .klapp[open] > summary::after{content:"–";}
 .klapp > summary:hover .schritt-titel{color:var(--accent-hover);}
 .klapp > summary:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px;}
@@ -82,7 +81,7 @@
 /* Grenzen der Grundleistung: zugeklappt als letzte Zeile der Leistungsliste */
 .grenzen > summary{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); list-style:none; cursor:pointer; font-size:.9375rem; font-weight:600; line-height:1.5; color:var(--text);}
 .grenzen > summary::-webkit-details-marker{display:none;}
-.grenzen > summary::after{content:"+"; font-family:var(--font-plan); font-size:1.125rem; line-height:1; color:var(--text-3);}
+.grenzen > summary::after{content:"+"; font-family:var(--font-body); font-size:1.125rem; line-height:1; color:var(--text-3);}
 .grenzen[open] > summary::after{content:"–";}
 .grenzen > summary:hover{color:var(--accent-hover);}
 .grenzen > summary:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px;}
@@ -95,14 +94,14 @@
 .zuschlag-text{margin-top:2px; font-size:.875rem; color:var(--text-2);}
 .zuschlag-fuss{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; margin-top:6px;}
 .zuschlag-fuss .haken{padding:6px 0; font-size:.9375rem;}
-.status-chip{font-family:var(--font-plan); font-size:.75rem; color:var(--text-3);}
+.status-chip{font-family:var(--font-body); font-size:.75rem; color:var(--text-3);}
 .zuschlag[data-aktiv="true"] .status-chip{color:var(--accent-hover);}
 .zuschlag[data-aktiv="false"] .posten-preis{color:var(--text-3);}
 
 /* Extras: Zeilen statt Karten */
 .extras h3{padding-bottom:12px; margin-bottom:0; border-bottom:1px solid var(--line-strong);}
 /* Gruppen der Extras: kleine Zwischenzeile in Planschrift, keine eigene Überschriftenstufe im Bild */
-.angebot-abschnitt .extras-gruppe{margin:0; padding:22px 0 8px; border-bottom:1px solid var(--line); font-family:var(--font-plan); font-size:.8125rem; font-weight:400; line-height:1.5; letter-spacing:.04em; color:var(--text-3);}
+.angebot-abschnitt .extras-gruppe{margin:0; padding:22px 0 8px; border-bottom:1px solid var(--line); font-family:var(--font-body); font-size:.8125rem; font-weight:400; line-height:1.5; color:var(--text-3);}
 .angebot-abschnitt .extras h3 + .extras-gruppe{padding-top:14px;}
 .extras-liste{list-style:none; margin:0; padding:0;}
 .extra{display:grid; grid-template-columns:18px minmax(0, 1fr); column-gap:14px; align-items:start; padding:13px 0; border-bottom:1px solid var(--line); cursor:pointer;}
@@ -115,11 +114,11 @@
 .extra-name{font-weight:600; font-size:.9375rem; line-height:1.4; color:var(--text); overflow-wrap:break-word; hyphens:auto;}
 .extra-preis{font-size:.9375rem; font-weight:500; line-height:1.4; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--text);}
 .extra-text{font-size:.875rem; line-height:1.5; color:var(--text-2); max-width:62ch; overflow-wrap:break-word;}
-.extra-empfohlen{justify-self:start; font-family:var(--font-plan); font-size:.75rem; color:var(--accent-hover);}
+.extra-empfohlen{justify-self:start; font-family:var(--font-body); font-size:.75rem; color:var(--accent-hover);}
 
 /* Summe wie das Schriftfeld einer Zeichnung: Bruttopreis zuerst, netto und USt klein darunter */
 .preis-summe{display:grid; grid-template-columns:minmax(0, 1fr); padding:22px; background:var(--ink-950); color:var(--on-ink); min-width:0;}
-.preis-summe .label{font-family:var(--font-plan); font-size:.8125rem; letter-spacing:.04em; color:var(--on-ink-3);}
+.preis-summe .label{font-family:var(--font-body); font-size:.8125rem; color:var(--on-ink-3);}
 .summe-brutto{margin-top:6px; font-family:var(--font-display); font-weight:600; font-size:clamp(1.75rem, 5vw, 2.25rem); line-height:1.1; letter-spacing:-.02em; color:#fff; overflow-wrap:anywhere;}
 .summe-mwst{margin-top:4px; font-size:.8125rem; color:var(--on-ink-2);}
 .posten-liste{list-style:none; margin:16px 0 0; padding:12px 0 0; border-top:1px solid var(--ink-line-2); display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; font-size:.875rem; color:var(--on-ink-2);}
@@ -138,7 +137,7 @@
 .hinweise-block .meldung{margin-bottom:12px; padding:0; border:0; background:none; border-radius:0;}
 .hinweis-liste{list-style:none; margin:0; padding:0;}
 .hinweis-eintrag{display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--line);}
-.hinweis-kat{font-family:var(--font-plan); font-size:.75rem; color:var(--text-3);}
+.hinweis-kat{font-family:var(--font-body); font-size:.75rem; color:var(--text-3);}
 .hinweis-eintrag[data-kategorie="pflicht"] .hinweis-kat{color:var(--accent-hover);}
 .hinweis-name{font-size:1rem; margin:0;}
 .hinweis-eintrag p{font-size:.9375rem; line-height:1.6; color:var(--text-2); max-width:72ch;}
@@ -147,8 +146,8 @@
 .hinweise-block .aktionen-zeile{margin-top:12px;}
 
 /* ------------------------------------------------------ Unterlagen */
-.fortschritt-text{margin-bottom:6px; font-family:var(--font-plan); font-size:.8125rem; color:var(--text-3);}
-.angebot-abschnitt .prio-titel{margin:22px 0 4px; font-family:var(--font-plan); font-size:.8125rem; font-weight:400; letter-spacing:.04em; color:var(--text-3);}
+.fortschritt-text{margin-bottom:6px; font-family:var(--font-body); font-size:.8125rem; color:var(--text-3);}
+.angebot-abschnitt .prio-titel{margin:22px 0 4px; font-family:var(--font-body); font-size:.8125rem; font-weight:400; color:var(--text-3);}
 .angebot-abschnitt .prio-titel.prio-1{color:var(--accent-hover);}
 .unterlagen-zeilen{list-style:none; margin:0; padding:0;}
 .unterlage{display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:6px 18px; padding:10px 0; border-top:1px solid var(--line);}
@@ -163,9 +162,9 @@
 /* ------------------------------------------------------ Ablauf: Tabelle */
 .schritte{list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong);}
 .schritte li{display:grid; grid-template-columns:28px minmax(0, 1fr); column-gap:10px; row-gap:1px; padding:11px 0; border-bottom:1px solid var(--line);}
-.schritte .punkt{grid-row:1 / span 3; font-family:var(--font-plan); font-size:.8125rem; line-height:1.6; color:var(--text-3);}
+.schritte .punkt{grid-row:1 / span 3; font-family:var(--font-body); font-size:.8125rem; line-height:1.6; color:var(--text-3);}
 .s-titel{font-weight:600; font-size:.9375rem; line-height:1.4; color:var(--text);}
-.s-wann{font-family:var(--font-plan); font-size:.8125rem; line-height:1.5; color:var(--text-3);}
+.s-wann{font-family:var(--font-body); font-size:.8125rem; line-height:1.5; color:var(--text-3);}
 .s-text{font-size:.9375rem; line-height:1.5; color:var(--text-2);}
 .schritte .aktuell .s-titel, .schritte .aktuell .punkt{color:var(--accent-hover);}
 @media (min-width:760px){
@@ -189,7 +188,7 @@
 @media (max-width:959px){
   .preis-leiste{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px)); background:var(--ink-950); color:#fff; border-top:1px solid var(--ink-line-2);}
   .preis-leiste p{min-width:0; line-height:1.2;}
-  .preis-leiste small{display:block; font-family:var(--font-plan); font-size:.75rem; letter-spacing:.04em; color:var(--on-ink-3);}
+  .preis-leiste small{display:block; font-family:var(--font-body); font-size:.75rem; color:var(--on-ink-3);}
   .preis-leiste .betrag{font-family:var(--font-display); font-weight:600; font-size:1.0625rem; overflow-wrap:anywhere;}
   .preis-leiste .btn{flex-shrink:0; min-height:44px; padding:0 16px;}
   body.angebot-seite.bereit{padding-bottom:84px;}
