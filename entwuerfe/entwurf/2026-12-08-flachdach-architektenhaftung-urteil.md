@@ -96,7 +96,7 @@ Im entschiedenen Fall hat das Gericht das Abwarten nicht als Pflichtverstoß gew
 
 **Reicht es, nur das tropfende Wasser zu beschreiben?**
 
-In dem Fall genügte dem Gericht die Beschreibung der Mangelerscheinungen, die die Klägerseite durch Bezug auf ein Sachverständigengutachten näher konkretisiert und einer Leistung des Architekten zugeordnet hatte (Rn. 104, 105). Welche Anforderungen in einem anderen Fall gelten, hängt von dessen Umständen ab.
+In dem Fall genügte dem Gericht die Beschreibung der Mangelerscheinungen. Die Klägerseite hatte sie durch Bezug auf ein Sachverständigengutachten näher konkretisiert und einer Leistung des Architekten zugeordnet (Rn. 104, 105). Welche Anforderungen in einem anderen Fall gelten, hängt von dessen Umständen ab.
 
 **Hat der Architekt in dem Fall auch Mietminderungen ersetzt?**
 
