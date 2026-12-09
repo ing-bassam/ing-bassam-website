@@ -10,7 +10,7 @@
  * („Angebot anfordern“, „Zum Inhalt springen“) dürfen diesen Teil deshalb nie
  * ersetzen – sie werden abgefangen und scrollen nur zum Ziel.
  */
-import { PAKET } from "./paket.js?v=80e26fb073";
+import { PAKET } from "./paket.js?v=d69ad1e21e";
 import { UI } from "./oberflaeche.js?v=ffc4ea860a";
 import {
   OBJEKTE, anfrage, aufzaehlung, bruttoCent, eingabeLesen, entschluesseln, ersetzen, euro, euroSpanne, fragmentAktion,
