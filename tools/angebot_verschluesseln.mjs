@@ -111,6 +111,17 @@ export function paketBauen(inhalte) {
     if (!p) { fehler.push(`pakete.${objekt} fehlt`); continue; }
     pruefe(p.grund && zahl(p.grund.netto) && p.grund.netto > 0, `pakete.${objekt}.grund.netto fehlt`);
     for (const s of ["de", "en"]) pruefe(p.grund && p.grund[s] && p.grund[s].name && p.grund[s].text, `pakete.${objekt}.grund.${s} fehlt`);
+    // Zwei Pakete zum Festpreis (wahlweise): grund ist „Kompakt“, komplett enthält dazu die Optionen aus „enthaelt“.
+    const k = p.komplett;
+    if (k !== undefined) {
+      pruefe(zahl(k.netto) && p.grund && k.netto > p.grund.netto, `pakete.${objekt}.komplett.netto fehlt oder nicht über grund`);
+      pruefe(k.id && Array.isArray(k.enthaelt) && k.enthaelt.length > 0, `pakete.${objekt}.komplett: id oder enthaelt fehlt`);
+      for (const id of k.enthaelt || []) pruefe(Boolean(optionen[id]), `pakete.${objekt}.komplett: Option ${id} unbekannt`);
+      for (const s of ["de", "en"]) {
+        pruefe(p.grund && p.grund[s] && p.grund[s].paket && p.grund[s].fuer, `pakete.${objekt}.grund.${s}: paket/fuer fehlt`);
+        pruefe(k[s] && k[s].paket && k[s].name && k[s].fuer, `pakete.${objekt}.komplett.${s}: paket/name/fuer fehlt`);
+      }
+    }
     for (const z of p.zuschlaege || []) {
       const ps = PREIS_SCHALTER[z.id];
       if (!z.schalter && ps) z.schalter = ps.name;

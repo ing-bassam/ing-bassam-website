@@ -10,13 +10,13 @@
  * („Angebot anfordern“, „Zum Inhalt springen“) dürfen diesen Teil deshalb nie
  * ersetzen – sie werden abgefangen und scrollen nur zum Ziel.
  */
-import { PAKET } from "./paket.js?v=46d9b1a240";
-import { UI } from "./oberflaeche.js?v=ffc4ea860a";
+import { PAKET } from "./paket.js?v=5c9c058dcb";
+import { UI } from "./oberflaeche.js?v=b370f846fb";
 import {
   OBJEKTE, anfrage, aufzaehlung, bruttoCent, eingabeLesen, entschluesseln, ersetzen, euro, euroSpanne, fragmentAktion,
-  hinweise, kostenlos, linkBauen, linkLesen, optionBrutto, optionenFuer, optionenGruppen, preisBerechnen, schalterListe, sprungZiel,
+  hinweise, linkBauen, linkLesen, optionenFuer, paketStufen, preisBerechnen, schalterListe, sprungZiel,
   unterlagen, zuschlaegeFuer,
-} from "./angebot.js?v=feb94d3759";
+} from "./angebot.js?v=747341bbae";
 
 const wurzel = document.getElementById("angebot");
 const status = document.querySelector(".angebot-status");
@@ -27,7 +27,7 @@ const sprachwahl = document.getElementById("sprachwahl");
 let daten = null;
 let schluessel = "";
 const zustand = {
-  sprache: "de", objekt: "etw", flaeche: "", baujahr: "", heizung: "", nutzung: "", region: "",
+  sprache: "de", objekt: "etw", paket: "komplett", flaeche: "", baujahr: "", heizung: "", nutzung: "", region: "",
   schalter: {}, gewaehlt: new Set(), vorhanden: new Set(), adresse: "", termin: "", notar: "", alleHinweise: false, offen: new Set(),
 };
 let r = {}; // Verweise auf Elemente, die sich bei Eingaben ändern
@@ -134,36 +134,57 @@ function kopfBauen() {
       el("fieldset", { class: "objektwahl" }, el("legend", { text: t().objekt_frage }), umschalter)));
 }
 
-/** „baut_auf“: Eine Option setzt eine andere voraus. Wird die Grundlage abgewählt, entfällt auch die aufbauende Option. */
-function extrasAbstimmen(option, gewaehlt) {
-  const setzen = (id, wert) => {
-    if (wert) zustand.gewaehlt.add(id); else zustand.gewaehlt.delete(id);
-    if (r.extras[id]) r.extras[id].input.checked = wert;
-  };
-  if (gewaehlt && option.baut_auf) setzen(option.baut_auf, true);
-  if (!gewaehlt) {
-    for (const andere of optionenFuer(daten, zustand.objekt)) if (andere.baut_auf === option.id) setzen(andere.id, false);
-  }
-}
-
 function preisBauen() {
   const paket = daten.pakete[zustand.objekt];
-  const g = paket.grund[s()];
-  const grundBrutto = bruttoCent(paket.grund.netto, daten.mwst);
-  const grundpaket = el("article", { class: "grundpaket", "aria-labelledby": "grund-name" },
-    el("p", { class: "klein-titel", text: t().grund_titel }),
-    el("div", { class: "posten-kopf" },
-      el("h3", { class: "posten-name", id: "grund-name", text: g.name }),
-      el("span", { class: "posten-preis", text: euro(grundBrutto, s()) })),
-    g.kurz ? el("p", { class: "kurz", text: g.kurz }) : null,
-    el("ul", { class: "liste-haken" }, aufzaehlung(g.text).map((punkt) => el("li", { text: punkt }))),
-    // Grenzen der Leistung: zugeklappt direkt bei der Leistung, damit die Seite kurz bleibt.
-    el("details", {
-      class: "grenzen", open: zustand.offen.has("grenzen"),
-      ontoggle: (ereignis) => { if (ereignis.target.open) zustand.offen.add("grenzen"); else zustand.offen.delete("grenzen"); },
-    },
-      el("summary", { text: t().grenzen_titel }),
-      el("ul", { class: "liste-grenzen" }, txt().grenzen.map((punkt) => el("li", { text: punkt })))));
+  const stufen = paketStufen(daten, zustand.objekt);
+  const mwst = { mwst: Math.round(daten.mwst * 1000) / 10 };
+  const haken = () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "wahl-haken");
+    const pfad = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    pfad.setAttribute("d", "M4 10.5l3.6 3.5L16 6");
+    svg.append(pfad);
+    return svg;
+  };
+  // Zwei Pakete nebeneinander (schmal untereinander); die Wahl ist ein Optionsfeld je Paket.
+  const spalte = (st) => {
+    const e = st.eintrag[s()];
+    const id = `paket-${st.stufe}`;
+    const input = el("input", { type: "radio", name: "paket", value: st.stufe, id });
+    input.checked = zustand.paket === st.stufe;
+    input.addEventListener("change", () => { zustand.paket = st.stufe; aktualisieren(); });
+    const leistungen = st.stufe === "kompakt"
+      ? el("ul", { class: "paket-liste" }, aufzaehlung(e.text).map((punkt) => el("li", { text: punkt })))
+      : [
+        el("p", { class: "paket-dazu", text: ersetzen(t().paket_dazu, { paket: paket.grund[s()].paket || "" }) }),
+        el("ul", { class: "paket-liste paket-plus" }, st.dazu.map((o) => el("li", {},
+          el("span", { class: "plus-name", text: o[s()].name }),
+          el("small", { text: o[s()].text })))),
+      ];
+    return el("article", { class: `paket-spalte${st.stufe === "komplett" ? " empfohlen" : ""}`, "aria-labelledby": `${id}-name` },
+      el("div", { class: "paket-name" },
+        el("h3", { id: `${id}-name`, text: e.paket || e.name }),
+        st.stufe === "komplett" ? el("span", { class: "paket-marke", text: t().paket_empfohlen }) : null),
+      e.fuer ? el("p", { class: "paket-fuer", text: e.fuer }) : null,
+      el("p", { class: "paket-preis" },
+        el("span", { class: "betrag", text: euro(st.brutto, s()) }),
+        el("span", { class: "ust", text: ersetzen(t().summe_brutto, mwst) })),
+      el("label", { class: "paket-wahl", for: id }, input, haken(),
+        el("span", { text: ersetzen(t().paket_waehlen, { paket: e.paket || e.name }) })),
+      leistungen);
+  };
+  const pakete = el("fieldset", { class: `paket-spalten anzahl-${stufen.length}` },
+    el("legend", { class: "sr-only", text: t().paket_frage }),
+    stufen.map(spalte));
+  // Grenzen der Leistung: zugeklappt unter den Paketen, damit die Seite kurz bleibt.
+  const grenzen = el("details", {
+    class: "grenzen", open: zustand.offen.has("grenzen"),
+    ontoggle: (ereignis) => { if (ereignis.target.open) zustand.offen.add("grenzen"); else zustand.offen.delete("grenzen"); },
+  },
+    el("summary", { text: t().grenzen_titel }),
+    el("ul", { class: "liste-grenzen" }, txt().grenzen.map((punkt) => el("li", { text: punkt }))));
 
   // Zuschläge: Fläche und Merkmale, Status je Zuschlag (derzeit gibt es keine, dann entfällt der Block samt Flächenfeld)
   const flaeche = zahlFeld({ id: "flaeche", label: t().flaeche, hilfe: t().flaeche_hilfe, einheit: "m²", min: 10, max: 2000, step: "any", inputmode: "decimal" });
@@ -187,43 +208,10 @@ function preisBauen() {
     el("p", { class: "hilfe-text", text: t().zuschlaege_text }),
     flaeche, zuschlagListe) : null;
 
-  // Extras als Zeilen zum Ankreuzen, in Gruppen mit kleiner Überschrift
+  // Keine Einzel-Extras mehr: Die Leistungen stecken in den zwei Paketen.
   r.extras = {};
-  const extraZeile = (o) => {
-    const [von, bis] = optionBrutto(o, daten.mwst);
-    const frei = kostenlos(o);
-    const input = el("input", { type: "checkbox", id: `extra-${o.id}` });
-    input.checked = zustand.gewaehlt.has(o.id);
-    input.addEventListener("change", () => {
-      if (input.checked) zustand.gewaehlt.add(o.id); else zustand.gewaehlt.delete(o.id);
-      extrasAbstimmen(o, input.checked);
-      aktualisieren();
-    });
-    const empfohlen = el("span", { class: "extra-empfohlen", text: t().empfohlen, hidden: true });
-    r.extras[o.id] = { empfohlen, input };
-    return el("li", {}, el("label", { class: "extra", for: `extra-${o.id}` }, input,
-      el("span", { class: "extra-inhalt" },
-        el("span", { class: "extra-kopf" },
-          el("span", { class: "extra-name", text: o[s()].name }),
-          frei
-            ? el("span", { class: "extra-preis extra-kostenlos", text: t().kostenlos })
-            : el("span", { class: "extra-preis", text: euroSpanne(von, bis, s()) })),
-        el("span", { class: "extra-text", text: o[s()].text }),
-        empfohlen)));
-  };
-  const extrasGruppen = optionenGruppen(daten, zustand.objekt, s()).map((gruppe) => {
-    const titelId = gruppe.titel ? `extras-gruppe-${gruppe.id}` : null;
-    return [
-      gruppe.titel ? el("h4", { class: "extras-gruppe", id: titelId, text: gruppe.titel }) : null,
-      el("ul", { class: "extras-liste", "aria-labelledby": titelId }, gruppe.optionen.map(extraZeile)),
-    ];
-  });
-  const extras = el("section", { class: "extras", "aria-labelledby": "extras-titel" },
-    el("h3", { id: "extras-titel", text: t().extras_titel }),
-    t().extras_text ? el("p", { class: "hilfe-text", text: t().extras_text }) : null,
-    extrasGruppen);
 
-  // Summe (dunkler Kasten, auf breiten Bildschirmen mitlaufend)
+  // Summe (dunkler Kasten unter den Paketen)
   r.summeBrutto = el("p", { class: "summe-brutto" });
   r.summeMwst = el("p", { class: "summe-mwst" });
   r.posten = el("ul", { class: "posten-liste" });
@@ -233,15 +221,17 @@ function preisBauen() {
   // Festpreis-Zeile passend zur Objektart (Wohnung oder Haus), dazu der Satz zur Anfahrt.
   const festpreis = [txt()[`pauschal_${zustand.objekt}`], txt().ausserhalb].filter(Boolean).join(" ");
   const summe = el("aside", { class: "preis-summe", id: "summe", "aria-labelledby": "summe-titel" },
-    el("p", { class: "label", id: "summe-titel", text: t().summe_titel }),
-    r.summeBrutto, r.summeMwst,
-    r.posten, r.summeNetto, r.summeSpanne,
-    el("p", { class: "summe-hinweis", text: festpreis }),
-    el("a", { class: "btn btn-primary", href: "#senden", text: t().zur_auswahl }),
+    el("div", { class: "summe-preis" },
+      el("p", { class: "label", id: "summe-titel", text: t().summe_titel }),
+      r.summeBrutto, r.summeMwst,
+      r.posten, r.summeNetto, r.summeSpanne),
+    el("div", { class: "summe-aktion" },
+      el("p", { class: "summe-hinweis", text: festpreis }),
+      el("a", { class: "btn btn-primary", href: "#senden", text: t().zur_auswahl })),
     r.ansage);
 
   return abschnitt("preis", t().preis_titel, t().preis_text,
-    el("div", { class: "preis-raster" }, el("div", { class: "preis-auswahl" }, grundpaket, zuschlaege, extras), summe));
+    el("div", { class: "preis-raster" }, el("div", { class: "preis-auswahl" }, pakete, grenzen, zuschlaege), summe));
 }
 
 function objektBauen() {
@@ -343,7 +333,7 @@ function leisteBauen() {
 
 function roh() {
   return {
-    objekt: zustand.objekt, flaeche: zustand.flaeche, baujahr: zustand.baujahr, heizung: zustand.heizung,
+    objekt: zustand.objekt, paket: zustand.paket, flaeche: zustand.flaeche, baujahr: zustand.baujahr, heizung: zustand.heizung,
     nutzung: zustand.nutzung, region: zustand.region, schalter: zustand.schalter,
   };
 }

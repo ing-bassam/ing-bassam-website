@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   HOECHSTENS_HINWEISE, anfrage, aufzaehlung, bruttoCent, bytesZuBase64url, eingabeLesen, entschluesseln, euro, euroSpanne,
-  fragmentAktion, hinweise, kostenlos, kurzfassung, linkBauen, linkLesen, nettoCent, optionBrutto, optionenGruppen, preisBerechnen,
+  fragmentAktion, hinweise, kostenlos, kurzfassung, linkBauen, linkLesen, nettoCent, optionBrutto, optionenGruppen, paketStufen, preisBerechnen,
   schluesselErzeugen, schluesselForm, sprungZiel, unterlagen, verschluesseln, zuschlaegeFuer,
 } from "../angebot/kaufbegutachtung/angebot.js";
 import { UI } from "../angebot/kaufbegutachtung/oberflaeche.js";
@@ -98,6 +98,52 @@ const BEISPIEL = {
 
 const DATEN = paketBauen(BEISPIEL);
 const e = (roh) => eingabeLesen(roh, DATEN).eingabe;
+
+// Zwei Pakete zum Festpreis: grund = Kompakt, komplett = Grundleistung plus Optionen aus „enthaelt“.
+const MIT_PAKETEN = (() => {
+  const d = JSON.parse(JSON.stringify(BEISPIEL));
+  for (const [objekt, brutto, enthaelt] of [["etw", 1190, ["foto", "akte"]], ["efh", 1785, ["foto_efh"]]]) {
+    const p = d.pakete[objekt];
+    p.grund.de = { ...p.grund.de, paket: "Kompakt", fuer: "Für die Entscheidung." };
+    p.grund.en = { ...p.grund.en, paket: "Compact", fuer: "For the decision." };
+    p.komplett = {
+      id: `komplett_${objekt}`, netto: brutto / 1.19, enthaelt,
+      de: { paket: "Komplett", name: `Komplett ${objekt}`, fuer: "Für die Verhandlung." },
+      en: { paket: "Complete", name: `Complete ${objekt}`, fuer: "For negotiating." },
+    };
+  }
+  return d;
+})();
+
+test("Zwei Pakete: Komplett ist vorgewählt, Festpreis ohne Extras, Mail nennt Paket und Inhalt", () => {
+  const daten = paketBauen(MIT_PAKETEN);
+  const ein = (roh) => eingabeLesen(roh, daten).eingabe;
+  assert.deepEqual(paketStufen(daten, "etw").map((x) => [x.stufe, x.brutto, x.dazu.map((o) => o.id)]),
+    [["kompakt", 71400, []], ["komplett", 119000, ["foto", "akte"]]]);
+  assert.equal(ein({ objekt: "etw" }).paket, "komplett");
+  assert.equal(ein({ objekt: "etw", paket: "kompakt" }).paket, "kompakt");
+  assert.equal(preisBerechnen(daten, ein({ objekt: "efh" })).brutto_bis, 178500);
+  const kompakt = preisBerechnen(daten, ein({ objekt: "efh", paket: "kompakt" }));
+  assert.deepEqual([kompakt.brutto_von, kompakt.posten.length, kompakt.posten[0].stufe], [130900, 1, "kompakt"]);
+  const mail = anfrage({ daten, t: UI.de.mail, eingabe: ein({ objekt: "etw" }), sprache: "de" }).text;
+  assert.match(mail, /- Komplett etw: 1\.190,00 €/);
+  assert.match(mail, / {2}\+ Fotos Wohnung\n {2}\+ Akte/);
+  const mailKompakt = anfrage({ daten, t: UI.de.mail, eingabe: ein({ objekt: "etw", paket: "kompakt" }), sprache: "de" }).text;
+  assert.match(mailKompakt, /- Kompakt: Grundpaket Wohnung: 714,00 €/);
+  // Ohne Komplett-Paket bleibt es beim Grundpaket.
+  assert.equal(e({ objekt: "etw" }).paket, "kompakt");
+  assert.deepEqual(paketStufen(DATEN, "etw").map((x) => x.stufe), ["kompakt"]);
+});
+
+test("Zwei Pakete: Paketbau prüft Preis, Inhalt und Texte von Komplett", () => {
+  const d = JSON.parse(JSON.stringify(MIT_PAKETEN));
+  d.pakete.etw.komplett.netto = 100;
+  d.pakete.etw.komplett.enthaelt = ["gibtsnicht"];
+  delete d.pakete.efh.grund.en.fuer;
+  delete d.pakete.efh.komplett.de.name;
+  assert.throws(() => paketBauen(d), (f) => ["komplett.netto", "Option gibtsnicht unbekannt", "efh.grund.en: paket/fuer",
+    "efh.komplett.de: paket/name/fuer"].every((x) => f.message.includes(x)));
+});
 
 // ------------------------------------------------------------ Paketbau
 
