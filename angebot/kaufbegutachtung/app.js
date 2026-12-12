@@ -10,13 +10,13 @@
  * („Angebot anfordern“, „Zum Inhalt springen“) dürfen diesen Teil deshalb nie
  * ersetzen – sie werden abgefangen und scrollen nur zum Ziel.
  */
-import { PAKET } from "./paket.js?v=5c9c058dcb";
-import { UI } from "./oberflaeche.js?v=b370f846fb";
+import { PAKET } from "./paket.js?v=04dae3473f";
+import { UI } from "./oberflaeche.js?v=f7a34ac7b9";
 import {
   OBJEKTE, anfrage, aufzaehlung, bruttoCent, eingabeLesen, entschluesseln, ersetzen, euro, euroSpanne, fragmentAktion,
-  hinweise, linkBauen, linkLesen, optionenFuer, paketStufen, preisBerechnen, schalterListe, sprungZiel,
+  hinweise, linkBauen, linkLesen, optionenFuer, paketStufen, preisBerechnen, pruefumfang, schalterListe, sprungZiel,
   unterlagen, zuschlaegeFuer,
-} from "./angebot.js?v=747341bbae";
+} from "./angebot.js?v=50d2abee9b";
 
 const wurzel = document.getElementById("angebot");
 const status = document.querySelector(".angebot-status");
@@ -186,6 +186,29 @@ function preisBauen() {
     el("summary", { text: t().grenzen_titel }),
     el("ul", { class: "liste-grenzen" }, txt().grenzen.map((punkt) => el("li", { text: punkt }))));
 
+  // Prüfumfang: jeder Prüfpunkt mit Haken je Paket, damit Käufer den Umfang vorab kennen.
+  const punkte = pruefumfang(daten, zustand.objekt);
+  const zelle = (drin) => el("td", { class: drin ? "drin" : "nicht" },
+    drin ? haken() : el("span", { class: "strich", "aria-hidden": "true" }),
+    el("span", { class: "sr-only", text: drin ? t().umfang_drin : t().umfang_nicht }));
+  const umfang = punkte.length ? el("details", {
+    class: "umfang", open: zustand.offen.has("umfang"),
+    ontoggle: (ereignis) => { if (ereignis.target.open) zustand.offen.add("umfang"); else zustand.offen.delete("umfang"); },
+  },
+    el("summary", {},
+      el("span", { class: "umfang-titel", text: t().umfang_titel }),
+      el("span", { class: "umfang-zahl", text: ersetzen(t().umfang_anzahl, { n: punkte.length }) })),
+    el("table", { class: "umfang-tabelle" },
+      el("thead", {}, el("tr", {},
+        el("th", { scope: "col", text: t().umfang_punkt }),
+        stufen.map((st) => el("th", { scope: "col", class: "paket-kopf", text: st.eintrag[s()].paket || st.eintrag[s()].name })))),
+      el("tbody", {}, punkte.map((x) => el("tr", { class: x.stufe === "komplett" ? "nur-komplett" : null },
+        el("th", { scope: "row" },
+          el("span", { class: "umfang-name", text: x[s()].t }),
+          x[s()].d ? el("span", { class: "umfang-text", text: x[s()].d }) : null),
+        zelle(x.stufe === "kompakt"),
+        stufen.length > 1 ? zelle(true) : null))))) : null;
+
   // Zuschläge: Fläche und Merkmale, Status je Zuschlag (derzeit gibt es keine, dann entfällt der Block samt Flächenfeld)
   const flaeche = zahlFeld({ id: "flaeche", label: t().flaeche, hilfe: t().flaeche_hilfe, einheit: "m²", min: 10, max: 2000, step: "any", inputmode: "decimal" });
   r.zuschlaege = {};
@@ -231,7 +254,7 @@ function preisBauen() {
     r.ansage);
 
   return abschnitt("preis", t().preis_titel, t().preis_text,
-    el("div", { class: "preis-raster" }, el("div", { class: "preis-auswahl" }, pakete, grenzen, zuschlaege), summe));
+    el("div", { class: "preis-raster" }, el("div", { class: "preis-auswahl" }, pakete, el("div", { class: "pakete-details" }, umfang, grenzen), zuschlaege), summe));
 }
 
 function objektBauen() {

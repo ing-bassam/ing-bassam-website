@@ -122,6 +122,14 @@ export function paketBauen(inhalte) {
         pruefe(k[s] && k[s].paket && k[s].name && k[s].fuer, `pakete.${objekt}.komplett.${s}: paket/name/fuer fehlt`);
       }
     }
+    // Prüfumfang (wahlweise): Prüfpunkte mit Stufe kompakt oder komplett, Titel je Sprache.
+    if (p.pruefumfang !== undefined) {
+      pruefe(Array.isArray(p.pruefumfang) && p.pruefumfang.length > 0, `pakete.${objekt}.pruefumfang muss eine Liste sein`);
+      for (const [i, x] of (Array.isArray(p.pruefumfang) ? p.pruefumfang : []).entries()) {
+        pruefe(x && (x.stufe === "kompakt" || (x.stufe === "komplett" && k !== undefined)), `pakete.${objekt}.pruefumfang[${i}]: stufe muss kompakt oder komplett sein`);
+        for (const s of ["de", "en"]) pruefe(x && x[s] && x[s].t, `pakete.${objekt}.pruefumfang[${i}].${s}.t fehlt`);
+      }
+    }
     for (const z of p.zuschlaege || []) {
       const ps = PREIS_SCHALTER[z.id];
       if (!z.schalter && ps) z.schalter = ps.name;

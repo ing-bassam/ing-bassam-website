@@ -338,12 +338,22 @@ export function paketStufen(daten, objekt) {
   const p = daten.pakete[objekt === "efh" ? "efh" : "etw"];
   const stufen = [{ stufe: "kompakt", eintrag: p.grund, brutto: bruttoCent(p.grund.netto, daten.mwst), dazu: [] }];
   if (p.komplett) {
+    // Mit Prüfumfang zählt Komplett dessen zusätzliche Prüfpunkte auf, sonst die enthaltenen Optionen.
+    const plus = pruefumfang(daten, objekt).filter((x) => x.stufe === "komplett");
     stufen.push({
       stufe: "komplett", eintrag: p.komplett, brutto: bruttoCent(p.komplett.netto, daten.mwst),
-      dazu: p.komplett.enthaelt.map((id) => ({ id, ...daten.optionen[id] })),
+      dazu: plus.length
+        ? plus.map((x) => ({ id: x.id, de: { name: x.de.t, text: x.de.d }, en: { name: x.en.t, text: x.en.d } }))
+        : p.komplett.enthaelt.map((id) => ({ id, ...daten.optionen[id] })),
     });
   }
   return stufen;
+}
+
+/** Prüfpunkte der Objektart, jeweils mit Stufe („kompakt“ = in beiden Paketen, „komplett“ = nur dort). */
+export function pruefumfang(daten, objekt) {
+  const p = daten.pakete[objekt === "efh" ? "efh" : "etw"];
+  return Array.isArray(p.pruefumfang) ? p.pruefumfang : [];
 }
 
 /**
@@ -560,7 +570,10 @@ export function anfrage({ daten, t, eingabe: e, gewaehlt = [], vorhanden = [], f
     const betrag = p.kostenlos ? t.kostenlos : euroSpanne(p.brutto_von, p.brutto_bis, s);
     kopf.push(`- ${vorsatz}${p.eintrag[s].name}: ${betrag}`);
     // Komplett: die enthaltenen Leistungen einzeln darunter, damit das Büro sieht, was gewählt ist.
-    if (p.stufe === "komplett") for (const id of p.eintrag.enthaelt) kopf.push(`  + ${daten.optionen[id][s].name}`);
+    if (p.stufe === "komplett") {
+      const dazu = paketStufen(daten, e.objekt).find((x) => x.stufe === "komplett").dazu;
+      for (const o of dazu) kopf.push(`  + ${o[s].name}`);
+    }
   }
   kopf.push(`${ersetzen(t.gesamt, { mwst: preis.mwst_prozent })}: ${euroSpanne(preis.brutto_von, preis.brutto_bis, s)}`);
   if (termin || notar) kopf.push("");
