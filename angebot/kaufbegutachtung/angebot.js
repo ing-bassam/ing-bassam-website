@@ -268,6 +268,8 @@ export function eingabeLesen(roh = {}, daten) {
       nutzung: auswahl(roh.nutzung, daten.eingaben.nutzung),
       region: auswahl(roh.region, daten.eingaben.region),
       schalter,
+      // Gewähltes Paket: „kompakt“ (Grundleistung) oder „komplett“; ohne Komplett-Paket immer „kompakt“.
+      paket: roh.paket === "kompakt" || !daten.pakete[objekt].komplett ? "kompakt" : "komplett",
       heute: heuteLesen(roh.heute),
     },
     fehler,
@@ -328,7 +330,24 @@ export function optionBrutto(option, mwst) {
 }
 
 /**
- * Preis aus Grundpaket, zutreffenden Zuschlägen und gewählten Extras.
+ * Die zwei Pakete der Objektart: Kompakt (Grundleistung) und Komplett (Grundleistung
+ * plus die Optionen aus „enthaelt“) mit Bruttopreis in Cent. Komplett fehlt, wenn
+ * das Paket keines hat.
+ */
+export function paketStufen(daten, objekt) {
+  const p = daten.pakete[objekt === "efh" ? "efh" : "etw"];
+  const stufen = [{ stufe: "kompakt", eintrag: p.grund, brutto: bruttoCent(p.grund.netto, daten.mwst), dazu: [] }];
+  if (p.komplett) {
+    stufen.push({
+      stufe: "komplett", eintrag: p.komplett, brutto: bruttoCent(p.komplett.netto, daten.mwst),
+      dazu: p.komplett.enthaelt.map((id) => ({ id, ...daten.optionen[id] })),
+    });
+  }
+  return stufen;
+}
+
+/**
+ * Preis aus gewähltem Paket (e.paket), zutreffenden Zuschlägen und gewählten Extras.
  * Alle Beträge in Cent. Jede Position wird brutto (netto × 1,19) auf Cent gerundet;
  * der Gesamtbruttopreis ist die Summe dieser Bruttobeträge – so stimmt die Summe
  * immer mit den angezeigten Einzelpreisen überein. Netto = brutto / 1,19 (gerundet),
@@ -345,7 +364,8 @@ export function preisBerechnen(daten, e, gewaehlt = []) {
     const betrag = bruttoCent(netto, daten.mwst);
     return [betrag, betrag];
   };
-  dazu("grund", paket.grund.id, paket.grund, fest(paket.grund.netto));
+  const basis = e.paket === "komplett" && paket.komplett ? paket.komplett : paket.grund;
+  dazu("grund", basis.id, basis, fest(basis.netto), { stufe: basis === paket.grund ? "kompakt" : "komplett" });
   for (const z of zuschlaegeFuer(daten, e)) {
     if (z.aktiv) dazu("zuschlag", z.id, z.eintrag, fest(z.eintrag.netto), { grund: z.grund });
   }
@@ -535,9 +555,12 @@ export function anfrage({ daten, t, eingabe: e, gewaehlt = [], vorhanden = [], f
   if (besonders.length) kopf.push(`${t.besonderheiten}: ${besonders.join("; ")}`);
   kopf.push("", `${t.leistungen}:`);
   for (const p of preis.posten) {
-    const vorsatz = p.art === "zuschlag" ? `${t.zuschlag}: ` : "";
+    const vorsatz = p.art === "zuschlag" ? `${t.zuschlag}: `
+      : p.art === "grund" && p.stufe === "kompakt" && p.eintrag[s].paket ? `${p.eintrag[s].paket}: ` : "";
     const betrag = p.kostenlos ? t.kostenlos : euroSpanne(p.brutto_von, p.brutto_bis, s);
     kopf.push(`- ${vorsatz}${p.eintrag[s].name}: ${betrag}`);
+    // Komplett: die enthaltenen Leistungen einzeln darunter, damit das Büro sieht, was gewählt ist.
+    if (p.stufe === "komplett") for (const id of p.eintrag.enthaelt) kopf.push(`  + ${daten.optionen[id][s].name}`);
   }
   kopf.push(`${ersetzen(t.gesamt, { mwst: preis.mwst_prozent })}: ${euroSpanne(preis.brutto_von, preis.brutto_bis, s)}`);
   if (termin || notar) kopf.push("");
