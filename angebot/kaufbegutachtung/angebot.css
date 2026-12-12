@@ -114,6 +114,33 @@
 .posten-preis{font-family:var(--font-display); font-weight:600; font-size:1.125rem; white-space:nowrap; color:var(--text);}
 
 
+/* Prüfumfang: aufklappbare Vergleichstabelle unter den Paketen */
+.pakete-details{display:grid;}
+.umfang > summary{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; padding:16px 0; border-bottom:1px solid var(--line); list-style:none; cursor:pointer;}
+.umfang > summary::-webkit-details-marker{display:none;}
+.umfang > summary::after{content:"+"; margin-left:auto; font-size:1.125rem; line-height:1; color:var(--text-3);}
+.umfang[open] > summary::after{content:"–";}
+.umfang-titel{font-family:var(--font-display); font-weight:600; font-size:1.0625rem; color:var(--accent);}
+.umfang > summary:hover .umfang-titel{color:var(--accent-hover); text-decoration:underline; text-underline-offset:3px;}
+.umfang-zahl{font-size:.8125rem; color:var(--text-3);}
+.umfang > summary:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px;}
+.umfang-tabelle{width:100%; margin:4px 0 8px; border-collapse:collapse; background:var(--surface);}
+.umfang-tabelle th, .umfang-tabelle td{padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+.umfang-tabelle thead th{position:sticky; top:0; z-index:1; background:var(--surface); font-size:.8125rem; font-weight:500; color:var(--text-3); border-bottom:1px solid var(--line-strong);}
+.umfang-tabelle .paket-kopf{width:clamp(76px, 14%, 130px); text-align:center; color:var(--text);}
+.umfang-tabelle tbody th{font-weight:400;}
+.umfang-name{display:block; font-weight:600; font-size:.9375rem; line-height:1.4; color:var(--text);}
+.umfang-text{display:block; margin-top:2px; font-size:.8125rem; line-height:1.5; color:var(--text-2); max-width:60ch;}
+.umfang-tabelle td{text-align:center; vertical-align:middle;}
+.umfang-tabelle td .wahl-haken{display:inline-block; width:20px; height:20px; color:var(--accent); stroke-width:2.2;}
+.umfang-tabelle .strich{display:inline-block; width:12px; height:1.5px; background:var(--line-strong); vertical-align:middle;}
+/* Zusätzliche Punkte von Komplett leicht hinterlegt, wie die Komplett-Spalte darüber */
+.umfang-tabelle tr.nur-komplett{background:var(--accent-soft);}@media (max-width:520px){
+  .umfang-tabelle th, .umfang-tabelle td{padding:10px 8px;}
+  .umfang-tabelle tbody th{padding-left:0;}
+  .umfang-tabelle thead th:first-child{padding-left:0;}
+}
+
 /* Grenzen der Grundleistung: zugeklappt als letzte Zeile der Leistungsliste */
 .grenzen > summary{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); list-style:none; cursor:pointer; font-size:.9375rem; font-weight:600; line-height:1.5; color:var(--text);}
 .grenzen > summary::-webkit-details-marker{display:none;}
@@ -149,11 +176,31 @@
 .summe-hinweis{margin-top:8px; font-size:.8125rem; line-height:1.5; color:var(--on-ink-3);}
 .preis-summe .btn{margin-top:18px; width:100%;}
 
+/* ------------------------------------------------------ Eingabefelder
+   Auf dem Papiergrund verschwinden papierfarbene Felder. Hier sind sie weiß mit
+   kräftigerer Kante (≥3:1 gegen Weiß und Papier), Fokus im Akzentblau. */
+.angebot-seite .eingabe input, .angebot-seite .eingabe select, .angebot-seite input.feld{background-color:#fff; border-color:#8f8a7f; box-shadow:0 1px 2px rgba(15,26,40,.06);}
+.angebot-seite .eingabe input:hover, .angebot-seite .eingabe select:hover, .angebot-seite input.feld:hover{border-color:var(--text-2);}
+.angebot-seite .eingabe input:focus, .angebot-seite .eingabe select:focus, .angebot-seite input.feld:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+.angebot-seite .eingabe select:invalid, .angebot-seite .eingabe select option[value=""]{color:var(--text-3);}
+.angebot-seite input::placeholder{color:var(--text-3);}
+.angebot-abschnitt .zeile .eingabe{max-width:none;}
+
+/* Merkmale als Auswahlzeilen: ganze Zeile klickbar, gewählt = Akzentkante */
+.angebot-seite .schalter-liste{gap:8px; max-width:560px;}
+.angebot-seite .schalter-liste .haken{align-items:center; padding:12px 14px; background:#fff; border:1px solid var(--line-strong); border-radius:var(--radius-sm); transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);}
+.angebot-seite .schalter-liste .haken:hover{border-color:var(--text-2);}
+.angebot-seite .schalter-liste .haken input{margin:0;}
+.angebot-seite .schalter-liste .haken:has(input:checked){border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+.angebot-seite .schalter-liste .haken:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:2px;}
+
 /* ------------------------------------------------------ Hinweise zum Objekt */
 .angebot-abschnitt .zeile{margin-bottom:4px;}
 .angebot-abschnitt .zeile .block{margin-bottom:18px;}
-.hinweise-block{margin-top:10px; padding-top:20px; border-top:1px solid var(--line);}
-.hinweise-block .meldung{margin-bottom:12px; padding:0; border:0; background:none; border-radius:0;}
+/* Ergebnis sichtbar von der Eingabe getrennt: weißes Blatt mit feiner Kante */
+.hinweise-block{margin-top:14px; padding:clamp(18px, 3vw, 28px); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm);}
+.hinweise-block > h3{margin-bottom:6px;}
+.hinweise-block .hinweis-eintrag:first-child{border-top:0; padding-top:8px;}.hinweise-block .meldung{margin-bottom:12px; padding:0; border:0; background:none; border-radius:0;}
 .hinweis-liste{list-style:none; margin:0; padding:0;}
 .hinweis-eintrag{display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--line);}
 .hinweis-kat{font-family:var(--font-body); font-size:.75rem; color:var(--text-3);}
