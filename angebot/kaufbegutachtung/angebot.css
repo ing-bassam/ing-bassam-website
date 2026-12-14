@@ -75,11 +75,9 @@
 }
 @media (max-width:759px){ .paket-spalte + .paket-spalte{border-top:1px solid var(--line-strong);} }
 .paket-spalte{display:flex; flex-direction:column; min-width:0; padding:clamp(20px, 3vw, 32px); transition:background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);}
-.paket-spalte.empfohlen{background:var(--surface);}
-.paket-spalte:has(input:checked){box-shadow:inset 0 0 0 2px var(--accent);}
+.paket-spalte:has(input:checked){background:var(--surface); box-shadow:inset 0 0 0 2px var(--accent);}
 .paket-name{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px;}
 .angebot-abschnitt .paket-name h3{margin:0; font-size:clamp(1.375rem, 2.4vw, 1.75rem);}
-.paket-marke{font-size:.75rem; line-height:1.5; color:var(--accent-hover); border:1px solid rgba(43,90,134,.35); border-radius:var(--radius-sm); padding:1px 8px;}
 .paket-fuer{margin-top:8px; font-size:.9375rem; line-height:1.55; color:var(--text-2); max-width:46ch;}
 .paket-preis{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin-top:18px;}
 .paket-preis .betrag{font-family:var(--font-display); font-weight:600; font-size:clamp(2rem, 4vw, 2.625rem); line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--text);}
@@ -268,3 +266,21 @@
   .angebot-abschnitt{break-inside:avoid-page;}
   .preis-summe{position:static;}
 }
+
+/* Zusätze zum Anklicken unter den Paketen */
+.angebot-abschnitt .extras{margin-top:clamp(24px, 3vw, 36px);}
+.angebot-abschnitt .extras h3{margin:0; padding-bottom:4px;}
+.extras .hilfe-text{margin:0 0 10px; font-size:.875rem; color:var(--text-3);}
+.extras-liste{border-top:1px solid var(--line-strong);}
+.extras-liste{list-style:none; margin:0; padding:0;}
+.extra{display:grid; grid-template-columns:18px minmax(0, 1fr); column-gap:14px; align-items:start; padding:13px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+.extra input{width:18px; height:18px; margin:3px 0 0; accent-color:var(--accent);}
+.extra input:focus-visible{outline:none;}
+.extra:has(input:focus-visible){outline:2px solid var(--accent-bright); outline-offset:2px;}
+.extra:hover .extra-name{color:var(--accent-hover);}
+.extra-inhalt{display:grid; gap:3px; min-width:0;}
+.extra-kopf{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 16px;}
+.extra-name{font-weight:600; font-size:.9375rem; line-height:1.4; color:var(--text); overflow-wrap:break-word; hyphens:auto;}
+.extra-preis{font-size:.9375rem; font-weight:500; line-height:1.4; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--text);}
+.extra-text{font-size:.875rem; line-height:1.5; color:var(--text-2); max-width:62ch; overflow-wrap:break-word;}
+.extra-empfohlen{justify-self:start; font-family:var(--font-body); font-size:.75rem; color:var(--accent-hover);}
