@@ -1,6 +1,7 @@
-"""Prüft, dass die private Angebotsseite Kaufbegutachtung privat bleibt.
+"""Prüft, dass die privaten Angebotsseiten Kaufbegutachtung und Abnahme privat bleiben.
 
-angebot/kaufbegutachtung/ zeigt Preise, Optionen, Hinweise nach Baujahr, Pflichten
+angebot/kaufbegutachtung/ und angebot/abnahme/ (gemeinsamer Code in angebot/gemeinsam/) zeigen
+Preise und Leistungen nur mit dem Schlüssel aus dem persönlichen Link. Die Kaufbegutachtung zeigt Preise, Optionen, Hinweise nach Baujahr, Pflichten
 nach dem Kauf und die Unterlagenliste – aber nur mit dem Schlüssel aus dem
 persönlichen Link, den das Büro nach einer Anfrage verschickt. Die Inhalte liegen
 ausschließlich verschlüsselt in paket.js (tools/angebot_verschluesseln.mjs).
@@ -34,10 +35,10 @@ sys.path.insert(0, str(WURZEL / "tools"))
 
 import website_bauen  # noqa: E402
 
-ORDNER = WURZEL / "angebot" / "kaufbegutachtung"
-SEITE = ORDNER / "index.html"
-PAKET = ORDNER / "paket.js"
-DATEIEN = ("index.html", "app.js", "angebot.js", "oberflaeche.js", "angebot.css", "paket.js")
+SEITEN = ("kaufbegutachtung", "abnahme")
+GEMEINSAM = WURZEL / "angebot" / "gemeinsam"
+DATEIEN = ("index.html", "app.js", "oberflaeche.js", "paket.js")
+GEMEINSAME_DATEIEN = ("angebot.js", "seite.js", "oberflaeche.js", "angebot.css")
 
 # Eurobetrag: „1.234,50 €“, „100 €“, „€1,234.50“, „EUR 100“, „100 Euro“.
 EUROBETRAG = re.compile(r"\d[\d.,]*(?:\s| )?(?:Mio\.\s?)?(?:€|EUR\b|Euro\b)|(?:€|\bEUR\b)(?:\s| )?\d")
@@ -48,6 +49,9 @@ REGELTEXTE = (
     "Mietpreisbremse", "Mietspiegel", "Eigenbedarf", "Heizkostenverteiler", "BImSchV", "AwSV", "Hausschwamm",
     "Biomethan", "Nachtspeicher", "Teilungserklärung mit Gemeinschaftsordnung", "Verwalterbestätigung",
     "Wohngebäudeversicherung mit Schadenhistorie", "KfW", "Milieuschutzgebiet", "Thermografie nach",
+    # Abnahme: Rechtshinweise, Leistungen und Unterlagen
+    "§ 640", "§ 650u", "§ 650g", "§ 341", "§ 12 Abs", "Vertragsstrafe vorbehalten", "Gemeinschaftseigentum gesondert",
+    "Mängelnachkontrolle", "Wohnflächenaufmaß", "Feuchtemessung Estrich", "Belegreife", "Teilungserklärung mit Aufteilungsplan",
 )
 OEFFENTLICH = (WURZEL / "leistungen" / "kaufbegutachtung" / "index.html",
                WURZEL / "en" / "pre-purchase-inspection-berlin" / "index.html")
@@ -61,10 +65,23 @@ def nur_text(html: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", html)))
 
 
+def alle_dateien():
+    """(Anzeigename, Pfad) aller ausgelieferten Dateien der Angebotsseiten."""
+    for seite in SEITEN:
+        for name in DATEIEN:
+            yield f"{seite}/{name}", WURZEL / "angebot" / seite / name
+    for name in GEMEINSAME_DATEIEN:
+        yield f"gemeinsam/{name}", GEMEINSAM / name
+
+
 class Privat(unittest.TestCase):
+    """Läuft für jede Seite (Unterklassen unten)."""
+    SEITE_NAME = "kaufbegutachtung"
+
     @classmethod
     def setUpClass(cls):
-        cls.html = SEITE.read_text(encoding="utf-8")
+        cls.ordner = WURZEL / "angebot" / cls.SEITE_NAME
+        cls.html = (cls.ordner / "index.html").read_text(encoding="utf-8")
 
     def test_kein_suchmaschinenindex(self):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', self.html)
@@ -95,12 +112,13 @@ class Privat(unittest.TestCase):
         for regel in ("default-src 'self'", "script-src 'self'", "connect-src 'none'", "object-src 'none'", "base-uri 'self'"):
             self.assertIn(regel, csp)
         self.assertNotIn("unsafe", csp)
-        self.assertNotRegex(self.html, r"<script(?![^>]*\bsrc=\"/angebot/kaufbegutachtung/app\.js(?:\?v=[0-9a-f]{10})?\")[^>]*>",
+        self.assertNotRegex(self.html, rf"<script(?![^>]*\bsrc=\"/angebot/{self.SEITE_NAME}/app\.js(?:\?v=[0-9a-f]{{10}})?\")[^>]*>",
                             "nur das eigene Modul, kein eingebettetes Skript")
+        self.assertRegex(self.html, rf'<script type="module" src="/angebot/{self.SEITE_NAME}/app\.js\?v=[0-9a-f]{{10}}"></script>')
         # Externe Links ohne Referrer – in der Seite und in den Quellenangaben der Hinweise.
         for treffer in re.finditer(r'<a [^>]*href="https?://[^"]*"[^>]*>', self.html):
             self.assertIn("noreferrer", treffer.group(0))
-        self.assertIn('rel: "noreferrer noopener"', (ORDNER / "app.js").read_text(encoding="utf-8"))
+        self.assertIn('rel: "noreferrer noopener"', (GEMEINSAM / "seite.js").read_text(encoding="utf-8"))
 
     def test_ohne_schluessel_nur_hinweis(self):
         text = nur_text(self.html)
@@ -112,9 +130,9 @@ class Privat(unittest.TestCase):
 
     def test_keine_klartext_inhalte(self):
         funde = []
-        for name in DATEIEN:
-            roh = (ORDNER / name).read_text(encoding="utf-8")
-            if name == "paket.js":
+        for name, pfad in alle_dateien():
+            roh = pfad.read_text(encoding="utf-8")
+            if name.endswith("paket.js"):
                 roh = re.sub(r'"daten": "[^"]*"', '"daten": ""', roh)
             text = unescape(roh) if name.endswith(".html") else roh
             for treffer in EUROBETRAG.finditer(text):
@@ -125,7 +143,7 @@ class Privat(unittest.TestCase):
         self.assertEqual(funde, [])
 
     def test_paket_nur_chiffrat(self):
-        roh = PAKET.read_text(encoding="utf-8")
+        roh = (self.ordner / "paket.js").read_text(encoding="utf-8")
         self.assertNotIn("\r", roh)
         treffer = re.fullmatch(r"(?:// [^\n]*\n)+export const PAKET = (\{.*\});\n", roh, re.S)
         self.assertIsNotNone(treffer, "paket.js: nur Kopfkommentar und export const PAKET = {…}")
@@ -143,12 +161,18 @@ class Privat(unittest.TestCase):
 
     def test_auslieferung(self):
         for name in DATEIEN:
-            self.assertTrue(website_bauen.zur_website(f"angebot/kaufbegutachtung/{name}"), name)
-        self.assertFalse(website_bauen.zur_website("angebot/kaufbegutachtung/inhalte.json"))
-        self.assertFalse(website_bauen.zur_website("angebot/kaufbegutachtung/schluessel.txt"))
+            self.assertTrue(website_bauen.zur_website(f"angebot/{self.SEITE_NAME}/{name}"), name)
+        for name in GEMEINSAME_DATEIEN:
+            self.assertTrue(website_bauen.zur_website(f"angebot/gemeinsam/{name}"), name)
+        self.assertFalse(website_bauen.zur_website(f"angebot/{self.SEITE_NAME}/inhalte.json"))
+        self.assertFalse(website_bauen.zur_website(f"angebot/{self.SEITE_NAME}/schluessel.txt"))
         # Klartext-Quelle und Schlüssel liegen nie im Repository.
         for muster in ("*.json", "*.txt", "*.md", "*.key"):
             self.assertEqual(sorted(p.name for p in (WURZEL / "angebot").rglob(muster)), [], muster)
+
+
+class PrivatAbnahme(Privat):
+    SEITE_NAME = "abnahme"
 
 
 class OeffentlicheSeiten(unittest.TestCase):

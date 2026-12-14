@@ -202,7 +202,7 @@
 .hinweis-liste{list-style:none; margin:0; padding:0;}
 .hinweis-eintrag{display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--line);}
 .hinweis-kat{font-family:var(--font-body); font-size:.75rem; color:var(--text-3);}
-.hinweis-eintrag[data-kategorie="pflicht"] .hinweis-kat{color:var(--accent-hover);}
+.hinweis-eintrag[data-kategorie="pflicht"] .hinweis-kat,.hinweis-eintrag[data-kategorie="recht"] .hinweis-kat{color:var(--accent-hover);}
 .hinweis-name{font-size:1rem; margin:0;}
 .hinweis-eintrag p{font-size:.9375rem; line-height:1.6; color:var(--text-2); max-width:72ch;}
 .hinweis-eintrag .quelle{font-size:.8125rem;}

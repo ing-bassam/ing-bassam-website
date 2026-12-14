@@ -1,11 +1,15 @@
 /**
- * Private Angebotsseite Kaufbegutachtung – Rechenlogik ohne Inhalte.
+ * Private Angebotsseiten (Kaufbegutachtung, Abnahme) – Rechenlogik ohne Inhalte.
  *
  * Preise, Optionen, Zuschläge, Hinweisregeln, Pflichten, Unterlagen und Texte
  * stehen NICHT hier, sondern nur verschlüsselt in paket.js (AES-GCM, 256 Bit).
  * Den Schlüssel enthält allein der private Link, den das Büro nach einer Anfrage
  * per E-Mail verschickt – im Teil nach „#“, den der Browser nie an den Server
- * sendet: …/angebot/kaufbegutachtung/#k=<Schlüssel>&o=wohnung|haus&l=de|en
+ * sendet: …/angebot/<seite>/#k=<Schlüssel>&o=wohnung|haus&l=de|en
+ *
+ * Beide Seiten nutzen diese Datei. Was je Seite verschieden ist (Auswahlfelder,
+ * Kategorien der Hinweise), steht im entschlüsselten Paket; fehlt es dort, gilt
+ * das Verhalten der Kaufbegutachtung (deren Paket hat diese Angaben nicht).
  *
  * Diese Datei enthält nur, was öffentlich sein darf:
  *   - Link lesen und Paket entschlüsseln (WebCrypto, im Browser und in Node),
@@ -23,7 +27,10 @@
  */
 
 export const PAKET_VERSION = 1;
+/** Kategorien der Hinweise in Anzeigereihenfolge; ein Paket kann eigene mitbringen („kategorien“). */
 export const KATEGORIEN = ["pflicht", "miete", "pruefen", "foerderung"];
+/** Auswahlfelder der Kaufbegutachtung; andere Seiten nennen ihre über die Schlüssel von „eingaben“. */
+export const AUSWAHL_FELDER = ["heizung", "nutzung", "region"];
 export const OBJEKTE = ["etw", "efh"];
 export const HOECHSTENS_HINWEISE = 6;
 export const MAIL_GRENZE = 1800;
@@ -202,9 +209,14 @@ export function nettoCent(bruttoBetrag, mwst) {
   return Math.round((bruttoBetrag * 100) / (100 + mwstProzent(mwst)));
 }
 
+/** Leistung „auf Anfrage“: ohne Preis, zählt nicht zur Summe, wird in der E-Mail genannt. */
+export function aufAnfrage(eintrag) {
+  return Boolean(eintrag && eintrag.auf_anfrage === true);
+}
+
 /** Kostenlose Leistung: im Paket als „kostenlos: true“ oder mit Nettopreis 0 eingetragen. */
 export function kostenlos(eintrag) {
-  if (!eintrag) return false;
+  if (!eintrag || aufAnfrage(eintrag)) return false;
   if (eintrag.kostenlos === true) return true;
   return eintrag.netto_von === undefined && eintrag.netto !== undefined && Number(eintrag.netto) === 0;
 }
@@ -234,9 +246,19 @@ function zahlLesen(wert) {
   return Number.isFinite(zahl) ? zahl : NaN;
 }
 
-/** Alle Merkmale (Kästchen) des Pakets mit der Objektart, für die sie gelten. */
+/** Alle Merkmale (Kästchen) des Pakets mit der Objektart, für die sie gelten („beide“: Wohnung und Haus). */
 export function schalterListe(daten) {
-  return Object.entries(daten.eingaben.schalter).map(([name, s]) => ({ name, ...s }));
+  return Object.entries(daten.eingaben.schalter || {}).map(([name, s]) => ({ name, ...s }));
+}
+
+/** Auswahlfelder des Pakets in ihrer Reihenfolge: alle Listen in „eingaben“ außer den Merkmalen. */
+export function auswahlFelder(daten) {
+  return Object.keys(daten.eingaben || {}).filter((feld) => feld !== "schalter" && Array.isArray(daten.eingaben[feld]));
+}
+
+/** Kategorien der Hinweise in Anzeigereihenfolge. */
+export function kategorien(daten) {
+  return Array.isArray(daten.kategorien) && daten.kategorien.length ? daten.kategorien : KATEGORIEN;
 }
 
 /**
@@ -258,15 +280,17 @@ export function eingabeLesen(roh = {}, daten) {
   }
   const auswahl = (id, liste) => (liste.some((x) => x.id === id) ? id : "");
   const schalter = {};
-  for (const s of schalterListe(daten)) schalter[s.name] = Boolean(roh.schalter && roh.schalter[s.name]) && s.objekt === objekt;
+  for (const s of schalterListe(daten)) {
+    schalter[s.name] = Boolean(roh.schalter && roh.schalter[s.name]) && (s.objekt === objekt || s.objekt === "beide");
+  }
+  const felder = auswahlFelder(daten);
   return {
     eingabe: {
       objekt,
       flaeche,
       baujahr,
-      heizung: auswahl(roh.heizung, daten.eingaben.heizung),
-      nutzung: auswahl(roh.nutzung, daten.eingaben.nutzung),
-      region: auswahl(roh.region, daten.eingaben.region),
+      ...Object.fromEntries(felder.map((feld) => [feld, auswahl(roh[feld], daten.eingaben[feld])])),
+      felder,
       schalter,
       // Gewähltes Paket: „kompakt“ (Grundleistung) oder „komplett“; ohne Komplett-Paket immer „kompakt“.
       paket: roh.paket === "kompakt" || !daten.pakete[objekt].komplett ? "kompakt" : "komplett",
@@ -323,7 +347,7 @@ export function optionenGruppen(daten, objekt, sprache = "de") {
  * Preis je nach Umfang: Spanne, kostenlos: 0).
  */
 export function optionBrutto(option, mwst) {
-  if (kostenlos(option)) return [0, 0];
+  if (kostenlos(option) || aufAnfrage(option)) return [0, 0];
   if (option.netto_von !== undefined) return [bruttoCent(option.netto_von, mwst), bruttoCent(option.netto_bis, mwst)];
   const betrag = bruttoCent(option.netto, mwst);
   return [betrag, betrag];
@@ -368,7 +392,7 @@ export function preisBerechnen(daten, e, gewaehlt = []) {
   const paket = daten.pakete[e.objekt];
   const posten = [];
   const dazu = (art, id, eintrag, [von, bis], extra = {}) => posten.push({
-    art, id, eintrag, brutto_von: von, brutto_bis: bis, kostenlos: kostenlos(eintrag), ...extra,
+    art, id, eintrag, brutto_von: von, brutto_bis: bis, kostenlos: kostenlos(eintrag), anfrage: aufAnfrage(eintrag), ...extra,
   });
   const fest = (netto) => {
     const betrag = bruttoCent(netto, daten.mwst);
@@ -397,6 +421,8 @@ export function preisBerechnen(daten, e, gewaehlt = []) {
     ust_von: bruttoVon - nettoVon,
     ust_bis: bruttoBis - nettoBis,
     spanne: bruttoVon !== bruttoBis,
+    // Gewählte Leistungen ohne Preis („auf Anfrage“): Die Summe enthält sie nicht.
+    anfrage: posten.some((p) => p.anfrage),
     // Anteile für die Balkengrafik (brutto): obere Grenze und – bei Spannen – untere Grenze
     anteile: { grund: summe("brutto_bis", "grund"), zuschlag: summe("brutto_bis", "zuschlag"), option: summe("brutto_bis", "option") },
     anteile_von: { grund: summe("brutto_von", "grund"), zuschlag: summe("brutto_von", "zuschlag"), option: summe("brutto_von", "option") },
@@ -408,19 +434,24 @@ export function preisBerechnen(daten, e, gewaehlt = []) {
 /**
  * Sind alle Bedingungen eines Eintrags (Regel oder Unterlage) erfüllt?
  * gilt_bis (JJJJ-MM-TT): Nach diesem Tag entfällt der Eintrag von selbst, etwa
- * wenn eine Frist abgelaufen ist. nicht_region: Bei diesen Lagen entfällt er;
- * ohne Angabe zur Lage bleibt er sichtbar.
+ * wenn eine Frist abgelaufen ist. nicht_<feld> (z. B. nicht_region): Bei diesen
+ * Angaben entfällt er; ohne Angabe bleibt er sichtbar. Die Auswahlfelder nennt
+ * e.felder (ohne: die der Kaufbegutachtung).
  */
 export function bedingungErfuellt(eintrag, e) {
   if (eintrag.objekt && eintrag.objekt !== "beide" && eintrag.objekt !== e.objekt) return false;
   if (eintrag.gilt_bis && e.heute && e.heute > eintrag.gilt_bis) return false;
-  if (eintrag.nicht_region && e.region && eintrag.nicht_region.includes(e.region)) return false;
+  const felder = e.felder || AUSWAHL_FELDER;
+  for (const feld of felder) {
+    const nicht = eintrag[`nicht_${feld}`];
+    if (nicht && e[feld] && nicht.includes(e[feld])) return false;
+  }
   if (eintrag.von !== undefined || eintrag.bis !== undefined) {
     if (e.baujahr === null || e.baujahr === undefined) return false;
     if (eintrag.von !== undefined && e.baujahr < eintrag.von) return false;
     if (eintrag.bis !== undefined && e.baujahr > eintrag.bis) return false;
   }
-  for (const feld of ["heizung", "nutzung", "region"]) {
+  for (const feld of felder) {
     if (eintrag[feld] && !(e[feld] && eintrag[feld].includes(e[feld]))) return false;
   }
   for (const [name, an] of Object.entries(e.schalter || {})) {
@@ -466,10 +497,11 @@ function regelText(regel, sprache) {
  * passen – in beiden Ansichten, damit die kompakte der Anfang der vollen bleibt.
  */
 export function hinweise(daten, e, sprache = "de") {
+  const reihe = kategorien(daten);
   const passend = daten.regeln
     .map((regel, reihenfolge) => ({ regel, reihenfolge }))
     .filter(({ regel }) => bedingungErfuellt(regel, e))
-    .sort((a, b) => KATEGORIEN.indexOf(a.regel.kategorie) - KATEGORIEN.indexOf(b.regel.kategorie) || a.reihenfolge - b.reihenfolge)
+    .sort((a, b) => reihe.indexOf(a.regel.kategorie) - reihe.indexOf(b.regel.kategorie) || a.reihenfolge - b.reihenfolge)
     .map(({ regel }) => regel);
   for (const regel of passend.filter((r) => r.vor)) {
     if (!passend.some((r) => r.id === regel.vor)) continue;
@@ -532,9 +564,12 @@ const einzeilig = (text, laenge) => kuerzen(String(text || "").replace(/\s+/g, "
 
 /**
  * Text und mailto-Adresse der E-Mail „Angebot anfordern“: Objekt, Eckdaten, gewählte
- * Leistungen mit Bruttopreisen (kostenlose als „kostenlos“), Gesamtpreis brutto, Termine, vorhandene und
+ * Leistungen mit Bruttopreisen (kostenlose als „kostenlos“, solche ohne Preis als „auf
+ * Anfrage“), Gesamtpreis brutto, Freitextfelder der Seite, vorhandene und
  * fehlende unverzichtbare Unterlagen und die Bitte um das verbindliche Angebot.
- * t sind die Texte der Oberfläche (oberflaeche.js, Abschnitt mail).
+ * t sind die Texte der Oberfläche (oberflaeche.js, Abschnitt mail). felder sind die
+ * Freitextfelder in Anzeigereihenfolge: „adresse“ kommt in den Betreff, alle anderen
+ * (z. B. termin, notar) stehen mit ihrer Beschriftung t[name] unter dem Gesamtpreis.
  *
  * Damit E-Mail-Programme den Link sicher öffnen, bleibt der Text (Betreff +
  * Inhalt) unter grenze Zeichen: Zuerst werden lange Unterlagen-Namen gekürzt,
@@ -550,24 +585,24 @@ export function anfrage({ daten, t, eingabe: e, gewaehlt = [], vorhanden = [], f
   const fehlenListe = liste.filter((u) => u.prio === 1 && !da.has(u.id)).map((u) => u.text);
   const objektName = daten.text[s][e.objekt === "efh" ? "objekt_efh" : "objekt_etw"];
   const adresse = einzeilig(felder.adresse, 160);
-  const termin = einzeilig(felder.termin, 120);
-  const notar = einzeilig(felder.notar, 120);
+  const weitere = Object.entries(felder).filter(([name]) => name !== "adresse")
+    .map(([name, wert]) => [name, einzeilig(wert, 120)]).filter(([, wert]) => wert);
   const betreff = adresse ? `${t.betreff}: ${objektName}, ${kuerzen(adresse, 80)}` : `${t.betreff}: ${objektName}`;
 
   const kopf = [t.anhang, "", t.anrede, "", t.einleitung, "", `${t.objekt}: ${objektName}`];
   if (adresse) kopf.push(`${t.adresse}: ${adresse}`);
   if (e.flaeche) kopf.push(`${t.flaeche}: ${String(e.flaeche).replace(".", s === "de" ? "," : ".")} m²`);
   if (e.baujahr) kopf.push(`${t.baujahr}: ${e.baujahr}`);
-  if (e.heizung) kopf.push(`${t.heizung}: ${label(daten.eingaben.heizung, e.heizung, s)}`);
-  if (e.nutzung) kopf.push(`${t.nutzung}: ${label(daten.eingaben.nutzung, e.nutzung, s)}`);
-  if (e.region) kopf.push(`${t.region}: ${label(daten.eingaben.region, e.region, s)}`);
+  for (const feld of auswahlFelder(daten)) {
+    if (e[feld]) kopf.push(`${t[feld]}: ${label(daten.eingaben[feld], e[feld], s)}`);
+  }
   const besonders = schalterListe(daten).filter((x) => e.schalter && e.schalter[x.name]).map((x) => x[s]);
   if (besonders.length) kopf.push(`${t.besonderheiten}: ${besonders.join("; ")}`);
   kopf.push("", `${t.leistungen}:`);
   for (const p of preis.posten) {
     const vorsatz = p.art === "zuschlag" ? `${t.zuschlag}: `
       : p.art === "grund" && p.stufe === "kompakt" && p.eintrag[s].paket ? `${p.eintrag[s].paket}: ` : "";
-    const betrag = p.kostenlos ? t.kostenlos : euroSpanne(p.brutto_von, p.brutto_bis, s);
+    const betrag = p.anfrage ? t.auf_anfrage : p.kostenlos ? t.kostenlos : euroSpanne(p.brutto_von, p.brutto_bis, s);
     kopf.push(`- ${vorsatz}${p.eintrag[s].name}: ${betrag}`);
     // Komplett: die enthaltenen Leistungen einzeln darunter, damit das Büro sieht, was gewählt ist.
     if (p.stufe === "komplett") {
@@ -576,9 +611,9 @@ export function anfrage({ daten, t, eingabe: e, gewaehlt = [], vorhanden = [], f
     }
   }
   kopf.push(`${ersetzen(t.gesamt, { mwst: preis.mwst_prozent })}: ${euroSpanne(preis.brutto_von, preis.brutto_bis, s)}`);
-  if (termin || notar) kopf.push("");
-  if (termin) kopf.push(`${t.termin}: ${termin}`);
-  if (notar) kopf.push(`${t.notar}: ${notar}`);
+  if (preis.anfrage && t.anfrage_hinweis) kopf.push(t.anfrage_hinweis);
+  if (weitere.length) kopf.push("");
+  for (const [name, wert] of weitere) kopf.push(`${t[name]}: ${wert}`);
   const fuss = ["", t.bitte, "", t.gruss];
 
   const bauen = ({ laenge = Infinity, nurAnzahl = false, fehlenHoechstens = Infinity }) => {
