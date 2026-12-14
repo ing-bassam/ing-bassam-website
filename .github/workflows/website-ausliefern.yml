@@ -64,7 +64,7 @@ jobs:
       id-token: write       # Nachweis gegenüber GitHub Pages
     environment:
       name: github-pages
-      url: ${{ steps.auslieferung.outputs.page_url }}
+      url: ${{ steps.auslieferung.outputs.page_url || steps.auslieferung2.outputs.page_url }}
 
     steps:
       - name: Repository auschecken
@@ -88,6 +88,11 @@ jobs:
         timeout-minutes: 5
         run: python tools/indexnow.py --vergleichen "$RUNNER_TEMP/website" --merken "$RUNNER_TEMP/zu-melden.txt"
 
+      # Kennung des ausgelieferten Stands: Die Live-Prüfung unten liest sie
+      # zurück und erkennt so, ob der neue Stand wirklich online ist.
+      - name: Kennung des Stands ablegen
+        run: git rev-parse HEAD > "$RUNNER_TEMP/website/ausgeliefert.txt"
+
       - name: Pages vorbereiten
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
@@ -96,9 +101,41 @@ jobs:
         with:
           path: ${{ runner.temp }}/website
 
+      # GitHub findet das eben hochgeladene Artefakt manchmal noch nicht
+      # („No artifacts named github-pages were found“, im Dezember 2026 bei
+      # etwa jedem achten Lauf). Dann hilft ein zweiter Versuch nach kurzer
+      # Pause; vorher musste der Lauf von Hand neu gestartet werden.
       - name: Auf GitHub Pages veröffentlichen
         id: auslieferung
+        continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Kurz warten vor dem zweiten Versuch
+        if: steps.auslieferung.outcome == 'failure'
+        run: sleep 45
+
+      - name: Auf GitHub Pages veröffentlichen (zweiter Versuch)
+        id: auslieferung2
+        if: steps.auslieferung.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      # Rot, wenn der neue Stand nach 10 Minuten nicht online ist. Der
+      # Zeitstempel in der Adresse umgeht den Zwischenspeicher von Pages.
+      - name: Prüfen, ob der neue Stand online ist
+        timeout-minutes: 12
+        run: |
+          soll="$(cat "$RUNNER_TEMP/website/ausgeliefert.txt")"
+          for versuch in $(seq 1 20); do
+            ist="$(curl -fsS --max-time 20 "https://ing-bassam.de/ausgeliefert.txt?t=$(date +%s)" || true)"
+            if [ "$ist" = "$soll" ]; then
+              echo "Online: $soll"
+              exit 0
+            fi
+            echo "Versuch $versuch: online ist „${ist:-nichts}“, erwartet $soll"
+            sleep 30
+          done
+          echo "::error::Der neue Stand ist nach 10 Minuten nicht online. Lauf neu starten (Actions → Website ausliefern → Re-run)."
+          exit 1
 
       # Ein Fehler hier färbt die Auslieferung nicht rot; die wöchentliche
       # Prüfung meldet verpasste Seiten nach.
