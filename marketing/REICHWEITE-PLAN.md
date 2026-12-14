@@ -1,5 +1,21 @@
 # Reichweite und Aufträge über die Website – Phasenplan
 
+## Arbeitsstand vom 05.12.2026
+
+Ziel sind mehr passende Anfragen für die Kaufbegutachtung privater Käufer in Berlin und für die technische Due Diligence bei Mietwohnhäusern und Portfolios. Ausgangspunkt sind die bestehenden deutschen und englischen Leistungsseiten sowie die bereits veröffentlichte Überarbeitung der Suchtexte und internen Verweise aus [PR #284](https://github.com/ing-bassam/ing-bassam-website/pull/284). Die früheren Phasen stehen als Verlauf weiter unten.
+
+| Reihenfolge | Arbeitspaket | Abnahme |
+|---|---|---|
+| 1 | Normenindex der Fachbibliothek prüfen. Der Wochenlauf meldet den Stand 16.10.2026. Geänderte oder zurückgezogene Ausgaben gegen DIN Media prüfen, Fundstellen nachvollziehbar dokumentieren und das Prüfdatum nach dem Abgleich aktualisieren. | Der Wochenlauf erkennt den aktuellen Stand. Betroffene Entwürfe bestehen die Normstands- und Freigabeprüfung. [Issue #299](https://github.com/ing-bassam/ing-bassam-website/issues/299) |
+| 2 | Die vorhandenen Entwürfe zur Kaufberatung sichten. Bei Mängeln nach dem Kauf den Ablauf zur technischen Dokumentation prüfen. Beim GEG-Beitrag vor der Freigabe die Pflichten des Eigentümers und Fristen anhand amtlicher Quellen abgleichen. | Pro Entwurf sind Zielgruppe, Zeitpunkt im Kaufprozess und passender Leistungsverweis nachvollziehbar. Der Inhaber entscheidet über die Freigabe. [PR #296](https://github.com/ing-bassam/ing-bassam-website/pull/296) · [PR #289](https://github.com/ing-bassam/ing-bassam-website/pull/289) |
+| 3 | Die vier Pfade Kaufbegutachtung und Due Diligence auf Deutsch und Englisch abnehmen. Jeweils von einem einschlägigen Fachbeitrag über die Leistung bis zur Kontaktmöglichkeit gehen. Umfang, Honorar und Anfrage auf Übereinstimmung prüfen. | Die passenden Leistungsseiten sind von Beiträgen erreichbar. Kanonische Adressen, gegenseitige Sprachverweise, Sitemap und Kontaktziele stimmen. Die Texte zu Messverfahren entsprechen dem Angebot des Büros. [PR #297](https://github.com/ing-bassam/ing-bassam-website/pull/297) |
+| 4 | Den Zweig `kaufberatung-reichweite` mit der aktuellen Artikelerstellung und den Notion-Auswahlwerten abgleichen. Suchbegriffe, Themenzuordnung und Leistungsverweise einzeln übernehmen, soweit sie zum heutigen Ablauf passen. | Ein privates Kaufthema führt zur Kaufbegutachtung, ein Investorenthema zur Due Diligence. Bestehende Themen bleiben korrekt zugeordnet. Die Änderung läuft lokal mit Testdaten. |
+| 5 | In der Search Console je Leistungsseite und Sprache einen Ausgangswert für die letzten 28 Tage erfassen. Suchanfragen, Impressionen, Klicks und CTR jeweils mit dem folgenden gleich langen Zeitraum vergleichen. Das Büro zählt passende Anfragen je Leistung intern. | Der Vergleich enthält Zeitraum, Seite und Suchanfragen mit ausreichend Impressionen. Eine weitere Inhaltsänderung stützt sich auf eine konkrete Beobachtung oder eine Rückmeldung aus Anfragen. |
+
+Der [Wochenbericht 27.11.–03.12.2026](https://github.com/ing-bassam/ing-bassam-website/issues/298) meldet elf Entwürfe zur Freigabe, sechs in Prüfung und keine Veröffentlichung. Die nächste Runde beginnt deshalb mit der Sichtung des Bestands. Für den fachlichen Abgleich sind aktuelle Normen und amtliche Quellen erforderlich.
+
+## Bisheriger Phasenverlauf
+
 > Nachtrag 18.11.2026: Wertrechner (deutsch und englisch), Gewährleistungsfrist- und Taupunkt-Rechner sowie die Übersicht `/werkzeuge/` wurden entfernt, damit die Website nicht überladen wirkt. Die alten Adressen leiten weiter (`WEITERLEITUNGEN` in `tools/website_bauen.py`). Geblieben ist der Mängelanzeige-Generator, erreichbar über „Checklisten und Vorlagen“. Die Angaben dazu weiter unten beschreiben den früheren Stand.
 
 Stand: 2026-10-03. Ziel: mehr Anfragen über ing-bassam.de. Die Phasen bauen aufeinander auf;
