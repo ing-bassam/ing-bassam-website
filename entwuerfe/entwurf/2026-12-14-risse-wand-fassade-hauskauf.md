@@ -44,7 +44,7 @@ Ein drittes Merkmal ist der Zustand der Umgebung. Bleiben Fenster und Türen in 
 
 Auch die Art der Fläche spielt eine Rolle. An Außenwänden mit starker Sonneneinstrahlung dehnt sich der Putz im Sommer aus und zieht sich im Winter zusammen. Das erzeugt feine Risse, ohne dass der Baugrund eine Rolle spielt. Eine Wand im Schatten, die auf der Nordseite reißt, ist in dieser Hinsicht weniger leicht zu erklären. Der Käufer sollte deshalb nicht nur einen Riss betrachten, sondern das Haus einmal umrunden und die Risse als Gesamtbild erfassen.
 
-Eine Faustregel gibt es dabei nicht, und eine feste Zahl, ab wann ein Riss bedenklich ist, nennt dieser Beitrag bewusst nicht. Nach der Einordnung eines Fachverlags lässt sich aus Verlauf und Form eines Risses in vielen Fällen auf seine Ursache schließen.[^1] Wer die Merkmale kennt, kann bei der Besichtigung also gezielt hinschauen. Eine Entwarnung für das ganze Haus folgt daraus allein noch nicht.
+Eine Faustregel gibt es dabei nicht, und eine feste Zahl, ab wann ein Riss bedenklich ist, nennt dieser Beitrag bewusst nicht. Nach der Einordnung eines Fachverlags erlauben Verlauf und Form eines Risses oft eine erste Einschätzung seiner Ursache.[^1] Wer die Merkmale kennt, kann bei der Besichtigung also gezielt hinschauen. Eine Entwarnung für das ganze Haus folgt daraus allein noch nicht.
 
 ## Welche Rissbilder auf Setzung oder ein Tragwerksproblem hindeuten
 
@@ -72,11 +72,11 @@ Temperatur und Materialwechsel führen zu Rissen, ohne dass etwas nachgegeben ha
 
 Umbauten sind die vierte Gruppe. Wurde in einer tragenden Wand eine Tür oder ein Durchbruch geschaffen, muss die Last anders abgeleitet werden. Fehlt ein ausreichender Träger, reißt die Wand darüber. Auch ein nachträglich ausgebauter Keller, ein neuer Anbau oder ein aufgestocktes Geschoss ändern die Lasten. Fragen Sie beim Hauskauf deshalb nach der Baugeschichte, und lassen Sie sich Umbauten erklären, die zeitlich vor dem Auftreten der Risse liegen.
 
-Die Zuordnung zu einer Ursache gelingt bei der Besichtigung nur teilweise. Ein Fachverlag ordnet Risse nach ihrem Entstehungsort, etwa in putzbedingte und konstruktionsbedingte Risse,[^1] und oft wirken mehrere Ursachen zugleich. Für den Käufer genügt zunächst die Frage, ob ein Riss nur an der Oberfläche liegt oder ob er auf eine Bewegung des Gebäudes hinweist. Die genaue Ursache klärt später ein Sachverständiger.
+Die Zuordnung zu einer Ursache gelingt bei der Besichtigung nur teilweise. Ein Fachverlag ordnet Risse nach ihrer Ursache, etwa in putzbedingte und konstruktionsbedingte Risse,[^1] und oft wirken mehrere Ursachen zugleich. Für den Käufer genügt zunächst die Frage, ob ein Riss nur an der Oberfläche liegt oder ob er auf eine Bewegung des Gebäudes hinweist. Die genaue Ursache klärt später ein Sachverständiger.
 
 ## Was Käufer bei der Besichtigung selbst beobachten und festhalten können
 
-Eine gute Besichtigung beginnt vor dem Haus. Gehen Sie einmal um das Gebäude, bevor Sie hineingehen, und betrachten Sie jede Fassade aus einigen Metern Abstand. Aus der Entfernung sehen Sie durchgehende Linien, Versätze und Knicke besser als aus der Nähe. Achten Sie auch auf Anbauten, Sockel, Kellerfenster und die Stelle, an der das Haus auf das Gelände trifft. Notieren Sie, an welcher Himmelsrichtung welche Risse liegen.
+Eine gute Besichtigung beginnt vor dem Haus. Gehen Sie einmal um das Gebäude, bevor Sie hineingehen, und betrachten Sie jede Fassade aus einigen Metern Abstand. Aus der Entfernung sehen Sie durchgehende Linien, Versätze und Knicke besser als aus der Nähe. Achten Sie auch auf Anbauten, Sockel, Kellerfenster und die Stelle, an der das Haus auf das Gelände trifft. Notieren Sie, in welcher Himmelsrichtung welche Risse liegen.
 
 Danach folgt der Blick von innen. Wenn Sie mit einer Taschenlampe flach an der Wand entlangleuchten, treten Risse im Streiflicht deutlicher hervor. Prüfen Sie, ob ein Riss außen eine Fortsetzung innen hat, denn ein Riss, der durch die Wand geht, wiegt schwerer als einer auf einer Seite. Öffnen und schließen Sie Fenster und Türen in der Nähe der Risse. Legen Sie notfalls eine Kugel oder ein rundes Gefäß auf den Boden und beobachten Sie, ob sie rollt. Das ist ein grober Hinweis auf eine Neigung des Bodens.
 
@@ -122,7 +122,7 @@ Je nach Fragestellung kommen weitere Verfahren in Betracht, teils unter Hinzuzie
 
 Die Grenze eines Gutachtens liegt in dem, was sichtbar und messbar ist. Hinter Putz, Verkleidungen und Möbeln bleiben Risse verdeckt, und ein Zustand zu einem Zeitpunkt sagt nichts über die weitere Entwicklung. Ein Sachverständiger beschreibt deshalb Zustand, Risiken und mögliche Maßnahmen, aber er ersetzt keine Prüfung durch Statiker oder Baugrundgutachter, wenn die Fragestellung sie verlangt. Auch Kosten nennt er nur als Rahmen, nie als feste Zusage.
 
-Gutachten gibt es in verschiedenen Formen. Ein Privatgutachten beauftragt der Käufer selbst, es dient seiner Entscheidung vor dem Kauf. Von einem Gerichtsgutachten spricht man, wenn ein Gericht den Sachverständigen auswählt und beauftragt. Das selbständige Beweisverfahren erlaubt nach § 485 der Zivilprozessordnung (ZPO) unter bestimmten Voraussetzungen eine gerichtlich angeordnete Begutachtung, auch ohne laufenden Rechtsstreit, etwa wenn ein rechtliches Interesse an der Feststellung von Zustand oder Ursache eines Sachmangels besteht.[^2] Ob ein solches Verfahren im Einzelfall sinnvoll ist, beurteilt ein Rechtsanwalt.
+Gutachten gibt es in verschiedenen Formen. Ein Privatgutachten beauftragt der Käufer selbst, es dient seiner Entscheidung vor dem Kauf. Von einem Gerichtsgutachten spricht man, wenn ein Gericht den Sachverständigen auswählt und beauftragt. Das selbständige Beweisverfahren erlaubt nach § 485 der Zivilprozessordnung (ZPO) unter bestimmten Voraussetzungen eine gerichtlich angeordnete Begutachtung, auch ohne laufenden Rechtsstreit, etwa wenn ein rechtliches Interesse an der Feststellung des Zustands einer Sache oder der Ursache eines Sachmangels besteht.[^2] Ob ein solches Verfahren im Einzelfall sinnvoll ist, beurteilt ein Rechtsanwalt.
 
 ## Wann Sie bei Rissen fachliche Hilfe brauchen und was der nächste Schritt ist
 
