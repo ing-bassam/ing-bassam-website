@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   HOECHSTENS_HINWEISE, anfrage, aufzaehlung, bruttoCent, bytesZuBase64url, eingabeLesen, entschluesseln, euro, euroSpanne,
-  fragmentAktion, hinweise, kostenlos, kurzfassung, linkBauen, linkLesen, nettoCent, optionBrutto, optionenGruppen, paketStufen, preisBerechnen,
+  fragmentAktion, hinweise, kostenlos, kurzfassung, linkBauen, linkLesen, nettoCent, optionBrutto, optionenGruppen, paketStufen, preisBerechnen, pruefumfang,
   schluesselErzeugen, schluesselForm, sprungZiel, unterlagen, verschluesseln, zuschlaegeFuer,
 } from "../angebot/kaufbegutachtung/angebot.js";
 import { UI } from "../angebot/kaufbegutachtung/oberflaeche.js";
@@ -143,6 +143,22 @@ test("Zwei Pakete: Paketbau prüft Preis, Inhalt und Texte von Komplett", () => 
   delete d.pakete.efh.komplett.de.name;
   assert.throws(() => paketBauen(d), (f) => ["komplett.netto", "Option gibtsnicht unbekannt", "efh.grund.en: paket/fuer",
     "efh.komplett.de: paket/name/fuer"].every((x) => f.message.includes(x)));
+});
+
+test("Prüfumfang: Komplett zählt seine Prüfpunkte auf, Mail nennt sie, Paketbau prüft die Stufe", () => {
+  const d = JSON.parse(JSON.stringify(MIT_PAKETEN));
+  const punkt = (stufe, t) => ({ stufe, de: { t, d: "" }, en: { t: `${t} en` } });
+  d.pakete.etw.pruefumfang = [punkt("kompakt", "Keller"), punkt("komplett", "Dach"), punkt("komplett", "Fassade")];
+  const daten = paketBauen(d);
+  assert.deepEqual(pruefumfang(daten, "etw").map((x) => x.de.t), ["Keller", "Dach", "Fassade"]);
+  assert.deepEqual(pruefumfang(daten, "efh"), []);
+  assert.deepEqual(paketStufen(daten, "etw")[1].dazu.map((o) => o.de.name), ["Dach", "Fassade"]);
+  const ein = eingabeLesen({ objekt: "etw" }, daten).eingabe;
+  const mail = anfrage({ daten, t: UI.de.mail, eingabe: ein, sprache: "de" }).text;
+  assert.match(mail, / {2}\+ Dach\n {2}\+ Fassade/);
+  assert.doesNotMatch(mail, /\+ Fotos Wohnung/);
+  d.pakete.etw.pruefumfang.push({ stufe: "extra", de: { t: "X" }, en: {} });
+  assert.throws(() => paketBauen(d), (f) => f.message.includes("pruefumfang[3]: stufe") && f.message.includes("pruefumfang[3].en.t"));
 });
 
 // ------------------------------------------------------------ Paketbau
