@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /*
- * Verschlüsselt die Inhalte der privaten Angebotsseite Kaufbegutachtung.
+ * Verschlüsselt die Inhalte der privaten Angebotsseiten: Kaufbegutachtung
+ * (angebot/kaufbegutachtung/) und Abnahme (angebot/abnahme/). Welche Seite, sagt
+ * --seite kaufbegutachtung|abnahme (ohne Angabe: kaufbegutachtung). Den Code der
+ * Seiten teilen sich beide in angebot/gemeinsam/.
  *
  * Warum: Preise, Optionen, Zuschläge, Hinweise nach Baujahr, Pflichten nach dem
  * Kauf, Unterlagen und Texte sollen nicht öffentlich auf ing-bassam.de stehen.
@@ -15,12 +18,15 @@
  *
  * Aufruf (im Hauptordner des Repositorys, Node 22 oder neuer, ohne Zusatzpakete):
  *
- *   Neuen Schlüssel anlegen (einmalig oder beim Schlüsselwechsel):
+ *   Neuen Schlüssel anlegen (einmalig je Seite oder beim Schlüsselwechsel):
  *     node tools/angebot_verschluesseln.mjs --schluessel-erzeugen <schluessel.txt> [--ueberschreiben]
  *
  *   Inhalte verschlüsseln (nach jeder Änderung an inhalte.json):
- *     node tools/angebot_verschluesseln.mjs --daten <inhalte.json> --schluessel <schluessel.txt>
- *         [--ausgabe angebot/kaufbegutachtung/paket.js] [--links <Private_Links.md>]
+ *     node tools/angebot_verschluesseln.mjs [--seite abnahme] --daten <inhalte.json> --schluessel <schluessel.txt>
+ *         [--ausgabe angebot/<seite>/paket.js] [--links <Private_Links.md>]
+ *
+ *   Jede Seite hat ihren eigenen Schlüssel. inhalte.json kann mit "seite": "abnahme"
+ *   sagen, wohin sie gehört; passt das nicht zu --seite, bricht das Werkzeug ab.
  *
  *   --links schreibt zusätzlich die vier fertigen Links (Deutsch/Englisch,
  *   Wohnung/Haus) mit einer kurzen Anleitung in eine Datei außerhalb des Repositorys.
@@ -28,8 +34,8 @@
  *   Nach dem Verschlüsseln setzt das Werkzeug die Versionskennungen („?v=…“) in
  *   index.html und app.js neu, damit Browser die neue Fassung laden (siehe unten).
  *
- *   Nur die Versionskennungen neu setzen (nach Änderungen an app.js, angebot.js,
- *   oberflaeche.js, angebot.css oder leistungen/seiten.css; braucht keinen Schlüssel):
+ *   Nur die Versionskennungen aller Seiten neu setzen (nach Änderungen an Dateien in
+ *   angebot/ oder an leistungen/seiten.css; braucht keinen Schlüssel):
  *     node tools/angebot_verschluesseln.mjs --versionen
  *
  * Neu verschlüsseln mit demselben Schlüssel: Die Links bleiben gültig.
@@ -43,11 +49,32 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   KATEGORIEN, OBJEKTE, PAKET_VERSION, base64ZuBytes, linkBauen, schluesselErzeugen, verschluesseln,
-} from "../angebot/kaufbegutachtung/angebot.js";
+} from "../angebot/gemeinsam/angebot.js";
 
 export const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const STANDARD_AUSGABE = resolve(WURZEL, "angebot", "kaufbegutachtung", "paket.js");
-export const ADRESSE = "https://ing-bassam.de/angebot/kaufbegutachtung/";
+
+/**
+ * Die privaten Angebotsseiten. auswahl: Pflicht-Auswahlfelder in „eingaben“ (Reihenfolge
+ * wie auf der Seite); kategorien: erlaubte Kategorien der Hinweise in Anzeigereihenfolge.
+ */
+export const SEITEN = {
+  kaufbegutachtung: {
+    titel: "Kaufbegutachtung", auswahl: ["heizung", "nutzung", "region"], kategorien: KATEGORIEN,
+  },
+  abnahme: {
+    titel: "Abnahme", auswahl: ["vertrag", "bezug"], kategorien: ["recht", "pruefen", "tipp"],
+  },
+};
+const seiteLesen = (seite) => {
+  if (!SEITEN[seite]) throw new Error(`Unbekannte Seite: ${seite} (erlaubt: ${Object.keys(SEITEN).join(", ")})`);
+  return SEITEN[seite];
+};
+/** paket.js der Seite (absolut). */
+export const ausgabeFuer = (seite) => (seiteLesen(seite), resolve(WURZEL, "angebot", seite, "paket.js"));
+/** Öffentliche Adresse der Seite. */
+export const adresseFuer = (seite) => (seiteLesen(seite), `https://ing-bassam.de/angebot/${seite}/`);
+export const STANDARD_AUSGABE = ausgabeFuer("kaufbegutachtung");
+export const ADRESSE = adresseFuer("kaufbegutachtung");
 
 // Zuschläge, die (auch) über ein Merkmal des Objekts zutreffen. Die Merkmale
 // erscheinen auf der Seite als Kästchen beim Zuschlag.
@@ -76,10 +103,15 @@ export function imRepository(pfad, wurzel = WURZEL) {
  * Eingaben, Regeln, Unterlagen und Texte, ergänzt die Merkmale der Zuschläge
  * und prüft alle Verweise. Wirft einen Fehler mit allen Befunden.
  */
-export function paketBauen(inhalte) {
+export function paketBauen(inhalte, seite = "kaufbegutachtung") {
+  const vorgaben = seiteLesen(seite);
   const d = kopie(inhalte);
   const fehler = [];
   const pruefe = (bedingung, text) => { if (!bedingung) fehler.push(text); };
+
+  // Gehört inhalte.json zu einer anderen Seite? (Ohne Angabe: nur für die Kaufbegutachtung, wie bisher.)
+  pruefe(d.seite === seite || (d.seite === undefined && seite === "kaufbegutachtung"),
+    `inhalte.json gehört zur Seite ${d.seite || "kaufbegutachtung"}, nicht zu ${seite} ("seite" in inhalte.json oder --seite prüfen)`);
 
   pruefe(zahl(d.mwst) && d.mwst > 0 && d.mwst < 1, "mwst muss eine Zahl zwischen 0 und 1 sein (z. B. 0.19)");
   pruefe(d.kontakt && /@/.test(d.kontakt.email || ""), "kontakt.email fehlt");
@@ -91,7 +123,11 @@ export function paketBauen(inhalte) {
     const spanne = zahl(o.netto_von) && zahl(o.netto_bis) && o.netto_von > 0 && o.netto_bis >= o.netto_von;
     // Kostenlose Extras: "kostenlos": true und/oder "netto": 0 – die Seite zeigt dann „kostenlos“.
     const frei = (o.kostenlos === true && o.netto === undefined) || (o.netto === 0 && o.netto_von === undefined);
-    pruefe(fest || spanne || frei, `Option ${id}: netto oder netto_von/netto_bis fehlt`);
+    // Ohne Preis „auf Anfrage“ (z. B. Abnahme des Gemeinschaftseigentums): zählt nicht zur Summe.
+    const anfrage = o.auf_anfrage === true;
+    pruefe(o.auf_anfrage === undefined || typeof o.auf_anfrage === "boolean", `Option ${id}: auf_anfrage muss true oder false sein`);
+    pruefe(!anfrage || (!fest && !spanne && o.kostenlos === undefined && o.netto === undefined), `Option ${id}: auf Anfrage, aber mit Preis`);
+    pruefe(fest || spanne || frei || anfrage, `Option ${id}: netto oder netto_von/netto_bis fehlt`);
     pruefe(o.kostenlos === undefined || typeof o.kostenlos === "boolean", `Option ${id}: kostenlos muss true oder false sein`);
     pruefe(o.kostenlos !== true || (!fest && !spanne), `Option ${id}: kostenlos, aber mit Preis`);
     for (const s of ["de", "en"]) pruefe(o[s] && o[s].name && o[s].text, `Option ${id}: Name/Text ${s} fehlt`);
@@ -149,23 +185,30 @@ export function paketBauen(inhalte) {
   }
   eingaben.schalter = schalter;
   for (const [name, x] of Object.entries(schalter)) {
-    pruefe(OBJEKTE.includes(x.objekt) && x.de && x.en, `Merkmal ${name}: objekt/de/en fehlt`);
+    pruefe((OBJEKTE.includes(x.objekt) || x.objekt === "beide") && x.de && x.en, `Merkmal ${name}: objekt/de/en fehlt`);
   }
 
   const ids = (feld) => new Set((eingaben[feld] || []).map((x) => x.id));
-  const auswahl = { heizung: ids("heizung"), nutzung: ids("nutzung"), region: ids("region") };
+  const auswahl = Object.fromEntries(vorgaben.auswahl.map((feld) => [feld, ids(feld)]));
   for (const feld of Object.keys(auswahl)) pruefe(auswahl[feld].size > 0, `eingaben.${feld} fehlt`);
+  for (const feld of Object.keys(eingaben)) {
+    pruefe(feld === "schalter" || vorgaben.auswahl.includes(feld), `eingaben.${feld} gehört nicht zur Seite ${seite}`);
+  }
+  // Die Seite zeigt die Auswahlfelder in der Reihenfolge von „eingaben“.
+  const geordnet = { ...Object.fromEntries(vorgaben.auswahl.filter((f) => eingaben[f]).map((f) => [f, eingaben[f]])), schalter };
   const regelIds = new Set();
   for (const r of d.regeln || []) {
     const ort = `Regel ${r.id}`;
     pruefe(r.id && !regelIds.has(r.id), `${ort}: ID fehlt oder doppelt`);
     regelIds.add(r.id);
-    pruefe(KATEGORIEN.includes(r.kategorie), `${ort}: Kategorie ${r.kategorie} unbekannt`);
+    pruefe(vorgaben.kategorien.includes(r.kategorie), `${ort}: Kategorie ${r.kategorie} unbekannt`);
     pruefe(["etw", "efh", "beide"].includes(r.objekt), `${ort}: objekt ${r.objekt} unbekannt`);
     for (const feld of Object.keys(auswahl)) {
       for (const wert of r[feld] || []) pruefe(auswahl[feld].has(wert), `${ort}: ${feld} ${wert} unbekannt`);
     }
-    for (const wert of r.nicht_region || []) pruefe(auswahl.region.has(wert), `${ort}: nicht_region ${wert} unbekannt`);
+    for (const feld of Object.keys(auswahl)) {
+      for (const wert of r[`nicht_${feld}`] || []) pruefe(auswahl[feld].has(wert), `${ort}: nicht_${feld} ${wert} unbekannt`);
+    }
     pruefe(r.gilt_bis === undefined || (/^\d{4}-\d{2}-\d{2}$/.test(r.gilt_bis) && !Number.isNaN(Date.parse(r.gilt_bis))),
       `${ort}: gilt_bis muss ein Datum JJJJ-MM-TT sein`);
     for (const id of r.empfiehlt || []) pruefe(Boolean(optionen[id]), `${ort}: empfiehlt unbekannte Option ${id}`);
@@ -201,24 +244,30 @@ export function paketBauen(inhalte) {
     text[s] = Object.fromEntries(TEXTE.map((k) => [k, d.text[s][k]]));
     for (const k of TEXTE_WAHLWEISE) if (d.text[s][k] !== undefined) text[s][k] = d.text[s][k];
   }
-  return {
+  const paket = {
     format: PAKET_VERSION,
     stand: d.stand,
     mwst: d.mwst,
     kontakt: { email: d.kontakt.email, telefon: d.kontakt.telefon || "" },
     pakete: d.pakete,
     optionen,
-    eingaben,
+    eingaben: geordnet,
     regeln: d.regeln,
     unterlagen: d.unterlagen,
     text,
   };
+  // Andere Seiten bringen ihre Kategorien mit; das Paket der Kaufbegutachtung bleibt wie bisher.
+  if (seite !== "kaufbegutachtung") {
+    paket.seite = seite;
+    paket.kategorien = vorgaben.kategorien;
+  }
+  return paket;
 }
 
 /** Inhalt von paket.js (LF, ohne Klartext). */
-export function paketDatei(paket) {
+export function paketDatei(paket, seite = "kaufbegutachtung") {
   return [
-    "// Kaufbegutachtung – verschlüsseltes Inhaltspaket der privaten Angebotsseite.",
+    `// ${seiteLesen(seite).titel} – verschlüsseltes Inhaltspaket der privaten Angebotsseite.`,
     "// AES-GCM mit 256-Bit-Schlüssel; iv und daten sind Base64. Ohne den Schlüssel aus",
     "// dem privaten Link ist der Inhalt nicht lesbar.",
     "// Erzeugt mit tools/angebot_verschluesseln.mjs – nicht von Hand ändern.",
@@ -239,7 +288,8 @@ export function paketDatei(paket) {
 // tests/angebot.test.mjs prüft, dass sie zum aktuellen Inhalt passen.
 
 /** Seite, deren Verweise versioniert werden (Pfad relativ zum Hauptordner). */
-export const SEITE = "angebot/kaufbegutachtung/index.html";
+export const seiteHtml = (seite) => (seiteLesen(seite), `angebot/${seite}/index.html`);
+export const SEITE = seiteHtml("kaufbegutachtung");
 const KENNUNG = "[0-9a-f]{10}";
 // index.html: href/src auf eigene .js/.css-Dateien unter /angebot/ und /leistungen/
 // (leistungen/seiten.css ist das gemeinsame Stylesheet der Leistungsseiten).
@@ -254,10 +304,11 @@ export function kennung(text) {
 }
 
 /**
- * Berechnet die Dateien der Seite mit aktuellen Kennungen, ohne etwas zu schreiben.
+ * Berechnet die Dateien aller Seiten (oder der genannten) mit aktuellen Kennungen, ohne
+ * etwas zu schreiben. Gemeinsame Dateien (angebot/gemeinsam/) kommen einmal vor.
  * Ergebnis: Map absoluter Pfad → { alt, neu } für jede Datei, die Verweise enthält.
  */
-export function versionenBerechnen(wurzel = WURZEL) {
+export function versionenBerechnen(wurzel = WURZEL, seiten = Object.keys(SEITEN)) {
   const fassungen = new Map(); // Pfad → Inhalt mit aktuellen Kennungen
   const ergebnis = new Map();
   const fassung = (pfad, kette = []) => {
@@ -276,19 +327,19 @@ export function versionenBerechnen(wurzel = WURZEL) {
     fassungen.set(pfad, neu);
     return neu;
   };
-  fassung(resolve(wurzel, SEITE));
+  for (const seite of seiten) fassung(resolve(wurzel, seiteHtml(seite)));
   return ergebnis;
 }
 
 /** Dateien, deren Kennungen nicht zum aktuellen Inhalt passen (relative Pfade). */
-export function versionenVeraltet(wurzel = WURZEL) {
-  return [...versionenBerechnen(wurzel)].filter(([, x]) => x.alt !== x.neu).map(([p]) => relative(wurzel, p).replace(/\\/g, "/"));
+export function versionenVeraltet(wurzel = WURZEL, seiten = undefined) {
+  return [...versionenBerechnen(wurzel, seiten)].filter(([, x]) => x.alt !== x.neu).map(([p]) => relative(wurzel, p).replace(/\\/g, "/"));
 }
 
 /** Schreibt die aktuellen Kennungen in index.html und app.js. Gibt die geänderten Dateien zurück. */
-export function versionenSetzen(wurzel = WURZEL) {
+export function versionenSetzen(wurzel = WURZEL, seiten = undefined) {
   const geaendert = [];
-  for (const [pfad, x] of versionenBerechnen(wurzel)) {
+  for (const [pfad, x] of versionenBerechnen(wurzel, seiten)) {
     if (x.alt === x.neu) continue;
     schreiben(pfad, x.neu);
     geaendert.push(relative(wurzel, pfad).replace(/\\/g, "/"));
@@ -307,9 +358,10 @@ export function links(schluessel, basis = ADRESSE) {
 }
 
 /** Private_Links.md: Links und Anleitung (enthält den Schlüssel – nur außerhalb des Repositorys). */
-export function linksDatei({ schluessel, datenPfad, schluesselPfad, linksPfad }) {
-  const zeilen = links(schluessel).map((x) => `| ${x.sprache} | ${x.objekt} | ${x.link} |`);
-  return `# Private Links – Kaufbegutachtung: Preise und Optionen
+export function linksDatei({ schluessel, datenPfad, schluesselPfad, linksPfad, seite = "kaufbegutachtung" }) {
+  const zeilen = links(schluessel, adresseFuer(seite)).map((x) => `| ${x.sprache} | ${x.objekt} | ${x.link} |`);
+  const opt = seite === "kaufbegutachtung" ? "" : ` --seite ${seite}`;
+  return `# Private Links – ${seiteLesen(seite).titel}: Preise und Optionen
 
 **Vertraulich.** Jeder Link enthält den Schlüssel (der Teil nach \`#k=\`). Wer den Link hat, sieht
 Preise, Optionen, Hinweise und Unterlagenliste. Nur an Interessenten nach einer Anfrage schicken,
@@ -331,10 +383,10 @@ Der Teil \`&o=wohnung\` oder \`&o=haus\` wählt nur vor, welches Objekt beim Öf
 2. Im Hauptordner des Repositorys ausführen:
 
    \`\`\`
-   node tools/angebot_verschluesseln.mjs --daten "${datenPfad}" --schluessel "${schluesselPfad}"
+   node tools/angebot_verschluesseln.mjs${opt} --daten "${datenPfad}" --schluessel "${schluesselPfad}"
    \`\`\`
 
-3. Die geänderten Dateien \`angebot/kaufbegutachtung/paket.js\`, \`index.html\` und \`app.js\` per Pull Request
+3. Die geänderten Dateien \`angebot/${seite}/paket.js\`, \`index.html\` und \`app.js\` per Pull Request
    einreichen und mergen. (Das Werkzeug hat in \`index.html\` und \`app.js\` neue Versionskennungen gesetzt, damit
    Browser nicht die alte Fassung aus dem Zwischenspeicher zeigen.) Der Schlüssel bleibt gleich – alle verschickten Links funktionieren weiter und zeigen die neuen Preise.
 
@@ -349,7 +401,7 @@ Der Teil \`&o=wohnung\` oder \`&o=haus\` wählt nur vor, welches Objekt beim Öf
 2. Neu verschlüsseln und diese Datei mit den neuen Links neu schreiben:
 
    \`\`\`
-   node tools/angebot_verschluesseln.mjs --daten "${datenPfad}" --schluessel "${schluesselPfad}" --links "${linksPfad}"
+   node tools/angebot_verschluesseln.mjs${opt} --daten "${datenPfad}" --schluessel "${schluesselPfad}" --links "${linksPfad}"
    \`\`\`
 
 3. \`paket.js\`, \`index.html\` und \`app.js\` per Pull Request einreichen und mergen. Danach funktionieren **alle alten Links nicht mehr**;
@@ -363,11 +415,18 @@ function schreiben(pfad, inhalt) {
 }
 
 function argumente(liste) {
-  const a = { ueberschreiben: false, versionen: false };
+  const a = { ueberschreiben: false, versionen: false, seite: "kaufbegutachtung" };
   for (let i = 0; i < liste.length; i += 1) {
     const name = liste[i];
     if (name === "--ueberschreiben") a.ueberschreiben = true;
     else if (name === "--versionen") a.versionen = true;
+    else if (name === "--seite") {
+      const wert = liste[i + 1];
+      if (!wert || wert.startsWith("--")) throw new Error("--seite braucht einen Namen (kaufbegutachtung oder abnahme)");
+      seiteLesen(wert);
+      a.seite = wert;
+      i += 1;
+    }
     else if (["--daten", "--schluessel", "--ausgabe", "--links", "--schluessel-erzeugen"].includes(name)) {
       const wert = liste[i + 1];
       if (!wert || wert.startsWith("--")) throw new Error(`${name} braucht einen Pfad`);
@@ -413,23 +472,23 @@ export async function main(liste = process.argv.slice(2)) {
   }
 
   if (!a.daten || !a.schluessel) {
-    throw new Error("Aufruf: --daten <inhalte.json> --schluessel <schluessel.txt> [--ausgabe <paket.js>] [--links <Private_Links.md>]"
+    throw new Error("Aufruf: [--seite kaufbegutachtung|abnahme] --daten <inhalte.json> --schluessel <schluessel.txt> [--ausgabe <paket.js>] [--links <Private_Links.md>]"
       + " oder --versionen");
   }
   const schluessel = schluesselLesen(a.schluessel);
-  const inhalt = paketBauen(JSON.parse(readFileSync(a.daten, "utf8")));
+  const inhalt = paketBauen(JSON.parse(readFileSync(a.daten, "utf8")), a.seite);
   const paket = await verschluesseln(inhalt, schluessel);
-  const ausgabe = a.ausgabe || STANDARD_AUSGABE;
-  schreiben(ausgabe, paketDatei(paket));
+  const ausgabe = a.ausgabe || ausgabeFuer(a.seite);
+  schreiben(ausgabe, paketDatei(paket, a.seite));
   const optionen = Object.keys(inhalt.optionen).length;
   console.log(`Paket geschrieben: ${imRepository(ausgabe) ? relative(WURZEL, ausgabe) : ausgabe} (${inhalt.regeln.length} Regeln, ${optionen} Optionen, `
     + `${Math.round(paket.daten.length / 1024)} KB verschlüsselt).`);
-  if (ausgabe === STANDARD_AUSGABE) {
+  if (ausgabe === ausgabeFuer(a.seite)) {
     const geaendert = versionenSetzen();
     if (geaendert.length) console.log(`Versionskennungen neu gesetzt: ${geaendert.join(", ")}.`);
   }
   if (a.links) {
-    schreiben(a.links, linksDatei({ schluessel, datenPfad: a.daten, schluesselPfad: a.schluessel, linksPfad: a.links }));
+    schreiben(a.links, linksDatei({ schluessel, datenPfad: a.daten, schluesselPfad: a.schluessel, linksPfad: a.links, seite: a.seite }));
     console.log(`Links geschrieben: ${a.links} (Inhalt wird nicht angezeigt).`);
   }
   return 0;

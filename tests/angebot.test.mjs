@@ -1,5 +1,6 @@
-// Tests für die private Angebotsseite Kaufbegutachtung (angebot/kaufbegutachtung/)
-// und das Werkzeug tools/angebot_verschluesseln.mjs.
+// Tests für die privaten Angebotsseiten Kaufbegutachtung (angebot/kaufbegutachtung/) und
+// Abnahme (angebot/abnahme/), ihren gemeinsamen Code (angebot/gemeinsam/) und das
+// Werkzeug tools/angebot_verschluesseln.mjs.
 //
 // Alle Daten hier sind erfundene Beispiele mit einem Testschlüssel – der echte
 // Schlüssel und die echten Inhalte (inhalte.json) liegen nie im Repository.
@@ -10,14 +11,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  HOECHSTENS_HINWEISE, anfrage, aufzaehlung, bruttoCent, bytesZuBase64url, eingabeLesen, entschluesseln, euro, euroSpanne,
+  HOECHSTENS_HINWEISE, anfrage, aufAnfrage, auswahlFelder, aufzaehlung, bruttoCent, bytesZuBase64url, eingabeLesen, entschluesseln, euro, euroSpanne,
   fragmentAktion, hinweise, kostenlos, kurzfassung, linkBauen, linkLesen, nettoCent, optionBrutto, optionenGruppen, paketStufen, preisBerechnen, pruefumfang,
   schluesselErzeugen, schluesselForm, sprungZiel, unterlagen, verschluesseln, zuschlaegeFuer,
-} from "../angebot/kaufbegutachtung/angebot.js";
+} from "../angebot/gemeinsam/angebot.js";
 import { UI } from "../angebot/kaufbegutachtung/oberflaeche.js";
+import { KONFIG as KONFIG_ABNAHME, UI as UI_ABNAHME } from "../angebot/abnahme/oberflaeche.js";
 import { PAKET } from "../angebot/kaufbegutachtung/paket.js";
+import { PAKET as PAKET_ABNAHME } from "../angebot/abnahme/paket.js";
 import {
-  WURZEL, imRepository, kennung, linksDatei, main, paketBauen, paketDatei, versionenSetzen, versionenVeraltet,
+  SEITEN, WURZEL, adresseFuer, ausgabeFuer, imRepository, kennung, linksDatei, main, paketBauen, paketDatei, versionenSetzen, versionenVeraltet,
 } from "../tools/angebot_verschluesseln.mjs";
 
 // Testschlüssel: die Bytes 0, 1, 2, … 31 – nur für diese Tests.
@@ -262,11 +265,14 @@ test("Falscher, fehlender oder kaputter Schlüssel ergibt nichts", async () => {
 });
 
 test("Ausgeliefertes paket.js hat das erwartete Format und ist ohne Schlüssel nicht lesbar", async () => {
-  assert.deepEqual(Object.keys(PAKET).sort(), ["daten", "iv", "v"]);
-  assert.equal(PAKET.v, 1);
-  assert.match(PAKET.iv, /^[A-Za-z0-9+/]{16}$/);
-  assert.match(PAKET.daten, /^[A-Za-z0-9+/]+={0,2}$/);
-  assert.equal(await entschluesseln(PAKET, TESTSCHLUESSEL), null);
+  for (const paket of [PAKET, PAKET_ABNAHME]) {
+    assert.deepEqual(Object.keys(paket).sort(), ["daten", "iv", "v"]);
+    assert.equal(paket.v, 1);
+    assert.match(paket.iv, /^[A-Za-z0-9+/]{16}$/);
+    assert.match(paket.daten, /^[A-Za-z0-9+/]+={0,2}$/);
+    assert.equal(await entschluesseln(paket, TESTSCHLUESSEL), null);
+  }
+  assert.notEqual(PAKET_ABNAHME.daten, PAKET.daten, "jede Seite hat ihr eigenes Paket");
 });
 
 test("Schlüssel ist zufällig, 32 Bytes, Base64url", () => {
@@ -352,15 +358,17 @@ test("Fragment: Objekt- und Sprachumschalter behalten den Schlüssel", () => {
 });
 
 test("Seite: interne Sprünge werden abgefangen, Sprungziele sind fokussierbar", () => {
-  const app = readFileSync(join(WURZEL, "angebot", "kaufbegutachtung", "app.js"), "utf8");
-  const html = readFileSync(join(WURZEL, "angebot", "kaufbegutachtung", "index.html"), "utf8");
+  const app = readFileSync(join(WURZEL, "angebot", "gemeinsam", "seite.js"), "utf8");
+  for (const seite of Object.keys(SEITEN)) {
+    const html = readFileSync(join(WURZEL, "angebot", seite, "index.html"), "utf8");
+    assert.ok(html.includes('<a class="skip-link" href="#inhalt">'), seite);
+    assert.ok(html.includes('<main id="inhalt" tabindex="-1">'), seite);
+  }
   assert.ok(app.includes(`closest('a[href^="#"]')`), "Klick auf interne Links wird abgefangen");
   assert.ok(app.includes("ereignis.preventDefault()"));
   assert.ok(app.includes("scrollIntoView"));
   assert.match(app, /addEventListener\("hashchange"[\s\S]*?fragmentAktion\(/, "hashchange entscheidet über fragmentAktion");
   assert.ok(app.includes("if (!schluessel) return;"), "adresseMerken schreibt nie einen Link ohne Schlüssel");
-  assert.ok(html.includes('<a class="skip-link" href="#inhalt">'));
-  assert.ok(html.includes('<main id="inhalt" tabindex="-1">'));
 });
 
 // ------------------------------------------------------------------ Preis
@@ -627,11 +635,24 @@ function schluesselPfade(knoten, pfad = "") {
   return Object.entries(knoten).flatMap(([k, v]) => schluesselPfade(v, `${pfad}.${k}`));
 }
 
-test("Oberflächentexte: Deutsch und Englisch vollständig, ohne Beträge", () => {
-  assert.deepEqual(schluesselPfade(UI.en).sort(), schluesselPfade(UI.de).sort());
-  const alle = JSON.stringify(UI);
-  assert.doesNotMatch(alle, EUROBETRAG);
-  assert.ok(UI.de.mail.bitte === "Bitte senden Sie mir das verbindliche Angebot mit Bedingungen und Widerrufsbelehrung.");
+test("Oberflächentexte: Deutsch und Englisch vollständig, ohne Beträge (beide Seiten)", () => {
+  for (const ui of [UI, UI_ABNAHME]) {
+    assert.deepEqual(schluesselPfade(ui.en).sort(), schluesselPfade(ui.de).sort());
+    assert.doesNotMatch(JSON.stringify(ui), EUROBETRAG);
+    assert.ok(ui.de.mail.bitte === "Bitte senden Sie mir das verbindliche Angebot mit Bedingungen und Widerrufsbelehrung.");
+  }
+  // Gemeinsame Texte kommen aus angebot/gemeinsam/, die eigenen der Seite gehen vor.
+  assert.equal(UI.de.zur_auswahl, UI_ABNAHME.de.zur_auswahl);
+  assert.equal(UI_ABNAHME.de.mail.betreff, "Abnahme – meine Auswahl");
+  assert.equal(UI.de.mail.betreff, "Kaufbegutachtung – meine Auswahl");
+  assert.equal(UI.de.schritt_ende.t, "Notar");
+  // Jedes Freitextfeld der Abnahme hat Beschriftung und Mail-Bezeichnung.
+  for (const name of KONFIG_ABNAHME.felder) {
+    for (const s of ["de", "en"]) {
+      assert.ok(UI_ABNAHME[s][`feld_${name}`], `feld_${name} ${s}`);
+      if (name !== "adresse") assert.ok(UI_ABNAHME[s].mail[name], `mail.${name} ${s}`);
+    }
+  }
 });
 
 // --------------------------------------------------------------- Werkzeug
@@ -687,22 +708,27 @@ test("Versionskennungen in index.html und app.js passen zum aktuellen Inhalt", (
     "Veraltete Versionskennungen – bitte ausführen: node tools/angebot_verschluesseln.mjs --versionen");
 });
 
-test("Versionskennungen: jeder Skript- und Style-Verweis der Seite ist versioniert", () => {
-  const ordner = join(WURZEL, "angebot", "kaufbegutachtung");
-  const html = readFileSync(join(ordner, "index.html"), "utf8");
-  const app = readFileSync(join(ordner, "app.js"), "utf8");
-  const verweise = [...html.matchAll(/\b(?:href|src)="([^"]+\.(?:js|css)[^"]*)"/g)].map((t) => t[1]);
-  assert.ok(verweise.length >= 5, verweise.join(", "));
-  for (const v of verweise) assert.match(v, /^\/(?:angebot|leistungen)\/[\w./-]+\.(?:js|css)\?v=[0-9a-f]{10}$/, v);
-  const importe = [...app.matchAll(/\bfrom\s*"([^"]+)"/g)].map((t) => t[1]);
-  assert.equal(importe.length, 3);
-  for (const v of importe) assert.match(v, /^\.\/[\w-]+\.js\?v=[0-9a-f]{10}$/, v);
-  // Vorab geladene Module brauchen genau dieselbe Adresse wie der Import, sonst lädt der Browser doppelt.
-  for (const name of ["paket.js", "angebot.js"]) {
-    const aus = importe.find((v) => v.startsWith(`./${name}?`));
-    assert.ok(html.includes(`<link rel="modulepreload" href="/angebot/kaufbegutachtung/${aus.slice(2)}">`), name);
+test("Versionskennungen: jeder Skript- und Style-Verweis beider Seiten ist versioniert", () => {
+  const gemeinsam = readFileSync(join(WURZEL, "angebot", "gemeinsam", "seite.js"), "utf8");
+  const angebotImport = gemeinsam.match(/from\s*"\.\/(angebot\.js\?v=[0-9a-f]{10})"/)[1];
+  for (const seite of Object.keys(SEITEN)) {
+    const ordner = join(WURZEL, "angebot", seite);
+    const html = readFileSync(join(ordner, "index.html"), "utf8");
+    const app = readFileSync(join(ordner, "app.js"), "utf8");
+    const verweise = [...html.matchAll(/\b(?:href|src)="([^"]+\.(?:js|css)[^"]*)"/g)].map((t) => t[1]);
+    assert.ok(verweise.length >= 5, verweise.join(", "));
+    for (const v of verweise) assert.match(v, /^\/(?:angebot|leistungen)\/[\w./-]+\.(?:js|css)\?v=[0-9a-f]{10}$/, v);
+    const importe = [...app.matchAll(/\bfrom\s*"([^"]+)"/g)].map((t) => t[1]);
+    assert.equal(importe.length, 3, seite);
+    for (const v of importe) assert.match(v, /^\.{1,2}\/(?:gemeinsam\/)?[\w-]+\.js\?v=[0-9a-f]{10}$/, v);
+    assert.ok(importe.some((v) => v.startsWith("../gemeinsam/seite.js?v=")), `${seite}: gemeinsame Oberfläche`);
+    // Vorab geladene Module brauchen genau dieselbe Adresse wie der Import, sonst lädt der Browser doppelt.
+    const paket = importe.find((v) => v.startsWith("./paket.js?"));
+    assert.ok(html.includes(`<link rel="modulepreload" href="/angebot/${seite}/${paket.slice(2)}">`), `${seite}: paket.js`);
+    assert.ok(html.includes(`<link rel="modulepreload" href="/angebot/gemeinsam/${angebotImport}">`), `${seite}: angebot.js`);
+    assert.ok(html.includes(`<script type="module" src="/angebot/${seite}/app.js?v=`), `${seite}: eigenes app.js`);
+    assert.ok(app.includes("import(`./paket.js?frisch=${Date.now()}`)"), "Notfall-Import bleibt unversioniert");
   }
-  assert.ok(app.includes("import(`./paket.js?frisch=${Date.now()}`)"), "Notfall-Import bleibt unversioniert");
 });
 
 test("Versionskennungen: neue paket.js ändert die Adressen von paket.js und app.js", () => {
@@ -723,10 +749,11 @@ test("Versionskennungen: neue paket.js ändert die Adressen von paket.js und app
       + '<link rel="modulepreload" href="/angebot/kaufbegutachtung/paket.js">\n'
       + '<script type="module" src="/angebot/kaufbegutachtung/app.js"></script>\n'
       + '<link rel="icon" href="/favicon.svg">\n');
-    assert.deepEqual(versionenVeraltet(wurzel).sort(), beide);
-    assert.deepEqual(versionenSetzen(wurzel).sort(), beide);
-    assert.deepEqual(versionenVeraltet(wurzel), []);
-    assert.deepEqual(versionenSetzen(wurzel), [], "zweiter Lauf ändert nichts");
+    const nur = ["kaufbegutachtung"];
+    assert.deepEqual(versionenVeraltet(wurzel, nur).sort(), beide);
+    assert.deepEqual(versionenSetzen(wurzel, nur).sort(), beide);
+    assert.deepEqual(versionenVeraltet(wurzel, nur), []);
+    assert.deepEqual(versionenSetzen(wurzel, nur), [], "zweiter Lauf ändert nichts");
     const lesen = (name) => readFileSync(join(seite, name), "utf8");
     const app1 = lesen("app.js");
     const html1 = lesen("index.html");
@@ -738,8 +765,8 @@ test("Versionskennungen: neue paket.js ändert die Adressen von paket.js und app
 
     // Neu verschlüsselt: paket.js ändert sich → app.js und index.html bekommen neue Kennungen.
     writeFileSync(join(seite, "paket.js"), "export const PAKET = { v: 2 };\n");
-    assert.deepEqual(versionenVeraltet(wurzel).sort(), beide);
-    versionenSetzen(wurzel);
+    assert.deepEqual(versionenVeraltet(wurzel, nur).sort(), beide);
+    versionenSetzen(wurzel, nur);
     const app2 = lesen("app.js");
     assert.notEqual(app2, app1);
     assert.ok(lesen("index.html").includes(`/app.js?v=${kennung(app2)}"`));
@@ -747,5 +774,134 @@ test("Versionskennungen: neue paket.js ändert die Adressen von paket.js und app
     assert.equal(kennung("a\r\nb"), kennung("a\nb"), "CRLF und LF ergeben dieselbe Kennung");
   } finally {
     rmSync(wurzel, { recursive: true, force: true });
+  }
+});
+
+// ------------------------------------------------------------ Seite Abnahme
+//
+// Die Abnahme nutzt denselben Code mit eigenen Auswahlfeldern (vertrag, bezug), eigenen
+// Kategorien (recht, pruefen, tipp) und Leistungen „auf Anfrage“.
+
+const ABNAHME = (() => {
+  const d = JSON.parse(JSON.stringify(MIT_PAKETEN));
+  d.seite = "abnahme";
+  d.pakete.etw.optionen = ["foto", "weg"];
+  d.pakete.etw.zuschlaege = [];
+  d.pakete.efh.zuschlaege = [];
+  d.optionen.weg = { auf_anfrage: true, ...nameText("Gemeinschaftseigentum", "Je nach Anlage.") };
+  d.eingaben = {
+    vertrag: [{ id: "bautraeger", ...zweisprachig("Bauträger") }, { id: "vob", ...zweisprachig("VOB/B") }],
+    bezug: [{ id: "nein", ...zweisprachig("Nein") }, { id: "ja", ...zweisprachig("Ja") }],
+    schalter: { fbh: { objekt: "beide", ...zweisprachig("Fußbodenheizung") } },
+  };
+  d.regeln = [
+    regel("t1", "tipp", "beide"),
+    regel("p1", "pruefen", "beide", { fbh: true }),
+    regel("v1", "recht", "beide", { vertrag: ["vob"] }),
+    regel("w1", "recht", "beide"),
+    regel("e1", "recht", "beide", { nicht_bezug: ["ja"], empfiehlt: ["weg"] }),
+  ];
+  d.unterlagen = { etw: [unterlage("v", 1), unterlage("b", 2, { vertrag: ["bautraeger"] })], efh: [unterlage("v", 1)] };
+  return d;
+})();
+const AB = paketBauen(ABNAHME, "abnahme");
+const ea = (roh) => eingabeLesen(roh, AB).eingabe;
+
+test("Abnahme: Paketbau übernimmt Seite, Kategorien und eigene Auswahlfelder", () => {
+  assert.equal(AB.seite, "abnahme");
+  assert.deepEqual(AB.kategorien, ["recht", "pruefen", "tipp"]);
+  assert.deepEqual(auswahlFelder(AB), ["vertrag", "bezug"]);
+  assert.deepEqual(Object.keys(AB.eingaben), ["vertrag", "bezug", "schalter"]);
+  // Das Paket der Kaufbegutachtung bleibt im alten Format (ohne seite und kategorien).
+  assert.equal(DATEN.seite, undefined);
+  assert.equal(DATEN.kategorien, undefined);
+  assert.deepEqual(auswahlFelder(DATEN), ["heizung", "nutzung", "region"]);
+  assert.equal(ausgabeFuer("abnahme"), join(WURZEL, "angebot", "abnahme", "paket.js"));
+  assert.equal(adresseFuer("abnahme"), "https://ing-bassam.de/angebot/abnahme/");
+});
+
+test("Abnahme: Paketbau lehnt Inhalte der falschen Seite ab", () => {
+  assert.throws(() => paketBauen(ABNAHME), /gehört zur Seite abnahme, nicht zu kaufbegutachtung/);
+  assert.throws(() => paketBauen({ ...BEISPIEL, seite: "abnahme" }, "abnahme"),
+    (fehler) => ["eingaben.vertrag fehlt", "eingaben.heizung gehört nicht zur Seite abnahme", "Kategorie pflicht unbekannt"]
+      .every((teil) => fehler.message.includes(teil)));
+  assert.throws(() => paketBauen(BEISPIEL, "abnahme"), /gehört zur Seite kaufbegutachtung, nicht zu abnahme/);
+  assert.throws(() => paketBauen(ABNAHME, "baubegleitung"), /Unbekannte Seite: baubegleitung/);
+  const falsch = structuredClone(ABNAHME);
+  falsch.regeln[4].nicht_bezug = ["vielleicht"];
+  assert.throws(() => paketBauen(falsch, "abnahme"), /nicht_bezug vielleicht unbekannt/);
+});
+
+test("Abnahme: Hinweise nach eigenen Kategorien und Feldern, Merkmal für beide Objektarten", () => {
+  const ids = (roh) => hinweise(AB, ea(roh), "de").alle.map((x) => x.id);
+  assert.deepEqual(ids({ objekt: "etw" }), ["w1", "e1", "t1"], "Rechtliches zuerst, ohne Angabe bleibt e1");
+  assert.deepEqual(ids({ objekt: "etw", vertrag: "vob", bezug: "ja" }), ["v1", "w1", "t1"], "nicht_bezug blendet e1 aus");
+  assert.deepEqual(ids({ objekt: "efh", schalter: { fbh: true } }), ["w1", "e1", "p1", "t1"]);
+  assert.deepEqual(ids({ objekt: "etw", schalter: { fbh: true } }), ["w1", "e1", "p1", "t1"], "Merkmal „beide“ gilt auch für Wohnungen");
+  assert.ok(hinweise(AB, ea({ objekt: "etw" }), "de").empfohlen.has("weg"));
+  assert.deepEqual(unterlagen(AB, ea({ objekt: "etw", vertrag: "bautraeger" }), "de").map((u) => u.id), ["v", "b"]);
+  assert.equal(ea({ objekt: "etw", vertrag: "gibtsnicht" }).vertrag, "", "unbekannte Auswahl gilt als leer");
+});
+
+test("Abnahme: Leistung „auf Anfrage“ ohne Preis, nicht in der Summe, in der E-Mail genannt", () => {
+  assert.ok(aufAnfrage(AB.optionen.weg));
+  assert.equal(kostenlos(AB.optionen.weg), false);
+  assert.deepEqual(optionBrutto(AB.optionen.weg, AB.mwst), [0, 0]);
+  const ohne = preisBerechnen(AB, ea({ objekt: "etw" }), ["foto"]);
+  const mit = preisBerechnen(AB, ea({ objekt: "etw" }), ["foto", "weg"]);
+  assert.equal(mit.brutto_bis, ohne.brutto_bis);
+  assert.equal(mit.anfrage, true);
+  assert.equal(ohne.anfrage, false);
+  assert.ok(mit.posten.find((p) => p.id === "weg").anfrage);
+
+  const m = anfrage({
+    daten: AB, t: UI_ABNAHME.de.mail, eingabe: ea({ objekt: "etw", vertrag: "vob", bezug: "nein" }), gewaehlt: ["weg"],
+    felder: { adresse: "Neubauweg 2", termin: "12. März", bautraeger: "Muster Bau GmbH" }, sprache: "de",
+  });
+  assert.equal(m.betreff, "Abnahme – meine Auswahl: Eigentumswohnung, Neubauweg 2");
+  for (const teil of ["Vertrag: VOB/B", "Eingezogen: Nein", "- Gemeinschaftseigentum: auf Anfrage", UI_ABNAHME.de.mail.anfrage_hinweis,
+    "Abnahmetermin: 12. März", "Bauträger/Baufirma: Muster Bau GmbH"]) {
+    assert.ok(m.text.includes(teil), teil);
+  }
+  assert.ok(!m.text.includes("Notartermin"));
+  assert.ok(!m.text.includes("Baujahr"));
+  const en = anfrage({ daten: AB, t: UI_ABNAHME.en.mail, eingabe: ea({ objekt: "etw" }), gewaehlt: ["weg"], sprache: "en" });
+  assert.ok(en.text.includes("- Gemeinschaftseigentum EN: on request"));
+
+  const falsch = structuredClone(ABNAHME);
+  falsch.optionen.weg.netto = 100;
+  assert.throws(() => paketBauen(falsch, "abnahme"), /Option weg: auf Anfrage, aber mit Preis/);
+});
+
+test("Werkzeug mit --seite abnahme: eigenes Paket, eigene Links, falsche Seite wird abgelehnt", async () => {
+  const ordner = mkdtempSync(join(tmpdir(), "angebot-abnahme-"));
+  const original = console.log;
+  const ausgaben = [];
+  console.log = (...teile) => ausgaben.push(teile.join(" "));
+  try {
+    const schluesselPfad = join(ordner, "schluessel.txt");
+    const datenPfad = join(ordner, "inhalte.json");
+    const ausgabe = join(ordner, "paket.js");
+    const linksPfad = join(ordner, "Private_Links.md");
+    writeFileSync(datenPfad, JSON.stringify(ABNAHME));
+    await main(["--schluessel-erzeugen", schluesselPfad]);
+    await assert.rejects(() => main(["--daten", datenPfad, "--schluessel", schluesselPfad, "--ausgabe", ausgabe]), /gehört zur Seite abnahme/);
+    await assert.rejects(() => main(["--seite", "--daten"]), /--seite braucht einen Namen/);
+    await assert.rejects(() => main(["--seite", "unbekannt", "--daten", datenPfad]), /Unbekannte Seite/);
+    await main(["--seite", "abnahme", "--daten", datenPfad, "--schluessel", schluesselPfad, "--ausgabe", ausgabe, "--links", linksPfad]);
+    const schluessel = readFileSync(schluesselPfad, "utf8").trim();
+    const datei = readFileSync(ausgabe, "utf8");
+    assert.match(datei, /^\/\/ Abnahme – verschlüsseltes Inhaltspaket/);
+    const { PAKET: neu } = await import(pathToFileURL(ausgabe).href);
+    assert.deepEqual(await entschluesseln(neu, schluessel), AB);
+    const md = readFileSync(linksPfad, "utf8");
+    assert.ok(md.startsWith("# Private Links – Abnahme"));
+    assert.ok(md.includes(`https://ing-bassam.de/angebot/abnahme/#k=${schluessel}&o=haus&l=en`));
+    assert.ok(md.includes("angebot_verschluesseln.mjs --seite abnahme --daten"));
+    assert.ok(md.includes("`angebot/abnahme/paket.js`"));
+    for (const zeile of ausgaben) assert.ok(!zeile.includes(schluessel), "Schlüssel nie in der Ausgabe");
+  } finally {
+    console.log = original;
+    rmSync(ordner, { recursive: true, force: true });
   }
 });
