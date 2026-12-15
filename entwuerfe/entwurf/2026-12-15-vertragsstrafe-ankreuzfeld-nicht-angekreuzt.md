@@ -40,11 +40,11 @@ Ein Auftragnehmer forderte Restlohn, der Auftraggeber rechnete mit einer Vertrag
 
 ## Worum gestritten wurde: Restlohn gegen Vertragsstrafe
 
-Die Klägerin hatte Arbeiten für die Beklagte ausgeführt und verlangte den restlichen Werklohn, also den noch offenen Teil ihrer Vergütung (Rn. 1). Die Beklagte rechnete dagegen mit einer Vertragsstrafe auf (Rn. 5). Eine Vertragsstrafe ist die Summe, die ein Auftragnehmer zahlen muss, wenn er einen vereinbarten Termin überschreitet. Aufrechnen heißt, dass die eigene Gegenforderung von der Forderung der anderen Seite abgezogen wird.
+Die Klägerin hatte Arbeiten für die Beklagte ausgeführt und verlangte den restlichen Werklohn, also den noch offenen Teil ihrer Vergütung (Rn. 1). Die Beklagte rechnete dagegen mit einer Vertragsstrafe auf (Rn. 5). Eine Vertragsstrafe ist eine Summe, die ein Auftragnehmer etwa dann zahlen muss, wenn er einen vereinbarten Termin überschreitet. Aufrechnen heißt, dass die eigene Gegenforderung von der Forderung der anderen Seite abgezogen wird.
 
 Grundlage war ein Auftragsschreiben vom 9. Januar 2008, das die Klägerin am 24. Januar 2008 unterzeichnete (Rn. 2). Das Schreiben verwies für die Vertragsstrafen auf die Punkte 2.1 bis 2.3 der Besonderen Vertragsbedingungen. Diese Bedingungen hatte die Beklagte gestellt (Rn. 2, 3).
 
-Das Leistungsverzeichnis nannte als Termin für die Gesamtfertigstellung der Restflächen „03.2009“. Bis zum 31. März 2009 war die Klägerin nicht fertig. Die Beklagte nahm die Arbeiten am 18. September 2009 ab, also fünf Monate und 18 Tage nach dem 31. März 2009. In der Abnahmebescheinigung stand vorgedruckt, der Auftraggeber behalte sich die vereinbarte Vertragsstrafe vor (Rn. 4).
+Das Leistungsverzeichnis nannte als Termin für die Gesamtfertigstellung der Restflächen „03.2009“. Bis zum 31. März 2009 war die Klägerin nicht fertig. Die Beklagte nahm die Arbeiten am 18. September 2009 ab. In der Abnahmebescheinigung stand vorgedruckt, der Auftraggeber behalte sich die vereinbarte Vertragsstrafe vor (Rn. 4).
 
 Das Landgericht sprach der Klägerin 69.977,56 Euro zu. Es meinte, eine Vertragsstrafe sei nicht vereinbart, weil das Ankreuzfeld unter Nr. 2.1 leer geblieben war; jedenfalls sei unklar, ob dieser Punkt gelten solle (Rn. 5). Das Berufungsgericht sah das anders und gab der Beklagten recht. Die Klägerin legte Revision ein, die der Senat zugelassen hatte (Rn. 6).
 
@@ -60,7 +60,7 @@ Prozentzahlen ohne Kreuz können laut Senat die bloße Vorbereitung einer mögli
 
 Wer ein solches Formular wählt, muss sich nach dem Senat grundsätzlich daran messen lassen. Der Verwender muss dafür sorgen, dass das Feld angekreuzt wird, wenn die Klausel gelten soll. Das leere Kästchen legt nach Auffassung des Senats den Schluss nahe, dass von der Option „Vertragsstrafe“ kein Gebrauch gemacht wurde. Die Bedingung wurde dann nicht in den Vertrag eingebracht (Rn. 17).
 
-Die Rechtsgrundlage ist § 305 Abs. 1 Satz 1 BGB, die Vorschrift darüber, was Allgemeine Geschäftsbedingungen sind und wann sie Vertragsinhalt werden.[^2] Allgemeine Geschäftsbedingungen sind Vertragsbedingungen, die für viele Verträge vorformuliert sind und die eine Seite der anderen beim Vertragsschluss stellt. Der Senat legt solche Klauseln einheitlich so aus, wie verständige und redliche Vertragspartner sie unter Abwägung der Interessen der normalerweise beteiligten Kreise verstehen, ausgehend von den Verständnismöglichkeiten eines rechtlich nicht vorgebildeten durchschnittlichen Vertragspartners (Rn. 12).
+Der Senat stützt sich dabei auf § 305 Abs. 1 Satz 1 BGB (Rn. 17), die Vorschrift darüber, was Allgemeine Geschäftsbedingungen sind.[^2] Allgemeine Geschäftsbedingungen sind Vertragsbedingungen, die für viele Verträge vorformuliert sind und die eine Seite der anderen beim Vertragsschluss stellt. Der Senat legt solche Klauseln einheitlich so aus, wie verständige und redliche Vertragspartner sie unter Abwägung der Interessen der normalerweise beteiligten Kreise verstehen, ausgehend von den Verständnismöglichkeiten eines rechtlich nicht vorgebildeten durchschnittlichen Vertragspartners (Rn. 12).
 
 Zwei weitere Argumente des Berufungsgerichts ließ der Senat nicht gelten. Das Auftragsschreiben war zwar individuell auf den Auftrag zugeschnitten. Es verwies aber nur auf das Klauselwerk und enthielt keine eigene Vertragsstrafenvereinbarung (Rn. 18). Der vorgedruckte Vorbehalt in der Abnahmebescheinigung setzt eine Vereinbarung voraus, begründet sie aber nicht selbst. Einen zeitnahen Widerspruch der Klägerin vermisste das Berufungsgericht zu Unrecht, denn dafür bestand kein Anlass (Rn. 19).
 
@@ -82,7 +82,7 @@ Der Senat hat nur diesen Fall entschieden. Der Leitsatz des Gerichts gilt ausdr�
 
 Offen gelassen hat der Senat, ob die Klauseln der Beklagten mit dem Transparenzgebot vereinbar sind. Darauf kam es nicht mehr an, weil keine Vertragsstrafe vereinbart war (Rn. 21). Zur Reichweite für andere Vertragstypen oder andere Formulare enthält das Urteil keine Aussage. Ob die VOB/B vereinbart war oder eine Seite Verbraucher war, teilen die Gründe nicht mit.
 
-Das Urteil ist ein Urteil des Bundesgerichtshofs, das über die Revision in der Sache selbst entschieden hat (Rn. 22). Zu Rechtsmitteln sagt der Volltext nichts. Das Urteil stammt aus dem Jahr 2013. Die Vorschrift, auf die der Senat sich stützt, steht heute weiterhin in § 305 Abs. 1 Satz 1 BGB.[^2] Der Wortlaut des Satzes 1 beschreibt Allgemeine Geschäftsbedingungen als für eine Vielzahl von Verträgen vorformulierte Vertragsbedingungen, die eine Seite der anderen bei Vertragsschluss stellt.
+Das Urteil ist ein Urteil des Bundesgerichtshofs, das über die Revision in der Sache selbst entschieden hat (Rn. 22). Das Urteil stammt aus dem Jahr 2013. Die Vorschrift, auf die der Senat sich stützt, steht heute weiterhin in § 305 Abs. 1 Satz 1 BGB.[^2] Der Wortlaut des Satzes 1 beschreibt Allgemeine Geschäftsbedingungen als für eine Vielzahl von Verträgen vorformulierte Vertragsbedingungen, die eine Seite der anderen bei Vertragsschluss stellt.
 
 ## Häufige Fragen
 
