@@ -42,7 +42,7 @@ Der U-Wert ist der Wärmedurchgangskoeffizient, der angibt, wie viel Wärmeleist
 
 Der Anlass dieses Beitrags ist die Gesetzesänderung dieses Sommers. Das Gesetz wurde am 28. Juli 2026 im Bundesgesetzblatt verkündet und gilt seit dem 29. Juli 2026.[^2] Die Vorschrift, die früher im GEG stand, trägt heute die Nummer 36.[^1] Wer ältere Ratgeber oder Angebote mit anderen Paragrafennummern in der Hand hat, sollte die Verweise deshalb auf das neue Gesetz übertragen. Die Zahlen der Anlage 7 sind im Dezember 2026 maßgeblich; spätere Änderungen sind möglich.
 
-Die Pflicht trifft den Eigentümer, der die Arbeiten veranlasst. Ob der Handwerksbetrieb sie kennt und im Angebot berücksichtigt, ist davon getrennt zu sehen. Das Gesetz verlangt von Betrieben, die geschäftsmäßig solche Arbeiten für Eigentümer durchführen wollen, bei einem Angebot einen schriftlichen Hinweis auf ein Beratungsgespräch – dazu mehr im nächsten Abschnitt.[^1] Für den Alltag heißt das: Fragen Sie vor der Beauftragung, welcher Höchstwert für Ihr Bauteil gilt.
+Die Pflicht trifft den Eigentümer, der die Arbeiten veranlasst. Ob der Handwerksbetrieb sie kennt und im Angebot berücksichtigt, ist davon getrennt zu sehen. Für den im nächsten Abschnitt beschriebenen Fall kleiner Wohngebäude verlangt das Gesetz von Betrieben, die dort geschäftsmäßig Arbeiten für den Eigentümer durchführen wollen, mit dem Angebot einen schriftlichen Hinweis auf die Pflicht zum Beratungsgespräch.[^1] Für den Alltag heißt das: Fragen Sie vor der Beauftragung, welcher Höchstwert für Ihr Bauteil gilt.
 
 ## Wann die Höchstwerte gelten – und wann nicht
 
@@ -68,7 +68,7 @@ Wer nur die Scheibe tauscht, hat einen eigenen Maßstab. Wird bei einem Fenster 
 
 Die Anlage 7 enthält Randbedingungen für Sonderfälle. Ist der vorhandene Rahmen für die vorgeschriebene Verglasung ungeeignet, entfällt nach der Fassung der Anlage die Anforderung an die Verglasung; bei Kasten- und Verbundfenstern gibt es eine erleichterte Lösung.[^3] Die genauen Anmerkungen gehören in die Planung. Ein Fensterbauer oder Energieberater prüft, ob ein historischer Rahmen die dickere Verglasung tragen kann und ob eine Ausnahme einschlägig ist.
 
-Für weitere Fensterarten nennt die Anlage 7 eigene Werte. Fenstertüren mit Klapp-, Falt-, Schiebe- oder Hebemechanismus dürfen einen Uw-Wert von 1,6 erreichen, Pfosten-Riegel-Vorhangfassaden einen Uc-Wert von 1,5.[^3] Neue Außentüren müssen höchstens 1,8 erreichen, bezogen auf die Türfläche.[^3] Für Fenster mit Sonderverglasung, etwa Schallschutzglas oder einbruchhemmendes Glas, gelten höhere Obergrenzen von 2,0 für das Fenster und 1,6 bei reinem Verglasungstausch.[^3]
+Für weitere Fensterarten nennt die Anlage 7 eigene Werte. Fenstertüren mit Klapp-, Falt-, Schiebe- oder Hebemechanismus dürfen einen Uw-Wert von 1,6 erreichen, Pfosten-Riegel-Vorhangfassaden einen Uc-Wert von 1,5.[^3] Neue Außentüren müssen höchstens 1,8 erreichen, bezogen auf die Türfläche.[^3] Für Fenster mit Sonderverglasung, etwa bestimmtes Schallschutzglas oder einbruchhemmendes Glas, gelten höhere Obergrenzen von 2,0 für das Fenster und 1,6 bei reinem Verglasungstausch.[^3]
 
 Gewerbliche Eigentümer finden in der Anlage eine zweite Spalte. Für Zonen von Nichtwohngebäuden mit einer Raum-Solltemperatur von 12 bis unter 19 Grad Celsius gelten mildere Werte: Fenster dürfen bis 1,9 erreichen, und beim bloßen Verglasungstausch gibt es keine Anforderung.[^3] Eine Lagerhalle mit niedriger Heiztemperatur wird also anders behandelt als ein beheiztes Büro. Wer ein gemischt genutztes Gebäude besitzt, sollte die Zonen vorab sauber abgrenzen lassen.
 
@@ -88,7 +88,7 @@ Die Planung des Dachs hängt vom Bestand ab. Der U-Wert wird unter Berücksichti
 
 Die oberste Geschossdecke ist für viele Altbauten der einfachste Fall. Ist der Dachboden unbeheizt, wird oft die Decke zum Dachraum gedämmt, statt das Dach zu erneuern. Wer dabei eine kaltseitige Dämmschicht einbaut, löst nach der Anlage 7 den Wert 0,24 für diese Decke aus.[^3] Für diese Decke gibt es allerdings eine zweite, davon unabhängige Pflicht. Nach § 35 GModG müssen Eigentümer eines Wohngebäudes dafür sorgen, dass oberste Geschossdecken, die den Mindestwärmeschutz nicht erfüllen, so gedämmt sind, dass der U-Wert 0,24 W/(m²·K) nicht überschritten wird.[^7] Die Pflicht gilt als erfüllt, wenn stattdessen das darüberliegende Dach entsprechend gedämmt ist. Für selbst bewohnte Häuser mit höchstens zwei Wohnungen enthält § 35 eine Sonderregel beim Eigentümerwechsel.[^7] Ob sie Ihr Gebäude betrifft, beurteilt im Zweifel ein Rechtsanwalt.
 
-Zielgruppen sehen das Dach unterschiedlich. Der private Eigentümer eines Einfamilienhauses plant meist ein Dach in einem Zug. Eine Hausverwaltung steht vor der Frage, ob die Erneuerung der Dachdeckung ein Beschluss der Eigentümergemeinschaft ist und wie die Dämmpflicht in die Ausschreibung kommt. Ein gewerblicher Eigentümer prüft zusätzlich die Zonen mit niedriger Solltemperatur, für die 0,35 gilt. Allen gemeinsam ist: Die Dämmpflicht gehört schon in die Leistungsbeschreibung, nicht erst in die Bauphase.
+Zielgruppen sehen das Dach unterschiedlich. Der private Eigentümer eines Einfamilienhauses plant meist ein Dach in einem Zug. Eine Hausverwaltung steht vor der Frage, ob die Erneuerung der Dachdeckung ein Beschluss der Eigentümergemeinschaft ist und wie die Dämmpflicht in die Ausschreibung kommt. Ein gewerblicher Eigentümer prüft zusätzlich die Zonen mit niedriger Solltemperatur, für die 0,35 gilt.[^3] Allen gemeinsam ist: Die Dämmpflicht gehört schon in die Leistungsbeschreibung, nicht erst in die Bauphase.
 
 Ein Dach erneuern heißt auch, die Reihenfolge der Gewerke zu planen. Zimmerer, Dachdecker, Klempner und gegebenenfalls Elektriker arbeiten nacheinander an derselben Fläche. Wird die Dämmdicke erst auf der Baustelle festgelegt, entstehen leicht Abweichungen von der Berechnung. Besser ist es, die Dämmdicke und den Aufbau vor der Ausschreibung zu berechnen und in die Leistungsbeschreibung zu übernehmen. So vergleichen Sie Angebote mit gleicher Grundlage und vermeiden Nachträge während der Bauzeit.
 
@@ -112,7 +112,7 @@ Wer die Fassade dämmen lässt, sollte den Zustand der Wand vorher feststellen l
 
 ## Typische Irrtümer, Sonderfälle und was Sie vor dem Auftrag klären sollten
 
-Ein verbreiteter Irrtum lautet: Das Gesetz zwinge zum Tausch alter Fenster. Das stimmt nicht. Die Pflicht entsteht nach § 36 GModG erst, wenn Bauteile erneuert, ersetzt oder erstmals eingebaut werden.[^1] Für Fenster, Putz und Dachdeckung gibt es keinen festen Austauschzeitpunkt; eine Ausnahme ist die Dämmung der obersten Geschossdecke nach § 35 GModG.[^7] Das Gebäudemodernisierungsgesetz enthält nach der Darstellung einer Kanzlei keine bestimmten Sanierungsmaßnahmen als allgemeine Pflicht für Bestandsgebäude, wohl aber Vorgaben für neue Heizungen.[^2] Von diesen handelt der Beitrag nicht.
+Ein verbreiteter Irrtum lautet: Das Gesetz zwinge zum Tausch alter Fenster. Das stimmt nicht. Die Pflicht entsteht nach § 36 GModG erst, wenn Bauteile erneuert, ersetzt oder erstmals eingebaut werden.[^1] Für Fenster, Putz und Dachdeckung gibt es keinen festen Austauschzeitpunkt; eine Ausnahme ist die Dämmung der obersten Geschossdecke nach § 35 GModG.[^7]
 
 Ein zweiter Irrtum betrifft den Austausch einzelner Scheiben: Es heiße, nur das Fenster als Ganzes unterliege einem Grenzwert. Tatsächlich nennt die Anlage 7 auch den Ersatz der Verglasung oder eines verglasten Flügelrahmens als Auslöser mit eigenem Höchstwert für das Glas.[^3] Ein dritter Irrtum: Wer einen Putz erneuert, brauche keine Dämmung. Nach der Anlage 7 gilt der Höchstwert aber auch für die Erneuerung des Außenputzes.[^3]
 
@@ -150,7 +150,7 @@ Wird der Außenputz einer bestehenden Außenwand erneuert, gilt nach der Anlage 
 
 **Gilt die Pflicht auch für Hausverwaltungen und Gewerbeobjekte?**
 
-Ja, die Pflicht gilt für Wohn- und Nichtwohngebäude. Für Zonen von Nichtwohngebäuden mit 12 bis unter 19 Grad Celsius Raum-Solltemperatur nennt die Anlage 7 mildere Werte.[^3] Bei Gebäuden mit mehreren Eigentümern betrifft die Maßnahme das gemeinschaftliche Eigentum; die rechtliche Seite klärt ein Rechtsanwalt.
+Ja, die Pflicht gilt für Wohn- und Nichtwohngebäude. Für Zonen von Nichtwohngebäuden mit 12 bis unter 19 Grad Celsius Raum-Solltemperatur nennt die Anlage 7 mildere Werte.[^3] Bei Gebäuden mit mehreren Eigentümern klärt die rechtliche Seite ein Rechtsanwalt.
 
 **Was ändert sich durch das GModG gegenüber dem GEG?**
 
