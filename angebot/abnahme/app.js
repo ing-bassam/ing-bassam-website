@@ -3,7 +3,7 @@
  * dieser Seite und startet die gemeinsame Oberfläche (../gemeinsam/seite.js).
  * Die Adressen tragen Versionskennungen (?v=…), die tools/angebot_verschluesseln.mjs setzt.
  */
-import { PAKET } from "./paket.js?v=77a2304101";
+import { PAKET } from "./paket.js?v=3b1bcf5259";
 import { KONFIG, UI } from "./oberflaeche.js?v=9caaf904fb";
 import { angebotStarten } from "../gemeinsam/seite.js?v=4e02011cb2";
 
