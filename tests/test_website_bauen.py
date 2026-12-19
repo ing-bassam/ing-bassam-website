@@ -113,6 +113,10 @@ class Auslieferung(unittest.TestCase):
         for pfad in sorted(self.website):
             oben = pfad.split("/", 1)[0]
             endung = PurePosixPath(pfad).suffix.lower()
+            # <!-- beta-software:anfang -->
+            if pfad == ".well-known/security.txt":
+                continue
+            # <!-- beta-software:ende -->
             if oben in w.INTERN or endung in {".md", ".py", ".yml", ".yaml", ".mjs", ".ttf"} \
                     or "/." in f"/{pfad}" and pfad not in {".nojekyll"}:
                 verboten.append(pfad)

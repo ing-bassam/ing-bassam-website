@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVA-Software und Ausschreibungssoftware: BIB AVA (Beta)</title>
+<meta name="description" content="AVA-Software für Windows: Leistungsverzeichnis erstellen, Angebote prüfen, Aufmaß und Abschlagsrechnung führen. BIB AVA Beta als Testversion.">
+<meta name="theme-color" content="#0a121d">
+<meta name="robots" content="max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ing-bassam.de/software/ava-software/">
+<!-- DATENSCHUTZ: nur Dateien dieser Website; diese Seite kommt ganz ohne Skripte aus. Der Download selbst liegt bei GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fira-sans-v18-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/leistungen/seiten.css">
+<link rel="stylesheet" href="/software/software.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="BIB Ingenieurbüro für Bauwesen">
+<meta property="og:title" content="AVA-Software und Ausschreibungssoftware: BIB AVA (Beta)">
+<meta property="og:description" content="AVA-Software für Windows: Leistungsverzeichnis erstellen, Angebote prüfen, Aufmaß und Abschlagsrechnung führen. BIB AVA Beta als Testversion.">
+<meta property="og:url" content="https://ing-bassam.de/software/ava-software/">
+<meta property="og:image" content="https://ing-bassam.de/software/ava-software/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BIB AVA (Beta): Leistungsverzeichnis des Musterprojekts „Neubau Musterschule“ mit Gliederung, Positionen, Einheitspreisen und Summen.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Strukturierte Daten (werden nicht ausgeführt, nur gelesen) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Start",
+          "item": "https://ing-bassam.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software (Beta)",
+          "item": "https://ing-bassam.de/software/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BIB AVA",
+          "item": "https://ing-bassam.de/software/ava-software/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ing-bassam.de/software/ava-software/#software",
+      "name": "BIB AVA (Beta)",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "description": "AVA-Software für Windows: Leistungsverzeichnis erstellen, Angebote prüfen, Aufmaß und Abschlagsrechnung führen. BIB AVA Beta als Testversion.",
+      "inLanguage": "de",
+      "url": "https://ing-bassam.de/software/ava-software/",
+      "provider": {
+        "@id": "https://ing-bassam.de/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "description": "Kostenlose Testversion mit höchstens 10 Projekten je Programm; jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist."
+      },
+      "screenshot": [
+        "https://ing-bassam.de/software/ava-software/leistungsverzeichnis-musterprojekt.png"
+      ],
+      "softwareVersion": "0.7.5",
+      "downloadUrl": "https://github.com/bib-ingenieurbuero/BIBAVABeta-releases/releases/latest/download/BIBAVABeta-Setup.exe",
+      "datePublished": "2026-12-19"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kann ich ein Leistungsverzeichnis aus einer GAEB-Datei übernehmen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BIB AVA liest GAEB-Dateien ein, auch mit Preisen. Preise aus der Datei werden als Einheitspreise übernommen. Bei Dateien ohne Preise, etwa einer Leistungsbeschreibung in der Phase X83, weist das Importprotokoll darauf hin. Es zeigt außerdem die Summe laut Datei neben der nachgerechneten Summe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Angebote von Nachunternehmern als PDF einlesen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, wenn die PDF eine Textschicht hat. Mengen, Einheiten, Einheits- und Gesamtpreise, Bedarfs- und Alternativpositionen werden erkannt, das Protokoll gleicht die Summen ab. Eingescannte PDFs ohne Textschicht lassen sich nicht einlesen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lassen sich Aufmaß und Abschlagsrechnung im selben Programm führen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Das Aufmaß liegt im selben Projekt wie das Leistungsverzeichnis. Für die Abschlagsrechnung wählen Sie den Leistungsstand in Prozent oder übernehmen die Mengen aus dem Aufmaß."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersetzt BIB AVA die rechtliche Prüfung der Vergabeunterlagen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Das Programm rechnet und ordnet Ihre Angaben. Ob eine Ausschreibung vergaberechtlich zulässig ist und ob Preise angemessen sind, müssen Sie selbst prüfen oder prüfen lassen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Braucht BIB AVA ein Konto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Konto bei uns brauchen Sie nicht, auch keine Anmeldung bei einem Dienst. BIB AVA hat aber eine lokale Benutzerverwaltung: Beim ersten Start legen Sie auf Ihrem Rechner ein Administratorkonto an. Die Benutzerkonten und Kennwörter des Programms liegen nur auf Ihrem Rechner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet die Beta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nichts. Die Beta ist eine kostenlose Testversion mit höchstens 10 Projekten je Programm bei BIB Plan, BIB AVA und BIB Terminplan (BIB PDF und BIB CAD haben keine Projektgrenze); jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Eine kostenpflichtige Version ist geplant; einen Anspruch darauf oder einen Termin gibt es nicht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sendet das Programm meine Projektdaten an Sie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Das Programm arbeitet auf Ihrem Rechner. Projekte und Eingaben sendet es nicht an uns, es gibt kein Konto bei uns und keine Nutzungsstatistik. Nach Updates sucht es nur, wenn Sie darauf klicken oder dem beim ersten Start zugestimmt haben; dabei erhält GitHub Ihre IP-Adresse. Einzelheiten stehen in der Datenschutzerklärung zur Beta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert nach dem zehnten Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bei BIB Plan, BIB AVA und BIB Terminplan ist die Testversion für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern, und nach dem zehnten lässt sich kein weiteres neues anlegen. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Gezählte Projekte bleiben voll nutzbar, und jedes Projekt lässt sich weiter öffnen, ansehen und exportieren. Wenn Sie mehr brauchen, schreiben Sie an beta@ing-bassam.de."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Vermerk in den Ausgaben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jede Ausgabe des Programms trägt einen Hinweis auf die Software und den Beta-Status. Er zeigt Dritten, dass die Ausgabe mit einer Testversion erstellt und vom Hersteller der Software weder verfasst noch geprüft wurde. Nach den Nutzungsbedingungen (Ziffer 7) dürfen Sie ihn nicht entfernen, verdecken oder verändern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Darf ich die Ergebnisse an Auftraggeber weitergeben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Ergebnisse müssen Sie vor der Verwendung selbst fachlich prüfen. Sie sind Verfasser Ihrer Dokumente und gegenüber Ihren Auftraggebern und Dritten dafür verantwortlich; wir prüfen keine Inhalte. Der Vermerk bleibt in der Ausgabe stehen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie melde ich einen Fehler oder einen Wunsch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per E-Mail an beta@ing-bassam.de. Im Programm finden Sie unter „Hilfe › Feedback senden“ eine vorbereitete Nachricht; nichts wird automatisch gesendet. Sicherheitslücken melden Sie bitte vertraulich an sicherheit@ing-bassam.de."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="seiten-kopf">
+  <div class="wrap kopf-innen">
+    <a href="/" class="logo" aria-label="BIB Ingenieurbüro für Bauwesen – zur Startseite"><b>BIB</b><span>Ingenieurbüro für Bauwesen</span></a>
+    <nav aria-label="Bereiche">
+      <a href="/leistungen/">Leistungen</a>
+      <a href="/fachwissen/">Fachwissen</a>
+      <a href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+  <section class="hero hero-leistung" aria-labelledby="titel">
+    <div class="wrap">
+      <nav class="brotkrumen" aria-label="Sie sind hier"><a href="/">Start</a> <span aria-hidden="true">›</span> <a href="/software/">Software (Beta)</a> <span aria-hidden="true">›</span> <span>BIB AVA</span></nav>
+      <span class="eyebrow">Ausschreibung · Vergabe · Abrechnung</span>
+      <h1 id="titel">AVA-Software für Ausschreibung, Vergabe und Abrechnung</h1>
+      <p class="hero-lead">BIB AVA erstellt Leistungsverzeichnisse, vergleicht Angebote, führt Aufträge und Nachträge und rechnet Abschläge ab. Als Ausschreibungssoftware läuft es auf Ihrem Windows-Rechner. Die Beta ist eine kostenlose Testversion mit höchstens 10 Projekten je Programm und einem Vermerk in den Ausgaben.</p>
+      <div class="hero-actionen">
+        <a class="btn btn-primary" href="#download">Zum Download</a>
+        <a class="btn btn-ghost" href="#funktionen">Funktionen</a>
+      </div>
+      <ul class="vertrauen">
+        <li>Kostenlose Testversion: höchstens 10 Projekte je Programm, Vermerk in den Ausgaben</li>
+        <li>Für Windows 10 und 11 (64 Bit)</li>
+        <li>Keine Datenübertragung an den Hersteller</li>
+      </ul>
+    </div>
+  </section>
+  <section class="infos" aria-labelledby="fuer-wen">
+    <div class="wrap leistungsseite">
+      <figure class="software-figur"><img src="/software/ava-software/leistungsverzeichnis-musterprojekt.png" alt="Bildschirmfoto von BIB AVA (Beta): Reiter Leistungsverzeichnis des erfundenen Musterprojekts „Neubau Musterschule“. Oben die Reiter von Kalkulation bis Rechnungen, links die Projektleiste, in der Mitte die Gliederung mit Trockenbau-, Maler- und Baustelleneinrichtungsarbeiten samt Positionen, Mengen, Einheitspreisen und Gesamtbeträgen, oben rechts Netto, Mehrwertsteuer und Brutto." width="1600" height="999" loading="lazy"><figcaption>Leistungsverzeichnis des erfundenen Musterprojekts „Neubau Musterschule“: Gliederung mit Positionen, Menge, Einheit, Einheitspreis, Gesamtbetrag und Kostengruppe (KG DIN 276), Zwischensummen je Gliederung; Alternativ-, Bedarfs- und Pauschalpositionen sind gekennzeichnet. Bildschirmfoto der Beta mit Beispieldaten.</figcaption></figure>
+      <h2 id="warum">Warum BIB AVA</h2>
+      <ul class="pruefliste">
+        <li>Ein Projekt für alles: Leistungsverzeichnis, Angebote, Auftrag, Aufmaß und Abschlagsrechnung liegen in einer Projektdatei.</li>
+        <li>Nachvollziehbar gerechnet: Das Importprotokoll gleicht Summen ab, eine Abrechnung zeigt ihren Rechenweg Zeile für Zeile.</li>
+        <li>Die Daten bleiben bei Ihnen. Es gibt kein Konto bei uns und keine Übertragung von Projektdaten.</li>
+      </ul>
+      <h2 id="fuer-wen">Für wen</h2>
+      <div class="karten3">
+    <article><h3>Kleine Planungsbüros</h3><p>Sie schreiben Leistungen aus, vergleichen Angebote, prüfen Rechnungen und rechnen Abschläge ab, alles in einem Projekt. Das Leistungsverzeichnis entsteht mit eigener Gliederung, Positionsarten, Vorbemerkungen und Langtexten oder wird aus einer GAEB-Datei übernommen. Ausgabe als GAEB-Datei, PDF oder XLSX-Tabelle.</p></article>
+    <article><h3>Sachverständige</h3><p>Sie rechnen nach. Der Rechenweg einer Abrechnung ist Zeile für Zeile sichtbar: Nachlass, Umsatzsteuer, Sicherheit, Zahlungen und Fristen. Preisspiegel und Kalkulation lassen sich als Tabelle ausgeben.</p></article>
+    <article><h3>Bauleiter</h3><p>Sie prüfen Angebote und Rechnungen. Aufmaß mit Maßen, Abzügen und Übermessung, Abschlagsrechnungen im Vergleich von Rechnungsmenge und geprüfter Menge, Nachträge mit fortgeschriebener Auftragssumme.</p></article>
+      </div>
+      <h2 id="funktionen">Die wichtigsten Funktionen</h2>
+      <ul class="pruefliste">
+  <li><b>Leistungsverzeichnis</b> – Gliederung nach Los, Titel, Untertitel und Position mit frei definierbarer Ordnungszahl, dazu Vorbemerkungen, Hinweistexte und Langtexte mit Formatierung.</li>
+  <li><b>Positionsarten</b> – Normal-, Alternativ-, Bedarfs-, Pauschal-, Zuschlags-, Bezugs- und Wiederholungspositionen, Stundenlohnarbeiten und Nachtragspositionen.</li>
+  <li><b>GAEB-Austausch</b> – Dateien im GAEB-Format einlesen und ausgeben (DA XML mit den Phasen X81 bis X86 sowie ältere Formate). Nach jedem Import zeigt ein Protokoll die gelesenen Positionen und vergleicht die Summe der Datei mit der nachgerechneten Summe.</li>
+  <li><b>PDF-Import</b> – Leistungsverzeichnisse und Angebote aus PDF-Dateien mit Textschicht einlesen. Das Protokoll gleicht auch hier die Summen ab, die Original-PDF bleibt als Anlage im Projekt.</li>
+  <li><b>Kalkulation</b> – Einheitspreise mit Anteilen für Lohn, Stoffe, Geräte und Sonstiges, Zuschläge, Nachlass, Skonto und Budget. Mehrere Kalkulationen je Projekt (Angebot, Auftrag, Nachtrag, Arbeitskalkulation).</li>
+  <li><b>Angebotsprüfung und Preisspiegel</b> – Angebote einlesen, rechnerisch prüfen, Ausreißer erkennen und den Preisspiegel als Tabelle oder PDF ausgeben.</li>
+  <li><b>Auftrag und Nachträge</b> – Vertragspreise, Vertragsbedingungen mit Sicherheit, Skonto und Fristen, Nachträge und eine Auftragsübersicht mit fortgeschriebener Auftragssumme.</li>
+  <li><b>Aufmaß</b> – Eingabe mit Maßen, Typ oder Formel, Abzüge mit Übermessung nach einstellbaren Regeln, Übernahme aus anderen Positionen, Zusammenstellung je Geschoss und Prüfliste. Druck mit Deckblatt oder Ausgabe als Tabelle.</li>
+  <li><b>Abschlagsrechnung und Rechnungsprüfung</b> – Als Auftragnehmer die Abschlagsrechnung aufstellen, als Auftraggeber prüfen: kumulierte Abrechnung, Vergleich von Rechnungsmenge und geprüfter Menge, Prüfblatt.</li>
+  <li><b>Plausibilitätsprüfung</b> – Der Befehl LV prüfen findet fehlende oder doppelte Ordnungszahlen, fehlende Einheiten, Mengen von null und fehlerhafte Bezüge und springt zur Stelle.</li>
+  <li><b>Druck und Angebotsmappe</b> – Deckblatt, Inhaltsverzeichnis, Vorbemerkungen und Leistungsverzeichnis in mehreren Darstellungen. Das Angebotsschreiben mit Anlagen entsteht auf Wunsch in einer einzigen PDF.</li>
+  <li><b>Sicherung</b> – Die Projektdatei hat die Endung .avalito. Zwischenstände werden als datierte Kopien abgelegt, dazu kommt eine automatische Sicherung alle zwei Minuten.</li>
+      </ul>
+      <h2 id="download">Download</h2>
+      <div class="download-box">
+        <dl class="eckdaten-liste">
+          <div><dt>Programm</dt><dd>BIB AVA (Beta)</dd></div>
+          <div><dt>Version</dt><dd>0.7.5</dd></div>
+          <div><dt>Stand</dt><dd>19.12.2026</dd></div>
+          <div><dt>Dateigröße</dt><dd>95,2 MB</dd></div>
+          <div><dt>System</dt><dd>Windows 10 und 11, 64 Bit</dd></div>
+          <div><dt>Signatur</dt><dd>Nicht digital signiert. Diese Testversion ist noch nicht digital signiert. Windows zeigt deshalb beim Start des Installers „Der Computer wurde durch Windows geschützt“ bzw. „Unbekannter Herausgeber“. Prüfen Sie vor der Installation die SHA-256-Prüfsumme (siehe unten) und wählen Sie dann „Weitere Informationen“ › „Trotzdem ausführen“.</dd></div>
+          <div class="breit"><dt>SHA-256-Prüfsumme</dt><dd><code class="hash">a7e4ccff85318fd50d82c3bc25f405dfc8893667b17bfa0b70068e341ee3f060</code></dd></div>
+        </dl>
+        <div class="download-aktion">
+          <a class="btn btn-primary" href="https://github.com/bib-ingenieurbuero/BIBAVABeta-releases/releases/latest/download/BIBAVABeta-Setup.exe" rel="noopener">Installationsdatei laden (BIBAVABeta-Setup.exe)</a>
+          <span class="hilfe">Download von GitHub, nicht von diesem Webserver.</span>
+        </div>
+        <div class="vertrag-hinweis">
+          <p><b>Nutzungsbedingungen.</b> Für die Beta gelten die <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen der Beta</a>. Sie können sie schon vor dem Download lesen.</p>
+          <p>Der Nutzungsvertrag kommt zustande, wenn Sie den Nutzungsbedingungen im Programm zustimmen; das Programm fragt beim ersten Start danach. Vorher können Sie den Text im Programm lesen, speichern und drucken; mit „Ablehnen“ bleibt das Programm im Lesemodus. Sie stimmen zu, indem Sie dort „Ich stimme den Nutzungsbedingungen zu“ wählen; eingeben müssen Sie nichts, und bis dahin können Sie jederzeit ablehnen. Das Programm vermerkt Ihre Zustimmung sofort und zeigt sie unter Hilfe › Nutzungsbedingungen mit Fassung und Zeitpunkt. Wir speichern den Vertragstext nicht für Sie; Sie können ihn im Programm unter Hilfe › Nutzungsbedingungen jederzeit abrufen, und die aktuelle Fassung steht auf dieser Website. Vertragssprache ist Deutsch.</p>
+        </div>
+      </div>
+      <details class="dateien">
+        <summary>Alle Dateien dieser Version (6)</summary>
+        <table>
+          <thead><tr><th>Datei</th><th>Größe</th><th>SHA-256-Prüfsumme</th></tr></thead>
+          <tbody>
+            <tr><td>BIBAVABeta-Setup.exe</td><td>95,2 MB</td><td><code class="hash">a7e4ccff85318fd50d82c3bc25f405dfc8893667b17bfa0b70068e341ee3f060</code></td></tr>
+            <tr><td>herkunft.json</td><td>1 KB</td><td><code class="hash">ba670f9a362a6bb60fe17f01cfaa5e003b6aa6cd4940437f869393f0c5dc8522</code></td></tr>
+            <tr><td>latest.yml</td><td>1 KB</td><td><code class="hash">ecbb921cd4f3e17cda7bcc62155271ac6ea1e6845e55e1094673270f0b3a9516</code></td></tr>
+            <tr><td>Lizenzen-BIBAVABeta.txt</td><td>221 KB</td><td><code class="hash">b6f8218f8a93445a7e2b72a3158d37cec0a38c0c5bd80811e219abc132b2a416</code></td></tr>
+            <tr><td>stueckliste.json</td><td>8 KB</td><td><code class="hash">8846c841eb8894c7593af2c83ef8ba8c95246f6ae2ee58e91307275b88f8cbab</code></td></tr>
+            <tr><td>SHA256SUMS.txt</td><td>1 KB</td><td><code class="hash">fb4b8e6149fc67e8d98f30808e02f064369c1da2b3ec030ce441c4e71c73dada</code></td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h2 id="installation">Installation</h2>
+      <ol class="ablauf" role="list">
+        <li><b>Installationsdatei laden.</b> Klicken Sie auf den Knopf bei „Download“. Die Datei kommt von GitHub, nicht von unserem Webserver.</li>
+        <li><b>Windows-Warnung bestätigen.</b> Diese Version ist nicht digital signiert. Windows zeigt deshalb beim Start der Installationsdatei möglicherweise die Meldung „Der Computer wurde durch Windows geschützt“. Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“, wenn Sie die Datei von dieser Seite geladen haben.</li>
+        <li><b>Setup ausführen.</b> Starten Sie die Installationsdatei mit einem Doppelklick und folgen Sie den Fenstern. Die Installation ist ein gewöhnliches Windows-Setup, deinstalliert wird über die Windows-Einstellungen unter „Apps“.</li>
+        <li><b>Nutzungsbedingungen lesen und zustimmen.</b> Beim ersten Start zeigt das Programm die Nutzungsbedingungen. Ohne Ihre Zustimmung können Sie Projekte nur öffnen, ansehen und exportieren.</li>
+        <li><b>Erste Schritte.</b> Danach folgt eine kurze Einführung. Sie lässt sich jederzeit unter „Hilfe › Erste Schritte“ erneut öffnen. Auf der Startseite bietet das Programm neben „Neues Projekt“ und „Projekt öffnen“ den Knopf „Beispielprojekt“ an; später lässt sich das Beispiel unter „Hilfe › Beispielprojekt laden“ öffnen.</li>
+      </ol>
+      <p class="hilfe abstand" id="pruefsumme"><b>Freiwillig: Prüfsumme vergleichen.</b> Wer sicherstellen möchte, dass die geladene Datei unverändert ist, berechnet vor dem Start ihren SHA-256-Wert und vergleicht ihn mit dem Wert im Kasten „Download“. Das geht in einem Terminalfenster mit dem Befehl <code>Get-FileHash .\BIBAVABeta-Setup.exe -Algorithm SHA256</code>. Stimmt der Wert nicht überein, starten Sie die Datei nicht.</p>
+      <h2 id="beta">Was die Beta ist und was nicht</h2>
+      <div class="info-raster">
+        <div>
+          <h3>Die Beta ist</h3>
+          <ul class="pruefliste">
+            <li>Kostenlose Testversion: Die Beta kostet nichts, ist aber bei BIB Plan, BIB AVA und BIB Terminplan für bis zu 10 Projekte je Programm gedacht (BIB PDF und BIB CAD haben keine Projektgrenze), und jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist.</li>
+            <li>Für Windows 10 und 11 (64 Bit).</li>
+            <li>BIB Plan, BIB AVA und BIB Terminplan sind für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Jedes Projekt lässt sich immer öffnen, ansehen und exportieren. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts.</li>
+            <li>Jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Er darf nicht entfernt werden.</li>
+            <li>Keine Gewähr: Das Programm kann Fehler enthalten. Sie prüfen alle Ergebnisse vor der Verwendung selbst fachlich.</li>
+            <li>Keine Datenübertragung an den Hersteller: Das Programm arbeitet auf Ihrem Rechner, es gibt kein Konto bei uns und keine Nutzungsstatistik.</li>
+            <li>Eine kostenpflichtige Version ist geplant. Einen Anspruch darauf oder einen Termin gibt es nicht.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Die Beta ist nicht</h3>
+          <ul class="pruefliste">
+            <li>Kein Ersatz für Ihre fachliche Prüfung und keine Zusage bestimmter Eigenschaften.</li>
+            <li>Kein Dienst mit Support-Anspruch: Es gibt keinen Anspruch auf Fehlerbehebung oder Updates.</li>
+            <li>Keine App für Smartphone oder Tablet und keine Mac-Version.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hilfe abstand">Die vollständigen Regeln stehen in den <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen</a>, den Umgang mit Daten erklärt der <a href="/software/datenschutz/">Datenschutz zur Beta</a>.</p>
+      <h2 id="einschraenkungen">Bekannte Einschränkungen</h2>
+      <ul>
+      <li>Eingescannte PDF-Dateien ohne Textschicht lassen sich nicht als Leistungsverzeichnis oder Angebot einlesen.</li>
+      <li>Das Programm rechnet und ordnet Ihre Angaben. Es prüft nicht, ob eine Ausschreibung oder Rechnung vergaberechtlich oder vertraglich zulässig ist.</li>
+      <li>BIB AVA erzeugt keine E-Rechnung (zum Beispiel XRechnung oder ZUGFeRD). Die Abschlagsrechnung entsteht als PDF-Datei oder als Tabelle. Ob für Ihre Rechnungen eine elektronische Rechnung vorgeschrieben ist, müssen Sie selbst prüfen oder prüfen lassen; das Programm gibt dazu keine Rechtsauskunft.</li>
+      </ul>
+      <h2 id="faq-titel">Häufige Fragen</h2>
+      <div class="faq" aria-labelledby="faq-titel">
+        <details class="abschnitt"><summary>Kann ich ein Leistungsverzeichnis aus einer GAEB-Datei übernehmen?</summary><div class="abschnitt-inhalt"><p>Ja. BIB AVA liest GAEB-Dateien ein, auch mit Preisen. Preise aus der Datei werden als Einheitspreise übernommen. Bei Dateien ohne Preise, etwa einer Leistungsbeschreibung in der Phase X83, weist das Importprotokoll darauf hin. Es zeigt außerdem die Summe laut Datei neben der nachgerechneten Summe.</p></div></details>
+        <details class="abschnitt"><summary>Kann ich Angebote von Nachunternehmern als PDF einlesen?</summary><div class="abschnitt-inhalt"><p>Ja, wenn die PDF eine Textschicht hat. Mengen, Einheiten, Einheits- und Gesamtpreise, Bedarfs- und Alternativpositionen werden erkannt, das Protokoll gleicht die Summen ab. Eingescannte PDFs ohne Textschicht lassen sich nicht einlesen.</p></div></details>
+        <details class="abschnitt"><summary>Lassen sich Aufmaß und Abschlagsrechnung im selben Programm führen?</summary><div class="abschnitt-inhalt"><p>Ja. Das Aufmaß liegt im selben Projekt wie das Leistungsverzeichnis. Für die Abschlagsrechnung wählen Sie den Leistungsstand in Prozent oder übernehmen die Mengen aus dem Aufmaß.</p></div></details>
+        <details class="abschnitt"><summary>Ersetzt BIB AVA die rechtliche Prüfung der Vergabeunterlagen?</summary><div class="abschnitt-inhalt"><p>Nein. Das Programm rechnet und ordnet Ihre Angaben. Ob eine Ausschreibung vergaberechtlich zulässig ist und ob Preise angemessen sind, müssen Sie selbst prüfen oder prüfen lassen.</p></div></details>
+        <details class="abschnitt"><summary>Braucht BIB AVA ein Konto?</summary><div class="abschnitt-inhalt"><p>Ein Konto bei uns brauchen Sie nicht, auch keine Anmeldung bei einem Dienst. BIB AVA hat aber eine lokale Benutzerverwaltung: Beim ersten Start legen Sie auf Ihrem Rechner ein Administratorkonto an. Die Benutzerkonten und Kennwörter des Programms liegen nur auf Ihrem Rechner.</p></div></details>
+        <details class="abschnitt"><summary>Was kostet die Beta?</summary><div class="abschnitt-inhalt"><p>Nichts. Die Beta ist eine kostenlose Testversion mit höchstens 10 Projekten je Programm bei BIB Plan, BIB AVA und BIB Terminplan (BIB PDF und BIB CAD haben keine Projektgrenze); jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Eine kostenpflichtige Version ist geplant; einen Anspruch darauf oder einen Termin gibt es nicht.</p></div></details>
+        <details class="abschnitt"><summary>Sendet das Programm meine Projektdaten an Sie?</summary><div class="abschnitt-inhalt"><p>Nein. Das Programm arbeitet auf Ihrem Rechner. Projekte und Eingaben sendet es nicht an uns, es gibt kein Konto bei uns und keine Nutzungsstatistik. Nach Updates sucht es nur, wenn Sie darauf klicken oder dem beim ersten Start zugestimmt haben; dabei erhält GitHub Ihre IP-Adresse. Einzelheiten stehen in der Datenschutzerklärung zur Beta.</p></div></details>
+        <details class="abschnitt"><summary>Was passiert nach dem zehnten Projekt?</summary><div class="abschnitt-inhalt"><p>Bei BIB Plan, BIB AVA und BIB Terminplan ist die Testversion für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern, und nach dem zehnten lässt sich kein weiteres neues anlegen. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Gezählte Projekte bleiben voll nutzbar, und jedes Projekt lässt sich weiter öffnen, ansehen und exportieren. Wenn Sie mehr brauchen, schreiben Sie an beta@ing-bassam.de.</p></div></details>
+        <details class="abschnitt"><summary>Was ist der Vermerk in den Ausgaben?</summary><div class="abschnitt-inhalt"><p>Jede Ausgabe des Programms trägt einen Hinweis auf die Software und den Beta-Status. Er zeigt Dritten, dass die Ausgabe mit einer Testversion erstellt und vom Hersteller der Software weder verfasst noch geprüft wurde. Nach den Nutzungsbedingungen (Ziffer 7) dürfen Sie ihn nicht entfernen, verdecken oder verändern.</p></div></details>
+        <details class="abschnitt"><summary>Darf ich die Ergebnisse an Auftraggeber weitergeben?</summary><div class="abschnitt-inhalt"><p>Die Ergebnisse müssen Sie vor der Verwendung selbst fachlich prüfen. Sie sind Verfasser Ihrer Dokumente und gegenüber Ihren Auftraggebern und Dritten dafür verantwortlich; wir prüfen keine Inhalte. Der Vermerk bleibt in der Ausgabe stehen.</p></div></details>
+        <details class="abschnitt"><summary>Wie melde ich einen Fehler oder einen Wunsch?</summary><div class="abschnitt-inhalt"><p>Per E-Mail an beta@ing-bassam.de. Im Programm finden Sie unter „Hilfe › Feedback senden“ eine vorbereitete Nachricht; nichts wird automatisch gesendet. Sicherheitslücken melden Sie bitte vertraulich an sicherheit@ing-bassam.de.</p></div></details>
+      </div>
+      <h2>Zum Weiterlesen</h2>
+      <ul class="beitragsliste">
+        <li><a href="/fachwissen/aufmassblatt-mengenermittlung-abrechnung/">Aufmaßblatt für Abschlags- und Schlussrechnungen<small>Fachbeitrag</small></a></li>
+        <li><a href="/fachwissen/pruefliste-schlussrechnung/">Schlussrechnung prüfen: Prüfliste für Auftraggeber<small>Fachbeitrag</small></a></li>
+        <li><a href="/fachwissen/nachtrag-pruefen-grund-und-hoehe/">Nachtrag prüfen: Anspruchsgrund und Höhe bewerten<small>Fachbeitrag</small></a></li>
+        <li><a href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung Berlin – LPH 6–8 HOAI<small>Leistung des Büros</small></a></li>
+      </ul>
+      <p class="hilfe abstand">Weitere Programme der Beta: <a href="/software/">alle Programme im Überblick</a>.</p>
+      <div class="leistung" id="rueckmeldung">
+        <span class="eyebrow dunkel">Beta</span>
+        <h2>Rückmeldung zur Beta</h2>
+        <p>Was fehlt, was funktioniert nicht, was ist unklar? Schreiben Sie uns. Bitte senden Sie keine Projektdaten Ihrer Auftraggeber mit.</p>
+        <p>Am meisten helfen uns Antworten auf drei Fragen. Der Knopf öffnet Ihr E-Mail-Programm mit den Fragen im Text; Sie antworten einfach darunter.</p>
+        <ol class="rueckfragen">
+          <li>Welche Rolle haben Sie, und wie groß ist Ihr Büro?</li>
+          <li>Wofür haben Sie das Programm genutzt, und was hat gefehlt?</li>
+          <li>Was müsste das Programm können, damit Sie dafür bezahlen würden?</li>
+        </ol>
+        <div class="aktionen"><a class="btn btn-primary" href="mailto:beta@ing-bassam.de?subject=R%C3%BCckmeldung%20zu%20BIB%20AVA%20%28Beta%29&amp;body=Guten%20Tag%2C%0D%0A%0D%0Ameine%20R%C3%BCckmeldung%20zu%20BIB%20AVA%20%28Beta%29%3A%0D%0A%0D%0A1.%20Welche%20Rolle%20haben%20Sie%2C%20und%20wie%20gro%C3%9F%20ist%20Ihr%20B%C3%BCro%3F%0D%0A%0D%0A%0D%0A2.%20Wof%C3%BCr%20haben%20Sie%20das%20Programm%20genutzt%2C%20und%20was%20hat%20gefehlt%3F%0D%0A%0D%0A%0D%0A3.%20Was%20m%C3%BCsste%20das%20Programm%20k%C3%B6nnen%2C%20damit%20Sie%20daf%C3%BCr%20bezahlen%20w%C3%BCrden%3F%0D%0A%0D%0A%0D%0A%28Hinweis%3A%20Bitte%20keine%20Projektdaten%20Ihrer%20Auftraggeber%20mitsenden.%20Diese%20Zeile%20k%C3%B6nnen%20Sie%20l%C3%B6schen.%29">Rückmeldung per E-Mail</a></div>
+        <p class="klein"><a href="mailto:beta@ing-bassam.de">beta@ing-bassam.de</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="seiten-fuss">
+  <div class="wrap">
+    <p><strong>Bassam Ingenieurbüro für Bauwesen GmbH</strong> · Straße am Flugplatz 6a, 12487 Berlin · <a href="mailto:info@ing-bassam.de">info@ing-bassam.de</a></p>
+    <p><a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutzerklärung</a> · <a href="/software/datenschutz/">Datenschutz zur Beta</a> · <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen der Beta</a> · <a href="/software/">Software (Beta)</a> · <a href="/">Zur Startseite</a></p>
+    <p class="klein">Die Beta-Programme sind Testversionen ohne Gewähr.</p>
+  </div>
+</footer>
+</body>
+</html>

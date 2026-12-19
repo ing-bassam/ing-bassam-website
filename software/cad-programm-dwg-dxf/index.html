@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD-Programm für DWG und DXF unter Windows: BIB CAD</title>
+<meta name="description" content="CAD-Programm für Windows: 2D zeichnen, DWG und DXF öffnen und speichern, bemaßen, plotten, Aufmaß in der Zeichnung. BIB CAD Beta als Testversion.">
+<meta name="theme-color" content="#0a121d">
+<meta name="robots" content="max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ing-bassam.de/software/cad-programm-dwg-dxf/">
+<!-- DATENSCHUTZ: nur Dateien dieser Website; diese Seite kommt ganz ohne Skripte aus. Der Download selbst liegt bei GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fira-sans-v18-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/leistungen/seiten.css">
+<link rel="stylesheet" href="/software/software.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="BIB Ingenieurbüro für Bauwesen">
+<meta property="og:title" content="CAD-Programm für DWG und DXF unter Windows: BIB CAD">
+<meta property="og:description" content="CAD-Programm für Windows: 2D zeichnen, DWG und DXF öffnen und speichern, bemaßen, plotten, Aufmaß in der Zeichnung. BIB CAD Beta als Testversion.">
+<meta property="og:url" content="https://ing-bassam.de/software/cad-programm-dwg-dxf/">
+<meta property="og:image" content="https://ing-bassam.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Strukturierte Daten (werden nicht ausgeführt, nur gelesen) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Start",
+          "item": "https://ing-bassam.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software (Beta)",
+          "item": "https://ing-bassam.de/software/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BIB CAD",
+          "item": "https://ing-bassam.de/software/cad-programm-dwg-dxf/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ing-bassam.de/software/cad-programm-dwg-dxf/#software",
+      "name": "BIB CAD (Beta)",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "description": "CAD-Programm für Windows: 2D zeichnen, DWG und DXF öffnen und speichern, bemaßen, plotten, Aufmaß in der Zeichnung. BIB CAD Beta als Testversion.",
+      "inLanguage": "de",
+      "url": "https://ing-bassam.de/software/cad-programm-dwg-dxf/",
+      "provider": {
+        "@id": "https://ing-bassam.de/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "description": "Kostenlose Testversion ohne Projektgrenze; jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kann ich DWG-Dateien öffnen und speichern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. DWG-Dateien lassen sich lesen und im Format R2000 speichern. Objekte, die das Programm noch nicht kennt, bleiben beim Speichern nicht erhalten. Prüfen Sie Zeichnungen aus anderen Programmen deshalb nach dem Speichern und behalten Sie eine Kopie der Originaldatei."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie zeichne ich mit der Befehlszeile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sie geben einen Befehl ein, zum Beispiel für eine Linie, und klicken die Punkte oder tippen Koordinaten und Abstände. Hinweise in der Befehlszeile bieten die nächsten Optionen zum Anklicken an."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich in der Zeichnung ein Aufmaß führen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Das Aufmaß wird in der Zeichnung gespeichert, dazu entsteht je Leistungsposition ein eigener Layer. Die Ausgabe als Aufmaßblatt, Tabelle oder GAEB-Datei ist möglich."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist BIB CAD für 3D-Konstruktionen gedacht?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Die Beta ist ein Programm für 2D-Zeichnungen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet die Beta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nichts. Die Beta ist eine kostenlose Testversion mit höchstens 10 Projekten je Programm bei BIB Plan, BIB AVA und BIB Terminplan (BIB PDF und BIB CAD haben keine Projektgrenze); jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Eine kostenpflichtige Version ist geplant; einen Anspruch darauf oder einen Termin gibt es nicht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sendet das Programm meine Projektdaten an Sie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Das Programm arbeitet auf Ihrem Rechner. Projekte und Eingaben sendet es nicht an uns, es gibt kein Konto bei uns und keine Nutzungsstatistik. Nach Updates sucht es nur, wenn Sie darauf klicken oder dem beim ersten Start zugestimmt haben; dabei erhält GitHub Ihre IP-Adresse. Einzelheiten stehen in der Datenschutzerklärung zur Beta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert nach dem zehnten Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bei BIB Plan, BIB AVA und BIB Terminplan ist die Testversion für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern, und nach dem zehnten lässt sich kein weiteres neues anlegen. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Gezählte Projekte bleiben voll nutzbar, und jedes Projekt lässt sich weiter öffnen, ansehen und exportieren. Wenn Sie mehr brauchen, schreiben Sie an beta@ing-bassam.de."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Vermerk in den Ausgaben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jede Ausgabe des Programms trägt einen Hinweis auf die Software und den Beta-Status. Er zeigt Dritten, dass die Ausgabe mit einer Testversion erstellt und vom Hersteller der Software weder verfasst noch geprüft wurde. Nach den Nutzungsbedingungen (Ziffer 7) dürfen Sie ihn nicht entfernen, verdecken oder verändern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Darf ich die Ergebnisse an Auftraggeber weitergeben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Ergebnisse müssen Sie vor der Verwendung selbst fachlich prüfen. Sie sind Verfasser Ihrer Dokumente und gegenüber Ihren Auftraggebern und Dritten dafür verantwortlich; wir prüfen keine Inhalte. Der Vermerk bleibt in der Ausgabe stehen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie melde ich einen Fehler oder einen Wunsch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per E-Mail an beta@ing-bassam.de. Im Programm finden Sie unter „Hilfe › Feedback senden“ eine vorbereitete Nachricht; nichts wird automatisch gesendet. Sicherheitslücken melden Sie bitte vertraulich an sicherheit@ing-bassam.de."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="seiten-kopf">
+  <div class="wrap kopf-innen">
+    <a href="/" class="logo" aria-label="BIB Ingenieurbüro für Bauwesen – zur Startseite"><b>BIB</b><span>Ingenieurbüro für Bauwesen</span></a>
+    <nav aria-label="Bereiche">
+      <a href="/leistungen/">Leistungen</a>
+      <a href="/fachwissen/">Fachwissen</a>
+      <a href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+  <section class="hero hero-leistung" aria-labelledby="titel">
+    <div class="wrap">
+      <nav class="brotkrumen" aria-label="Sie sind hier"><a href="/">Start</a> <span aria-hidden="true">›</span> <a href="/software/">Software (Beta)</a> <span aria-hidden="true">›</span> <span>BIB CAD</span></nav>
+      <span class="eyebrow">2D zeichnen · DWG und DXF · Aufmaß</span>
+      <h1 id="titel">CAD-Programm für DWG und DXF unter Windows</h1>
+      <p class="hero-lead">BIB CAD zeichnet und ändert 2D-Pläne, öffnet und speichert DXF- und DWG-Dateien und führt das Aufmaß direkt in der Zeichnung. Die Oberfläche ist deutsch. Die Beta ist eine kostenlose Testversion ohne Projektgrenze und mit einem Vermerk in den Ausgaben.</p>
+      <div class="hero-actionen">
+        <a class="btn btn-primary" href="#download">Stand der Beta</a>
+        <a class="btn btn-ghost" href="#funktionen">Funktionen</a>
+      </div>
+      <ul class="vertrauen">
+        <li>Kostenlose Testversion: ohne Projektgrenze, Vermerk in den Ausgaben</li>
+        <li>Für Windows 10 und 11 (64 Bit)</li>
+        <li>Keine Datenübertragung an den Hersteller</li>
+      </ul>
+    </div>
+  </section>
+  <section class="infos" aria-labelledby="fuer-wen">
+    <div class="wrap leistungsseite">
+
+
+      <h2 id="fuer-wen">Für wen</h2>
+      <div class="karten3">
+    <article><h3>Planer</h3><p>Sie zeichnen und ändern Pläne. Befehlszeile mit Eingabe von Koordinaten und Abständen, Objektfang, Layer, Bemaßung, Schraffuren und Blöcke gehören zum Umfang.</p></article>
+    <article><h3>Bauleiter</h3><p>Sie öffnen Zeichnungen von Beteiligten. Dateien im DXF- und DWG-Format lassen sich ansehen, messen, ergänzen und wieder speichern.</p></article>
+    <article><h3>Sachverständige</h3><p>Sie brauchen Maße und Mengen aus Plänen. Das Aufmaß liegt in der Zeichnung selbst und lässt sich als Tabelle oder als GAEB-Datei ausgeben.</p></article>
+      </div>
+      <h2 id="funktionen">Die wichtigsten Funktionen</h2>
+      <ul class="pruefliste">
+  <li><b>Zeichnen</b> – Linie, Polylinie, Kreis, Bogen, Rechteck, Polygon, Ellipse, Spline, Punkt, Text und mehrzeiliger Text.</li>
+  <li><b>Ändern</b> – Löschen, Verschieben, Kopieren, Drehen, Skalieren, Spiegeln, Strecken, Versetzen, Stutzen, Dehnen, Abrunden, Fasen, Zerlegen und Anordnen in Reihen.</li>
+  <li><b>Genau zeichnen</b> – Objektfang, Polarverfolgung, Ortho, Rasterfang und Eingabe von Abständen und Winkeln in der Befehlszeile.</li>
+  <li><b>Layer und Eigenschaften</b> – Layerverwaltung mit Ein- und Ausschalten, Frieren, Sperren, Farbe und Linientyp sowie eine Eigenschaftenpalette.</li>
+  <li><b>Bemaßung und Beschriftung</b> – Bemaßungsbefehle mit Bemaßungsstilen, Maßketten, Texte mit Schriftarten, Tabellen und Führungslinien.</li>
+  <li><b>Schraffuren und Blöcke</b> – Schraffur und Verlauf mit Auswahl durch Klick in eine Fläche, Blöcke mit Attributen.</li>
+  <li><b>Dateien</b> – DXF lesen und schreiben, DWG lesen und schreiben, Ausgabe als PDF, SVG und PNG.</li>
+  <li><b>Layouts und Plot</b> – Papierbereich mit Ansichtsfenstern und Maßstab, Seiteneinrichtung und Ausgabe als PDF.</li>
+  <li><b>Aufmaß</b> – Mengen werden mit der Zeichnung gespeichert, je Leistungsposition auf einem eigenen Layer. GAEB-Dateien lassen sich einlesen, das Aufmaß lässt sich als GAEB-Datei, als Tabelle und als Aufmaßblatt ausgeben.</li>
+      </ul>
+      <h2 id="download">Download</h2>
+      <div class="meldung info"><strong>Noch nicht verfügbar.</strong> Die Beta von BIB CAD ist noch nicht zum Herunterladen freigegeben. Diese Seite zeigt den Download, sobald die Installationsdatei bereitsteht.</div>
+
+      <h2 id="beta">Was die Beta ist und was nicht</h2>
+      <div class="info-raster">
+        <div>
+          <h3>Die Beta ist</h3>
+          <ul class="pruefliste">
+            <li>Kostenlose Testversion: Die Beta kostet nichts, ist aber bei BIB Plan, BIB AVA und BIB Terminplan für bis zu 10 Projekte je Programm gedacht (BIB PDF und BIB CAD haben keine Projektgrenze), und jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist.</li>
+            <li>Für Windows 10 und 11 (64 Bit).</li>
+            <li>BIB Plan, BIB AVA und BIB Terminplan sind für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Jedes Projekt lässt sich immer öffnen, ansehen und exportieren. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts.</li>
+            <li>Jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Er darf nicht entfernt werden.</li>
+            <li>Keine Gewähr: Das Programm kann Fehler enthalten. Sie prüfen alle Ergebnisse vor der Verwendung selbst fachlich.</li>
+            <li>Keine Datenübertragung an den Hersteller: Das Programm arbeitet auf Ihrem Rechner, es gibt kein Konto bei uns und keine Nutzungsstatistik.</li>
+            <li>Eine kostenpflichtige Version ist geplant. Einen Anspruch darauf oder einen Termin gibt es nicht.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Die Beta ist nicht</h3>
+          <ul class="pruefliste">
+            <li>Kein Ersatz für Ihre fachliche Prüfung und keine Zusage bestimmter Eigenschaften.</li>
+            <li>Kein Dienst mit Support-Anspruch: Es gibt keinen Anspruch auf Fehlerbehebung oder Updates.</li>
+            <li>Keine App für Smartphone oder Tablet und keine Mac-Version.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hilfe abstand">Die vollständigen Regeln stehen in den <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen</a>, den Umgang mit Daten erklärt der <a href="/software/datenschutz/">Datenschutz zur Beta</a>.</p>
+      <h2 id="einschraenkungen">Bekannte Einschränkungen</h2>
+      <ul>
+      <li>Die Beta ist für 2D-Zeichnungen gedacht, nicht für 3D.</li>
+      <li>Beim Speichern in DXF und DWG schreibt das Programm das Format R2000. Objekte, die es nicht kennt, bleiben beim Speichern nicht erhalten. Behalten Sie die Originaldatei.</li>
+      </ul>
+      <h2 id="faq-titel">Häufige Fragen</h2>
+      <div class="faq" aria-labelledby="faq-titel">
+        <details class="abschnitt"><summary>Kann ich DWG-Dateien öffnen und speichern?</summary><div class="abschnitt-inhalt"><p>Ja. DWG-Dateien lassen sich lesen und im Format R2000 speichern. Objekte, die das Programm noch nicht kennt, bleiben beim Speichern nicht erhalten. Prüfen Sie Zeichnungen aus anderen Programmen deshalb nach dem Speichern und behalten Sie eine Kopie der Originaldatei.</p></div></details>
+        <details class="abschnitt"><summary>Wie zeichne ich mit der Befehlszeile?</summary><div class="abschnitt-inhalt"><p>Sie geben einen Befehl ein, zum Beispiel für eine Linie, und klicken die Punkte oder tippen Koordinaten und Abstände. Hinweise in der Befehlszeile bieten die nächsten Optionen zum Anklicken an.</p></div></details>
+        <details class="abschnitt"><summary>Kann ich in der Zeichnung ein Aufmaß führen?</summary><div class="abschnitt-inhalt"><p>Ja. Das Aufmaß wird in der Zeichnung gespeichert, dazu entsteht je Leistungsposition ein eigener Layer. Die Ausgabe als Aufmaßblatt, Tabelle oder GAEB-Datei ist möglich.</p></div></details>
+        <details class="abschnitt"><summary>Ist BIB CAD für 3D-Konstruktionen gedacht?</summary><div class="abschnitt-inhalt"><p>Nein. Die Beta ist ein Programm für 2D-Zeichnungen.</p></div></details>
+        <details class="abschnitt"><summary>Was kostet die Beta?</summary><div class="abschnitt-inhalt"><p>Nichts. Die Beta ist eine kostenlose Testversion mit höchstens 10 Projekten je Programm bei BIB Plan, BIB AVA und BIB Terminplan (BIB PDF und BIB CAD haben keine Projektgrenze); jede Ausgabe trägt einen Vermerk, der auf die Beta hinweist. Eine kostenpflichtige Version ist geplant; einen Anspruch darauf oder einen Termin gibt es nicht.</p></div></details>
+        <details class="abschnitt"><summary>Sendet das Programm meine Projektdaten an Sie?</summary><div class="abschnitt-inhalt"><p>Nein. Das Programm arbeitet auf Ihrem Rechner. Projekte und Eingaben sendet es nicht an uns, es gibt kein Konto bei uns und keine Nutzungsstatistik. Nach Updates sucht es nur, wenn Sie darauf klicken oder dem beim ersten Start zugestimmt haben; dabei erhält GitHub Ihre IP-Adresse. Einzelheiten stehen in der Datenschutzerklärung zur Beta.</p></div></details>
+        <details class="abschnitt"><summary>Was passiert nach dem zehnten Projekt?</summary><div class="abschnitt-inhalt"><p>Bei BIB Plan, BIB AVA und BIB Terminplan ist die Testversion für bis zu 10 Projekte je Programm und Windows-Benutzerkonto gedacht. BIB PDF und BIB CAD haben keine Projektgrenze und zählen nichts. Das Programm zählt nur mit, wenn Sie dem in einem eigenen Fenster zustimmen; ein Projekt zählt dann beim ersten Speichern, und nach dem zehnten lässt sich kein weiteres neues anlegen. Ohne diese Zustimmung zählt das Programm nicht und setzt keine Projektgrenze. Gezählte Projekte bleiben voll nutzbar, und jedes Projekt lässt sich weiter öffnen, ansehen und exportieren. Wenn Sie mehr brauchen, schreiben Sie an beta@ing-bassam.de.</p></div></details>
+        <details class="abschnitt"><summary>Was ist der Vermerk in den Ausgaben?</summary><div class="abschnitt-inhalt"><p>Jede Ausgabe des Programms trägt einen Hinweis auf die Software und den Beta-Status. Er zeigt Dritten, dass die Ausgabe mit einer Testversion erstellt und vom Hersteller der Software weder verfasst noch geprüft wurde. Nach den Nutzungsbedingungen (Ziffer 7) dürfen Sie ihn nicht entfernen, verdecken oder verändern.</p></div></details>
+        <details class="abschnitt"><summary>Darf ich die Ergebnisse an Auftraggeber weitergeben?</summary><div class="abschnitt-inhalt"><p>Die Ergebnisse müssen Sie vor der Verwendung selbst fachlich prüfen. Sie sind Verfasser Ihrer Dokumente und gegenüber Ihren Auftraggebern und Dritten dafür verantwortlich; wir prüfen keine Inhalte. Der Vermerk bleibt in der Ausgabe stehen.</p></div></details>
+        <details class="abschnitt"><summary>Wie melde ich einen Fehler oder einen Wunsch?</summary><div class="abschnitt-inhalt"><p>Per E-Mail an beta@ing-bassam.de. Im Programm finden Sie unter „Hilfe › Feedback senden“ eine vorbereitete Nachricht; nichts wird automatisch gesendet. Sicherheitslücken melden Sie bitte vertraulich an sicherheit@ing-bassam.de.</p></div></details>
+      </div>
+      <h2>Zum Weiterlesen</h2>
+      <ul class="beitragsliste">
+        <li><a href="/fachwissen/aufmass-messverfahren-nachweis-bausoll/">Wer beweist die vertragsgerechte Bauleistung vor Abnahme?<small>Fachbeitrag</small></a></li>
+        <li><a href="/fachwissen/aufmassblatt-mengenermittlung-abrechnung/">Aufmaßblatt für Abschlags- und Schlussrechnungen<small>Fachbeitrag</small></a></li>
+        <li><a href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung Berlin – LPH 6–8 HOAI<small>Leistung des Büros</small></a></li>
+      </ul>
+      <p class="hilfe abstand">Weitere Programme der Beta: <a href="/software/">alle Programme im Überblick</a>.</p>
+      <div class="leistung" id="rueckmeldung">
+        <span class="eyebrow dunkel">Beta</span>
+        <h2>Rückmeldung zur Beta</h2>
+        <p>Was fehlt, was funktioniert nicht, was ist unklar? Schreiben Sie uns. Bitte senden Sie keine Projektdaten Ihrer Auftraggeber mit.</p>
+        <p>Am meisten helfen uns Antworten auf drei Fragen. Der Knopf öffnet Ihr E-Mail-Programm mit den Fragen im Text; Sie antworten einfach darunter.</p>
+        <ol class="rueckfragen">
+          <li>Welche Rolle haben Sie, und wie groß ist Ihr Büro?</li>
+          <li>Wofür haben Sie das Programm genutzt, und was hat gefehlt?</li>
+          <li>Was müsste das Programm können, damit Sie dafür bezahlen würden?</li>
+        </ol>
+        <div class="aktionen"><a class="btn btn-primary" href="mailto:beta@ing-bassam.de?subject=R%C3%BCckmeldung%20zu%20BIB%20CAD%20%28Beta%29&amp;body=Guten%20Tag%2C%0D%0A%0D%0Ameine%20R%C3%BCckmeldung%20zu%20BIB%20CAD%20%28Beta%29%3A%0D%0A%0D%0A1.%20Welche%20Rolle%20haben%20Sie%2C%20und%20wie%20gro%C3%9F%20ist%20Ihr%20B%C3%BCro%3F%0D%0A%0D%0A%0D%0A2.%20Wof%C3%BCr%20haben%20Sie%20das%20Programm%20genutzt%2C%20und%20was%20hat%20gefehlt%3F%0D%0A%0D%0A%0D%0A3.%20Was%20m%C3%BCsste%20das%20Programm%20k%C3%B6nnen%2C%20damit%20Sie%20daf%C3%BCr%20bezahlen%20w%C3%BCrden%3F%0D%0A%0D%0A%0D%0A%28Hinweis%3A%20Bitte%20keine%20Projektdaten%20Ihrer%20Auftraggeber%20mitsenden.%20Diese%20Zeile%20k%C3%B6nnen%20Sie%20l%C3%B6schen.%29">Rückmeldung per E-Mail</a></div>
+        <p class="klein"><a href="mailto:beta@ing-bassam.de">beta@ing-bassam.de</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="seiten-fuss">
+  <div class="wrap">
+    <p><strong>Bassam Ingenieurbüro für Bauwesen GmbH</strong> · Straße am Flugplatz 6a, 12487 Berlin · <a href="mailto:info@ing-bassam.de">info@ing-bassam.de</a></p>
+    <p><a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutzerklärung</a> · <a href="/software/datenschutz/">Datenschutz zur Beta</a> · <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen der Beta</a> · <a href="/software/">Software (Beta)</a> · <a href="/">Zur Startseite</a></p>
+    <p class="klein">Die Beta-Programme sind Testversionen ohne Gewähr.</p>
+  </div>
+</footer>
+</body>
+</html>

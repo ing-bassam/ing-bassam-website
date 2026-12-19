@@ -89,6 +89,18 @@ WEITERE_SEITEN = [
     # Die englischen Seiten unter /en/ (Einstieg und Leistungen).
     (f"{BASIS_URL}/{seite.pfad}", "monthly", "0.8") for seite in leistungen.ENGLISCH
 ]
+# <!-- beta-software:anfang -->
+WEITERE_SEITEN += [
+    (f"{BASIS_URL}/software/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/ava-software/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/maengelmanagement-software/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/pdf-editor-windows/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/cad-programm-dwg-dxf/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/bauzeitenplan-software/", "monthly", "0.6"),
+    (f"{BASIS_URL}/software/nutzungsbedingungen/", "yearly", "0.3"),
+    (f"{BASIS_URL}/software/datenschutz/", "yearly", "0.3"),
+]
+# <!-- beta-software:ende -->
 FIRMA = "Bassam Ingenieurbüro für Bauwesen GmbH"
 KURZNAME = "BIB Ingenieurbüro für Bauwesen"
 # Autorenname, wie ihn der Auftraggeber festgelegt hat (21.09.2026): überall
@@ -1185,6 +1197,17 @@ def llms_bauen(oeffentlich: list["Artikel"], leitfaeden: list = ()) -> str:
         f"- [{seite.name}]({BASIS_URL}/{seite.pfad}): {seite.kurztext}"
         for seite in leistungen.ENGLISCH
     ] + beitraege_en.llms_zeilen(list(leitfaeden)) + [
+        # <!-- beta-software:anfang -->
+        "",
+        f"## Software (Beta) ({BASIS_URL}/software/)",
+        "",
+        f"- [Software (Beta): Übersicht]({BASIS_URL}/software/): Beta-Testversionen für Windows: AVA, Mängelmanagement, PDF, CAD und Terminplan.",
+        f"- [BIB AVA (Beta)]({BASIS_URL}/software/ava-software/): AVA-Software für Windows: Leistungsverzeichnis, GAEB-Austausch, Angebotsprüfung, Aufmaß, Abschlagsrechnung; Beta-Testversion.",
+        f"- [BIB Plan (Beta)]({BASIS_URL}/software/maengelmanagement-software/): Mängelmanagement-Software für Windows: Mängel im Plan verorten, Fotos zuordnen, Bericht und Aufmaß; Beta-Testversion.",
+        f"- [BIB PDF (Beta)]({BASIS_URL}/software/pdf-editor-windows/): PDF-Editor für Windows: Stempel aus eigenen Bildern, Texterkennung auf Deutsch, Signatur, Aufmaß im Plan; Beta-Testversion.",
+        f"- [BIB CAD (Beta)]({BASIS_URL}/software/cad-programm-dwg-dxf/): CAD-Programm für Windows: 2D zeichnen, bemaßen, DXF und DWG lesen und schreiben, Aufmaß mit GAEB-Ausgabe; Beta-Testversion.",
+        f"- [BIB Terminplan (Beta)]({BASIS_URL}/software/bauzeitenplan-software/): Bauzeitenplan-Software für Windows: Balkenplan, Terminrechnung mit kritischem Weg, Feiertage, Basispläne; Beta-Testversion.",
+        # <!-- beta-software:ende -->
         "",
         f"## Vorlagen ({BASIS_URL}/fachwissen/vorlagen/)",
         "",

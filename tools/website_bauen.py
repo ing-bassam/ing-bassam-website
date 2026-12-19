@@ -68,6 +68,10 @@ ORDNER = {
     "fonts": {".woff2"},
     # Nur die Downloads; die .yml-Quellen der Vorlagen bleiben intern.
     "vorlagen": {".pdf", ".docx", ".xlsx"},
+    # <!-- beta-software:anfang -->
+    "software": {".html", ".css", ".png", ".jpg", ".webp"},
+    ".well-known": {".txt"},
+    # <!-- beta-software:ende -->
 }
 
 # Bewusst intern: gehört nicht zur Website und wird nie ausgeliefert.

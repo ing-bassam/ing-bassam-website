@@ -40,6 +40,15 @@ Kontakt und Impressum: https://ing-bassam.de/#kontakt · https://ing-bassam.de/#
 - [Buying a flat in Germany: owners' association documents](https://ing-bassam.de/en/guides/buying-a-flat-in-germany-weg-documents/): Buying a flat in Germany: which owners' association documents to request and how to check the common property and the flat – with a checklist for the viewing.
 - [What does a building surveyor cost in Germany?](https://ing-bassam.de/en/guides/building-surveyor-fees-germany/): What a building surveyor costs in Germany, what the fee depends on, what is included and when a report pays off – fee types, court rates, who pays.
 
+## Software (Beta) (https://ing-bassam.de/software/)
+
+- [Software (Beta): Übersicht](https://ing-bassam.de/software/): Beta-Testversionen für Windows: AVA, Mängelmanagement, PDF, CAD und Terminplan.
+- [BIB AVA (Beta)](https://ing-bassam.de/software/ava-software/): AVA-Software für Windows: Leistungsverzeichnis, GAEB-Austausch, Angebotsprüfung, Aufmaß, Abschlagsrechnung; Beta-Testversion.
+- [BIB Plan (Beta)](https://ing-bassam.de/software/maengelmanagement-software/): Mängelmanagement-Software für Windows: Mängel im Plan verorten, Fotos zuordnen, Bericht und Aufmaß; Beta-Testversion.
+- [BIB PDF (Beta)](https://ing-bassam.de/software/pdf-editor-windows/): PDF-Editor für Windows: Stempel aus eigenen Bildern, Texterkennung auf Deutsch, Signatur, Aufmaß im Plan; Beta-Testversion.
+- [BIB CAD (Beta)](https://ing-bassam.de/software/cad-programm-dwg-dxf/): CAD-Programm für Windows: 2D zeichnen, bemaßen, DXF und DWG lesen und schreiben, Aufmaß mit GAEB-Ausgabe; Beta-Testversion.
+- [BIB Terminplan (Beta)](https://ing-bassam.de/software/bauzeitenplan-software/): Bauzeitenplan-Software für Windows: Balkenplan, Terminrechnung mit kritischem Weg, Feiertage, Basispläne; Beta-Testversion.
+
 ## Vorlagen (https://ing-bassam.de/fachwissen/vorlagen/)
 
 - [Checklisten und Vorlagen](https://ing-bassam.de/fachwissen/vorlagen/): alle Checklisten, Protokolle und Musterschreiben als PDF und Word zum Herunterladen, jeweils mit erläuterndem Fachbeitrag.
