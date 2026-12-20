@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 WURZEL = Path(__file__).resolve().parent.parent
 SCHRIFTEN = WURZEL / "tools" / "schriften"
-INK, WEISS, GRAU, AKZENT = (10, 18, 29), (237, 239, 242), (174, 182, 194), (242, 107, 42)
+INK, WEISS, GRAU, AKZENT = (10, 18, 29), (237, 239, 242), (174, 182, 194), (143, 184, 222)  # Akzent = --accent-bright #8fb8de (dunkler Grund)
 
 
 def main() -> None:
