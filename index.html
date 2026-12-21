@@ -34,7 +34,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fira-sans-v18-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
 
 <!-- Strukturierte Daten für Suchmaschinen (wird nicht ausgeführt, nur gelesen) -->
 <script type="application/ld+json">
@@ -116,8 +115,7 @@
 
   /* =====================================================================
      DESIGN-TOKENS
-     Gestaltungsidee: Planblatt. Blattrahmen, Schriftfeld und Maßkette aus
-     der technischen Zeichnung statt Karten, Nummern und Schmuckelementen.
+     Gestaltungsidee: dunkler Einstieg mit Gebäudeschnitt, helle Leseflächen.
      ===================================================================== */
   :root{
     /* Dunkle Flächen (Tinte) */
@@ -157,9 +155,7 @@
     --radius:8px;
 
     --ease:cubic-bezier(.2,.7,.2,1);
-    --ease-io:cubic-bezier(.65,0,.35,1);
     --dur:240ms;
-    --dur-slow:560ms;
 
     --wrap:1200px;
     --gutter:clamp(20px, 4vw, 40px);
@@ -260,7 +256,7 @@
 
   .logo{display:inline-flex; flex-direction:column; line-height:1; padding-block:6px;}
   .logo b{font-family:var(--font-logo); font-size:26px; font-weight:300; letter-spacing:.02em; color:#fff;}
-  .logo span{margin-top:5px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-ink-2);}
+  .logo span{margin-top:5px; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--on-ink-2);}
 
   .site-nav{display:flex; align-items:center; gap:28px;}
   .nav-links{display:flex; align-items:center; gap:4px;}
@@ -295,24 +291,12 @@
   .nav-open .nav-toggle .icon-close{display:block;}
 
   /* =====================================================================
-     HERO – als Planblatt: Rahmen mit Teilung, Zeichnung, Schriftfeld
+     EINSTIEG MIT GEBÄUDESCHNITT
      ===================================================================== */
   .hero{
-    position:relative; isolation:isolate; overflow:hidden;
-    background:var(--ink-950); color:var(--on-ink);
-    padding-top:calc(var(--header-h) + clamp(44px, 8vh, 96px));
+    overflow:hidden; background:var(--ink-950); color:var(--on-ink);
+    padding-block:calc(var(--header-h) + clamp(32px, 5vw, 72px)) clamp(40px, 6vw, 80px);
   }
-  /* Blattrahmen mit Teilung am oberen und linken Rand */
-  .blatt{
-    position:absolute; z-index:-1; pointer-events:none;
-    inset:calc(var(--header-h) + 10px) 12px 12px;
-    border:1px solid var(--ink-line);
-  }
-  .blatt::before,
-  .blatt::after{content:""; position:absolute;}
-  .blatt::before{left:0; right:0; top:0; height:7px; background:repeating-linear-gradient(90deg, var(--ink-line-2) 0 1px, transparent 1px 96px);}
-  .blatt::after{top:0; bottom:0; left:0; width:7px; background:repeating-linear-gradient(180deg, var(--ink-line-2) 0 1px, transparent 1px 96px);}
-
   .hero-grid{
     display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
     gap:clamp(32px, 5vw, 72px); align-items:center;
@@ -322,14 +306,8 @@
     line-height:1.05; letter-spacing:-.026em;
     color:#fff; margin-bottom:26px;
   }
-  /* Ort und Fach als ruhige erste Zeile der Überschrift – kein Schmuck-Etikett */
-  .hero h1 .h1-ort{
-    display:block; margin-bottom:20px;
-    font-family:var(--font-plan); font-size:.8125rem; font-weight:400; line-height:1.4; letter-spacing:.04em;
-    color:var(--on-ink-3);
-  }
   .hero-lead{
-    max-width:33em; margin-bottom:36px;
+    max-width:31em; margin-bottom:26px;
     font-size:clamp(1.0625rem, 1.3vw, 1.1875rem); line-height:1.65; color:var(--on-ink-2);
   }
   .hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px;}
@@ -342,158 +320,46 @@
   .dwg .s{fill:none; stroke:#c4cad3; stroke-width:1.25; stroke-linecap:butt; stroke-linejoin:miter; opacity:.62;}
   .dwg .d{fill:none; stroke:var(--on-ink-3); stroke-width:1; opacity:.85;}
   /* Maßhilfslinien: schmale Volllinien (DIN 1356-1), nicht gestrichelt */
-  .dwg .mh{fill:none; stroke:var(--on-ink-3); stroke-width:.8; opacity:0; animation:fadeTo55 .8s ease both; animation-delay:1.3s;}
+  .dwg .mh{fill:none; stroke:var(--on-ink-3); stroke-width:.8; opacity:.55;}
   .dwg .h{fill:none; stroke:var(--on-ink-3); stroke-width:.9; opacity:.5;}
   .dwg .a{fill:none; stroke:var(--accent-bright); stroke-width:1.4;}
   /* Höhenkote nach DIN 1356-1: offenes Dreieck = Oberfläche Fertigkonstruktion,
      Spitze auf der Bezugslinie, Zahl darüber */
-  .dwg .kote{fill:none; stroke:var(--on-ink-3); stroke-width:1; opacity:0; animation:fadeIn .8s ease both; animation-delay:1.45s;}
+  .dwg .kote{fill:none; stroke:var(--on-ink-3); stroke-width:1;}
   .dwg .kote.ka{stroke:var(--accent-bright);}
   .dwg text{font-family:var(--font-plan); font-size:10.5px; letter-spacing:.04em; fill:var(--on-ink-3);}
   .dwg text.ta{fill:var(--accent-bright);}
-  .dwg [pathLength]{
-    stroke-dasharray:1; stroke-dashoffset:1;
-    animation:draw 1.5s var(--ease-io) both;
-    animation-delay:calc(.35s + var(--i, 0) * 70ms);
-  }
-  .dwg text{opacity:0; animation:fadeIn .8s ease both; animation-delay:var(--t, 1.45s);}
-  /* Messung: ein Prüfstrahl fährt einmal über den Schnitt, danach erscheinen die Befunde */
-  .dwg .scan{opacity:0; animation:scan 2.4s var(--ease-io) 1.9s both;}
-  .dwg .scan line{stroke:var(--accent-bright); stroke-width:1;}
-  .dwg .scan rect{fill:url(#scanVerlauf);}
-  .dwg .feuchte{fill:url(#feuchteVerlauf); opacity:0; animation:fadeIn 1.4s ease 2.6s both;}
+  .dwg .feuchte{fill:url(#feuchteVerlauf);}
   .dwg .riss{fill:none; stroke:var(--accent-bright); stroke-width:1.3; stroke-linejoin:round;}
 
-  /* ---------- Schriftfeld: echte Angaben zum Büro statt Werbeversprechen.
-     Breit: als Block in der rechten unteren Blattecke wie auf einer Zeichnung.
-     Schmaler: als Leiste unter dem Text, innerhalb des Rahmens. ---------- */
-  .schriftfeld{
-    display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
-    margin:clamp(48px, 7vh, 80px) 0 12px; border-top:1px solid var(--ink-line-2);
-  }
-  .schriftfeld div{padding:14px 16px 18px; border-left:1px solid var(--ink-line); border-top:1px solid var(--ink-line);}
-  .schriftfeld div:nth-child(-n+3){border-top:0;}
-  .schriftfeld div:nth-child(3n+1){border-left:0; padding-left:0;}
-  .schriftfeld dt{margin-bottom:6px; font-family:var(--font-plan); font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; color:var(--on-ink-3);}
-  .schriftfeld dd{margin:0; font-size:.9375rem; line-height:1.45; color:var(--on-ink);}
-  @media (min-width:1025px){
-    .hero{padding-bottom:228px;}
-    .schriftfeld{
-      position:absolute; right:12px; bottom:12px; margin:0;
-      width:min(680px, 52vw); grid-template-columns:1.35fr 1fr 1fr;
-      border-top:1px solid var(--ink-line-2); border-left:1px solid var(--ink-line-2);
-    }
-    .schriftfeld div,
-    .schriftfeld div:nth-child(n){padding:10px 14px 12px; border-left:1px solid var(--ink-line); border-top:1px solid var(--ink-line);}
-    .schriftfeld div:first-child{grid-row:span 2; display:flex; flex-direction:column; justify-content:space-between; border-left:0;}
-    .schriftfeld div:nth-child(2),
-    .schriftfeld div:nth-child(3){border-top:0;}
-    .schriftfeld div:first-child dd{font-family:var(--font-display); font-size:1.1875rem; font-weight:500; line-height:1.25; letter-spacing:-.01em; color:#fff;}
-  }
-
   /* =====================================================================
-     SEKTIONEN – gemeinsam
+     LEISTUNGEN UND BÜRO
      ===================================================================== */
   .section{padding-block:var(--section-y);}
   .section-alt{background:var(--surface); border-block:1px solid var(--line);}
   .section-dark{background:var(--ink-900); color:var(--on-ink);}
   .section h2{font-size:clamp(1.625rem, 3.2vw, 2.5rem);}
-  .section-intro{max-width:34em; font-size:1.0625rem; line-height:1.7; color:var(--text-2);}
 
-  /* =====================================================================
-     ABSCHNITTSKOPF – gleich für Leistungen, Arbeitsweise und Fachwissen:
-     Überschrift links, ein Satz rechts, Inhalt darunter auf voller Breite
-     ===================================================================== */
-  .section-kopf{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:16px clamp(32px, 5vw, 72px); align-items:end; margin-bottom:clamp(32px, 4vw, 48px);}
-  .section-kopf .section-intro{max-width:36em;}
+  .leistungsgruppen{margin-top:24px; border-block:1px solid var(--line-strong);}
+  .leistungsgruppe{
+    display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);
+    gap:0 clamp(24px, 4vw, 64px); padding:14px 0;
+  }
+  .leistungsgruppe + .leistungsgruppe{border-top:1px solid var(--line-strong);}
+  .leistungsgruppe h3{padding-block:10px; font-size:1.1875rem; text-wrap:wrap;}
+  .leistung-links{display:flex; flex-wrap:wrap; gap:0 24px;}
+  .leistung-links a,
+  .buero-links a{
+    background:none; font-size:1rem; color:var(--accent);
+    text-decoration:underline; text-underline-offset:.2em;
+  }
+  .leistung-links a:hover, .buero-links a:hover{color:var(--accent-hover);}
+  .leistung-links a:target{font-weight:600;}
+  .leistung-fuss{margin-top:12px;}
+  .leistung-fuss a{color:var(--accent);}
 
-  /* =====================================================================
-     LEISTUNGEN – zweispaltige Liste nach Anlass, Titel zuerst
-     ===================================================================== */
-  .leistung-liste{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 clamp(32px, 5vw, 72px); border-bottom:1px solid var(--line-strong);}
-  .leistung{
-    position:relative;
-    display:grid; grid-template-columns:minmax(0,1fr) 28px; gap:0 16px; align-content:start;
-    padding:24px 0 26px; scroll-margin-top:110px;
-  }
-  /* Trennlinie, die sich beim Erscheinen zieht; der Akzent markiert die Zeile beim Zeigen */
-  .leistung::before,
-  .leistung::after,
-  .leistung-fuss::before{content:""; position:absolute; left:0; top:0; height:1px; transform-origin:left;}
-  .leistung::before,
-  .leistung-fuss::before{right:0; background:var(--line-strong);}
-  .leistung::before{transition:transform 1s var(--ease-io) var(--d, 0s);}
-  .leistung::after{width:72px; height:2px; top:-1px; background:var(--accent); transform:scaleX(0); transition:transform var(--dur-slow) var(--ease);}
-  html.js .leistung.reveal:not(.is-visible)::before{transform:scaleX(0);}
-  .leistung:hover::after,
-  .leistung:focus-within::after,
-  .leistung:target::after{transform:scaleX(1);}
-  /* Reihenfolge: Titel, Anlass, Satz (die HTML-Reihenfolge bleibt für Vorlesegeräte) */
-  .leistung h3{order:1; font-size:clamp(1.1875rem, 1.7vw, 1.375rem); margin-bottom:4px;}
-  .leistung-anlass{order:2; display:block; margin-bottom:10px; font-size:.875rem; line-height:1.5; color:var(--accent);}
-  .leistung p{order:3; max-width:46ch; font-size:.9375rem; line-height:1.62; color:var(--text-2);}
-  .leistung-weiter{order:4; margin-top:8px; font-size:.875rem;}
-  /* Die ganze Zeile führt zur Leistungsseite. Kein transform auf h3 oder a:
-     es würde die Klickfläche auf die Überschrift schrumpfen lassen. */
-  .leistung h3 a::after{content:""; position:absolute; inset:0;}
-  .leistung:hover h3 a{color:var(--accent-hover);}
-  .leistung h3 a{transition:color var(--dur) var(--ease);}
-  .leistung-weiter a{position:relative; z-index:1; min-height:0; color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong); background:none;}
-  .leistung-weiter a:hover{text-decoration-color:var(--accent);}
-  .leistung-pfeil{grid-column:2; grid-row:1 / span 4; align-self:start; margin-top:3px; color:var(--text-3); transition:transform var(--dur-slow) var(--ease), color var(--dur) var(--ease);}
-  .leistung-pfeil .icon{width:22px; height:22px;}
-  .leistung:hover .leistung-pfeil{transform:translateX(5px); color:var(--accent);}
-
-  /* Fuß der Liste: ein Verweis auf alle Leistungen, dazu die Seiten nach Zielgruppe */
-  .leistung-fuss{position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; padding:24px 0 26px;}
-  .leistung-fuss .zielgruppen{font-size:.9375rem; line-height:1.65; color:var(--text-2);}
-  .leistung-fuss .zielgruppen a{color:var(--accent); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:3px; transition:text-decoration-color var(--dur) var(--ease);}
-  .leistung-fuss .zielgruppen a:hover{text-decoration-color:var(--accent);}
-
-  /* =====================================================================
-     ARBEITSWEISE – Ablauf als Maßkette
-     ===================================================================== */
-  .masskette{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); counter-reset:schritt;}
-  .masskette li{position:relative; padding-right:28px;}
-  .masskette li:last-child{padding-right:0;}
-  /* Maßlinie mit Schrägstrichen an den Teilungen wie in einer Bemaßung */
-  .mk-linie{position:relative; display:block; height:24px; margin-bottom:22px;}
-  .mk-linie::before{
-    content:""; position:absolute; left:0; right:-28px; top:12px; height:1px; background:var(--text);
-    transform-origin:left; transition:transform .8s var(--ease-io); transition-delay:calc(var(--i, 0) * .32s);
-  }
-  .masskette li:last-child .mk-linie::before{right:0;}
-  .mk-linie::after,
-  .mk-ende{
-    content:""; position:absolute; top:5px; width:14px; height:14px;
-    background:linear-gradient(135deg, transparent calc(50% - .9px), var(--accent) calc(50% - .9px) calc(50% + .9px), transparent calc(50% + .9px));
-  }
-  .mk-linie::after{left:-7px; transition:opacity .3s ease; transition-delay:calc(var(--i, 0) * .32s);}
-  .mk-ende{right:-7px; transition:opacity .3s ease 1.3s;}
-  .mk-text{display:block; max-width:34ch; font-size:.96875rem; line-height:1.65; color:var(--text-2);}
-  .mk-text strong::before{
-    counter-increment:schritt; content:counter(schritt, decimal-leading-zero);
-    display:block; margin-bottom:6px; font-family:var(--font-plan); font-size:.8125rem; font-weight:400; letter-spacing:.06em; color:var(--accent);
-  }
-  .mk-text strong{display:block; margin-bottom:6px; font-family:var(--font-display); font-size:1.1875rem; font-weight:600; letter-spacing:-.01em; color:var(--text);}
-  html.js .masskette:not(.is-visible) .mk-linie::before{transform:scaleX(0);}
-  html.js .masskette:not(.is-visible) .mk-linie::after,
-  html.js .masskette:not(.is-visible) .mk-ende{opacity:0;}
-
-  /* =====================================================================
-     FACHWISSEN
-     ===================================================================== */
-  .werkzeuge{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 clamp(32px, 5vw, 72px); border-bottom:1px solid var(--line-strong);}
-  .werkzeuge li{border-top:1px solid var(--line-strong);}
-  .werkzeuge a{
-    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 20px; align-items:center;
-    padding:18px 0;
-  }
-  .wz-titel{font-weight:600; font-size:1.0625rem; color:var(--text); transition:color var(--dur) var(--ease);}
-  .wz-text{grid-column:1; font-size:.9375rem; color:var(--text-3);}
-  .werkzeuge .icon{grid-column:2; grid-row:1 / span 2; color:var(--text-3); transition:transform var(--dur) var(--ease), color var(--dur) var(--ease);}
-  .werkzeuge a:hover .wz-titel{color:var(--accent);}
-  .werkzeuge a:hover .icon{transform:translateX(4px); color:var(--accent);}
+  .buero-text{max-width:62ch; margin-top:14px; color:var(--text-2);}
+  .buero-links{display:flex; flex-wrap:wrap; gap:0 24px; margin-top:12px;}
 
   /* =====================================================================
      KONTAKT
@@ -536,8 +402,6 @@
     font-size:1rem; line-height:1.5; color:var(--text);
     transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
   }
-  .field input::placeholder,
-  .field textarea::placeholder{color:#8a919c;}
   .field input:hover,
   .field select:hover,
   .field textarea:hover{border-color:var(--line-strong);}
@@ -617,25 +481,9 @@
   .bottom-bar::before{content:""; position:absolute; top:0; left:var(--gutter); right:var(--gutter); height:1px; background:var(--ink-line);}
 
   /* =====================================================================
-     BEWEGUNG – sparsam und mit Bedeutung: Linien werden gezeichnet,
-     gemessen wird einmal, nichts läuft endlos.
+     BEWEGUNG
      ===================================================================== */
   @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
-  @keyframes fadeTo55{from{opacity:0;} to{opacity:.55;}}
-  @keyframes draw{to{stroke-dashoffset:0;}}
-  @keyframes scan{
-    0%{opacity:0; transform:translateX(0);}
-    12%{opacity:1;}
-    85%{opacity:1;}
-    100%{opacity:0; transform:translateX(312px);}
-  }
-
-  /* Text steht sofort da. Beim Scrollen werden nur Linien gezogen
-     (Trennlinien der Leistungen, Maßkette); .reveal markiert diese Stellen. */
-  @media print{
-    .leistung::before, .mk-linie::before{transform:none !important;}
-    .mk-linie::after, .mk-ende{opacity:1 !important;}
-  }
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
@@ -646,19 +494,12 @@
       transition-duration:.01ms !important;
       transition-delay:0s !important;
     }
-    .leistung:hover .leistung-pfeil{transform:none;}
   }
 
   /* =====================================================================
      RESPONSIVE
      ===================================================================== */
   @media (max-width:1024px){
-    .hero-grid{grid-template-columns:1fr;}
-    .hero-drawing{max-width:420px; width:100%; margin-inline:auto;}
-    .dwg{margin-inline:auto;}
-    .section-kopf{grid-template-columns:1fr;}
-    .masskette{grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:8px;}
-    .masskette li{padding-bottom:24px;}
     .contact-grid{grid-template-columns:1fr;}
     .footer-top{grid-template-columns:repeat(3, minmax(0,1fr));}
     .footer-brand{grid-column:1 / -1;}
@@ -680,31 +521,14 @@
     .nav-links a.is-active{color:var(--accent-bright);}
     .header-cta{min-height:50px;}
 
-    /* Maßkette senkrecht: Linie links, Abschnitte untereinander */
-    .masskette{grid-template-columns:1fr;}
-    .masskette li,
-    .masskette li:last-child{padding:0 0 32px 32px;}
-    .mk-text strong{margin-top:-4px;}
-    .mk-linie{position:absolute; left:0; top:0; bottom:0; width:1px; height:auto; margin:0;}
-    .mk-linie::before,
-    .masskette li:last-child .mk-linie::before{left:0; right:auto; top:0; bottom:0; width:1px; height:auto; transform-origin:top;}
-    .mk-linie::after{left:-7px; top:-7px;}
-    html.js .masskette:not(.is-visible) .mk-linie::before{transform:scaleY(0);}
-    .mk-ende{right:auto; left:-7px; top:auto; bottom:-7px;}
-    .mk-text{max-width:none;}
   }
 
-  @media (max-width:640px){
+  @media (max-width:700px){
+    .hero-grid, .leistungsgruppe{grid-template-columns:minmax(0,1fr);}
+    .hero h1{font-size:clamp(1.625rem, 8.2vw, 2rem);}
     .hero-drawing{display:none;}
-    .blatt{inset:calc(var(--header-h) + 6px) 6px 6px;}
-    .hero-actions .btn{flex:1 1 auto;}
-    .schriftfeld{grid-template-columns:repeat(2, minmax(0,1fr)); margin-bottom:6px;}
-    .schriftfeld div,
-    .schriftfeld div:nth-child(n){padding:12px 12px 14px; border-left:1px solid var(--ink-line); border-top:1px solid var(--ink-line);}
-    .schriftfeld div:first-child{grid-column:1 / -1; border-top:0; border-left:0; padding-left:0;}
-    .schriftfeld div:nth-child(even){border-left:0; padding-left:0;}
-    .leistung-liste,
-    .werkzeuge{grid-template-columns:1fr;}
+    .leistungsgruppe h3{padding-block:2px 6px;}
+    .leistung-links{flex-direction:column;}
     .field-row{grid-template-columns:1fr;}
     .legal-grid{grid-template-columns:1fr;}
     .footer-top{grid-template-columns:repeat(2, minmax(0,1fr)); padding-block:56px 40px;}
@@ -737,7 +561,7 @@
     <nav class="site-nav" id="siteNav" aria-label="Hauptnavigation">
       <ul class="nav-links">
         <li><a href="#leistungen">Leistungen</a></li>
-        <li><a href="#fachwissen">Fachwissen</a></li>
+        <li><a href="/fachwissen/">Fachwissen</a></li>
         <li><a href="/en/" lang="en" hreflang="en">English</a></li>
       </ul>
       <a href="#kontakt" class="btn btn-primary header-cta">Kontakt</a>
@@ -754,28 +578,21 @@
 
   <!-- ================= HERO / START ================= -->
   <section id="start" class="hero" aria-labelledby="heroTitle">
-    <div class="blatt" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="heroTitle"><span class="h1-ort">Ingenieurbüro für Bauwesen · Berlin und Brandenburg</span> Baugutachten, Beweissicherung und Bauüberwachung.</h1>
-          <p class="hero-lead">Gutachten zu Bauschäden, Feuchte und Baumängeln, Beweissicherung vor und während Bauarbeiten, Begleitung von Kauf und Abnahme sowie Vergabe und Objektüberwachung nach HOAI. Für Eigentümer, Hausverwaltungen, Rechtsanwälte, Versicherer und Gerichte.</p>
+          <h1 id="heroTitle">Baugutachten, Beweissicherung und Bauüberwachung</h1>
+          <p class="hero-lead">Wir untersuchen Bauschäden, dokumentieren den Zustand von Gebäuden und begleiten Bauvorhaben in Berlin und Brandenburg.</p>
           <div class="hero-actions">
-            <a href="#leistungen" class="btn btn-primary">Leistungen <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="#kontakt" class="text-link">Anfrage per E-Mail</a>
+            <a href="#kontakt" class="btn btn-primary">Kontakt <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#leistungen" class="text-link">Leistungen</a>
           </div>
         </div>
 
-        <!-- Dekorative Schnittzeichnung wie ein Werkplan-Schnitt: Höhenkoten im
-             Gebäude, außen je drei Maßketten (nur Längen); ein Prüfstrahl fährt
-             einmal darüber, danach erscheinen Riss und Feuchtestelle -->
+        <!-- Gebäudeschnitt mit Höhenkoten, Maßketten und zwei Befundstellen. -->
         <div class="hero-drawing" aria-hidden="true">
           <svg class="dwg" viewBox="0 0 520 540" focusable="false">
             <defs>
-              <linearGradient id="scanVerlauf" x1="0" x2="1">
-                <stop offset="0" stop-color="#8fb8de" stop-opacity="0"/>
-                <stop offset="1" stop-color="#8fb8de" stop-opacity=".16"/>
-              </linearGradient>
               <radialGradient id="feuchteVerlauf">
                 <stop offset="0" stop-color="#8fb8de" stop-opacity=".42"/>
                 <stop offset=".6" stop-color="#8fb8de" stop-opacity=".12"/>
@@ -784,28 +601,28 @@
             </defs>
 
             <!-- Gelände mit Schraffur -->
-            <path class="h" pathLength="1" style="--i:0" d="M20 400H108M412 400H440"/>
-            <path class="h" pathLength="1" style="--i:1" d="M28 412L40 400M40 412L52 400M52 412L64 400M64 412L76 400M76 412L88 400M88 412L100 400M416 412L428 400M428 412L440 400"/>
+            <path class="h" d="M20 400H108M412 400H440"/>
+            <path class="h" d="M28 412L40 400M40 412L52 400M52 412L64 400M64 412L76 400M76 412L88 400M88 412L100 400M416 412L428 400M428 412L440 400"/>
 
             <!-- Feuchtestelle am Wandfuß (erscheint nach der Messung) -->
             <ellipse class="feuchte" cx="132" cy="446" rx="40" ry="30"/>
 
             <!-- Bodenplatte / Fundament -->
-            <path class="s" pathLength="1" style="--i:2" d="M104 462H416V476H104Z"/>
+            <path class="s" d="M104 462H416V476H104Z"/>
             <!-- Außenwände -->
-            <path class="s" pathLength="1" style="--i:3" d="M116 462V208H128V462"/>
-            <path class="s" pathLength="1" style="--i:3" d="M392 462V208H404V462"/>
+            <path class="s" d="M116 462V208H128V462"/>
+            <path class="s" d="M392 462V208H404V462"/>
             <!-- Decken -->
-            <path class="s" pathLength="1" style="--i:4" d="M128 384H392V394H128"/>
-            <path class="s" pathLength="1" style="--i:5" d="M128 296H392V306H128"/>
-            <path class="s" pathLength="1" style="--i:6" d="M116 208H404V218H128"/>
+            <path class="s" d="M128 384H392V394H128"/>
+            <path class="s" d="M128 296H392V306H128"/>
+            <path class="s" d="M116 208H404V218H128"/>
             <!-- Dach -->
-            <path class="s" pathLength="1" style="--i:7" d="M92 212L260 86L428 212"/>
-            <path class="s" pathLength="1" style="--i:7" d="M116 208L260 100L404 208"/>
+            <path class="s" d="M92 212L260 86L428 212"/>
+            <path class="s" d="M116 208L260 100L404 208"/>
             <!-- Treppe -->
-            <path class="s" pathLength="1" style="--i:8" d="M298 462H312V449H326V436H340V423H354V410H368V397H382V394"/>
+            <path class="s" d="M298 462H312V449H326V436H340V423H354V410H368V397H382V394"/>
             <!-- Innenwand -->
-            <path class="s" pathLength="1" style="--i:8" d="M248 384V306M254 384V306"/>
+            <path class="s" d="M248 384V306M254 384V306"/>
 
             <!-- Bezugshöhe wie im Plankopf eines Werkplans -->
             <text x="20" y="40">±0,00 = OKFF EG</text>
@@ -829,8 +646,8 @@
                  Bodenplatte und Geschosshöhen OKFF–OKFF, unter/über Gelände, Gesamthöhe;
                  die kleine 50 steht versetzt neben der Kette -->
             <path class="mh" d="M264 86H496M432 208H452M410 296H452M410 384H452M444 400H474M420 462H452M420 476H496"/>
-            <path class="d" pathLength="1" style="--i:9" d="M448 82V480M470 82V480M492 82V480"/>
-            <path class="a" pathLength="1" style="--i:10" d="M444.5 89.5l7-7M444.5 211.5l7-7M444.5 299.5l7-7M444.5 387.5l7-7M444.5 465.5l7-7M444.5 479.5l7-7M466.5 89.5l7-7M466.5 403.5l7-7M466.5 479.5l7-7M488.5 89.5l7-7M488.5 479.5l7-7"/>
+            <path class="d" d="M448 82V480M470 82V480M492 82V480"/>
+            <path class="a" d="M444.5 89.5l7-7M444.5 211.5l7-7M444.5 299.5l7-7M444.5 387.5l7-7M444.5 465.5l7-7M444.5 479.5l7-7M466.5 89.5l7-7M466.5 403.5l7-7M466.5 479.5l7-7M488.5 89.5l7-7M488.5 479.5l7-7"/>
             <text x="444" y="147" text-anchor="middle" transform="rotate(-90 444 147)">4,15</text>
             <text x="444" y="252" text-anchor="middle" transform="rotate(-90 444 252)">3,00</text>
             <text x="444" y="340" text-anchor="middle" transform="rotate(-90 444 340)">3,00</text>
@@ -843,8 +660,8 @@
             <!-- Waagerechte Maßketten, von innen nach außen: Innenwand, Außenmaß,
                  Gesamtmaß mit Bodenplatte; die kleine 20 steht versetzt darüber -->
             <path class="mh" d="M104 486V536M116 486V518M248 489V500M254 489V500M404 486V518M416 486V536"/>
-            <path class="d" pathLength="1" style="--i:10" d="M112 496H408M112 514H408M100 532H420"/>
-            <path class="a" pathLength="1" style="--i:11" d="M112.5 499.5l7-7M244.5 499.5l7-7M250.5 499.5l7-7M400.5 499.5l7-7M112.5 517.5l7-7M400.5 517.5l7-7M100.5 535.5l7-7M412.5 535.5l7-7"/>
+            <path class="d" d="M112 496H408M112 514H408M100 532H420"/>
+            <path class="a" d="M112.5 499.5l7-7M244.5 499.5l7-7M250.5 499.5l7-7M400.5 499.5l7-7M112.5 517.5l7-7M400.5 517.5l7-7M100.5 535.5l7-7M412.5 535.5l7-7"/>
             <text x="182" y="492" text-anchor="middle">4,40</text>
             <text x="251" y="486" text-anchor="middle">20</text>
             <text x="329" y="492" text-anchor="middle">5,00</text>
@@ -856,147 +673,68 @@
             <text x="142" y="370">EG</text>
             <text x="160" y="448">KG</text>
 
-            <!-- Prüfstrahl: fährt einmal von links nach rechts über den Schnitt -->
-            <g class="scan">
-              <rect x="64" y="86" width="40" height="390"/>
-              <line x1="104" y1="86" x2="104" y2="476"/>
-            </g>
-
             <!-- Befund 1: Riss in der Außenwand OG, mit Hinweislinie -->
-            <path class="riss" pathLength="1" style="--i:36" d="M122 236l-3 7 4 6-3 8 3 7-4 8 3 6"/>
-            <path class="a" pathLength="1" style="--i:38" d="M116 262L96 272H24"/>
-            <text class="ta" x="24" y="266" style="--t:3.2s">RISS 0,3 mm</text>
+            <path class="riss" d="M122 236l-3 7 4 6-3 8 3 7-4 8 3 6"/>
+            <path class="a" d="M116 262L96 272H24"/>
+            <text class="ta" x="24" y="266">RISS 0,3 mm</text>
 
             <!-- Befund 2: Detailpunkt Anschluss Bodenplatte / Kellerwand, Feuchte -->
-            <circle class="a" pathLength="1" style="--i:34" cx="116" cy="462" r="22"/>
-            <path class="a" pathLength="1" style="--i:35" d="M128 446L124 451L130 456L123 462L128 470"/>
-            <path class="a" pathLength="1" style="--i:35" d="M96 453L88 446H20"/>
-            <text class="ta" x="20" y="442" style="--t:3.4s">DETAIL A</text>
-            <text class="ta" x="20" y="459" style="--t:3.4s">FEUCHTE</text>
+            <circle class="a" cx="116" cy="462" r="22"/>
+            <path class="a" d="M128 446L124 451L130 456L123 462L128 470"/>
+            <path class="a" d="M96 453L88 446H20"/>
+            <text class="ta" x="20" y="442">DETAIL A</text>
+            <text class="ta" x="20" y="459">FEUCHTE</text>
           </svg>
         </div>
       </div>
-
-      <!-- Schriftfeld wie auf einer Zeichnung: belegbare Angaben zum Büro -->
-      <dl class="schriftfeld">
-        <div><dt>Büro</dt><dd>Bassam Ingenieurbüro für Bauwesen GmbH</dd></div>
-        <div><dt>Anschrift</dt><dd>Straße am Flugplatz 6a, 12487 Berlin</dd></div>
-        <div><dt>Kammer</dt><dd>Baukammer Berlin</dd></div>
-        <div><dt>Berichte</dt><dd>Deutsch, auf Wunsch Englisch</dd></div>
-        <div><dt>Gebiet</dt><dd>Berlin und Brandenburg</dd></div>
-      </dl>
     </div>
   </section>
 
-  <!-- ================= LEISTUNGEN ================= -->
   <section id="leistungen" class="section" aria-labelledby="leistungenTitle">
     <div class="wrap">
-      <div class="section-kopf">
-        <h2 id="leistungenTitle">Leistungen nach Anlass</h2>
-        <p class="section-intro">Jede Leistungsseite nennt Umfang, Ablauf und Form des Berichts.</p>
-      </div>
-
-      <div class="leistung-liste">
-        <article class="leistung reveal" id="leistung-kaufbegutachtung">
-          <span class="leistung-anlass">Sie wollen ein Haus oder eine Wohnung kaufen</span>
-          <h3><a href="/leistungen/kaufbegutachtung/">Kaufbegutachtung</a></h3>
-          <p>Prüfung von Haus oder Wohnung vor dem Kauf durch einen Bauingenieur: Begehung, Auswertung der Unterlagen und Zustandsbericht mit Mängelliste.</p>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" style="--d:.08s" id="leistung-beweissicherung">
-          <span class="leistung-anlass">Bauarbeiten stehen bevor – nebenan oder am eigenen Haus</span>
-          <h3><a href="/leistungen/technische-beweissicherung/">Technische Beweissicherung</a></h3>
-          <p>Dokumentation des Gebäudezustands vor, während und nach Bauarbeiten. So lässt sich später feststellen, ob ein Riss vor Baubeginn vorhanden war.</p>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" id="leistung-versicherungsgutachten">
-          <span class="leistung-anlass">Ein Gebäudeschaden ist eingetreten</span>
-          <h3><a href="/leistungen/versicherer/">Versicherungsgutachten</a></h3>
-          <p>Feststellung von Ursache und Umfang eines Gebäudeschadens und der erforderlichen Maßnahmen als Grundlage der Regulierung. Im Auftrag des Versicherers oder des Eigentümers.</p>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" style="--d:.08s" id="leistung-gerichtsgutachten">
-          <span class="leistung-anlass">Ein Gericht hat einen Beweisbeschluss erlassen</span>
-          <h3><a href="/leistungen/gerichte-versicherer/">Gerichtsgutachten</a></h3>
-          <p>Gutachten nach Beweisbeschluss oder im selbständigen Beweisverfahren. Ortstermin mit Ladung aller Beteiligten, Beantwortung der Beweisfragen in ihrer Reihenfolge.</p>
-          <div class="leistung-weiter">Auch: <a href="/leistungen/privatgutachten-bauprozess/">Privatgutachten für Parteien und Kanzleien</a></div>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" id="leistung-feuchte">
-          <span class="leistung-anlass">Feuchte Wände, Schimmel oder Wasser in der Decke</span>
-          <h3><a href="/leistungen/schimmelgutachten/">Schimmel und Wasserschäden</a></h3>
-          <p>Messung von Feuchte und Raumklima, Feststellung der Ursache und der Punkte, die vor einer Sanierung zu klären sind.</p>
-          <div class="leistung-weiter">Auch: <a href="/leistungen/wasserschaden-gutachten/">Wasserschaden-Gutachten</a></div>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" style="--d:.08s" id="leistung-baubegleitung">
-          <span class="leistung-anlass">Sie lassen bauen und wollen die Ausführung prüfen lassen</span>
-          <h3><a href="/leistungen/baubegleitung-bauabnahme/">Baubegleitung und Bauabnahme</a></h3>
-          <p>Prüfung der Ausführung zu den maßgeblichen Bauständen, solange Bauteile offen sind, Begleitung der Abnahme und Mängelprotokoll mit Fotos.</p>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <article class="leistung reveal" id="leistung-objektueberwachung">
-          <span class="leistung-anlass">Sie lassen bauen oder sanieren und brauchen eine Bauleitung</span>
-          <h3><a href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung</a></h3>
-          <p>Leistungsphasen 6 bis 8 HOAI: Leistungsverzeichnisse und Vergabe, Überwachung der Ausführung, Bautagebuch, Aufmaß, Rechnungsprüfung und Abnahme.</p>
-          <span class="leistung-pfeil" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </article>
-
-        <div class="leistung-fuss">
-          <a class="text-link" href="/leistungen/">Alle Leistungen <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="zielgruppen">Eigene Seiten für <a href="/leistungen/hausverwaltungen/">Hausverwaltungen</a>, <a href="/leistungen/rechtsanwaelte/">Rechtsanwälte</a> und <a href="/leistungen/versicherer/">Versicherer</a>.</p>
-        </div>
-      </div>
+      <h2 id="leistungenTitle">Leistungen</h2>
+      <ul class="leistungsgruppen" role="list">
+        <li class="leistungsgruppe">
+          <h3>Immobilie kaufen</h3>
+          <ul class="leistung-links" role="list">
+            <li><a id="leistung-kaufbegutachtung" class="text-link" href="/leistungen/kaufbegutachtung/">Kaufbegutachtung</a></li>
+          </ul>
+        </li>
+        <li class="leistungsgruppe">
+          <h3>Bauschaden klären</h3>
+          <ul class="leistung-links" role="list">
+            <li><a id="leistung-feuchte" class="text-link" href="/leistungen/schimmelgutachten/">Schimmel und Feuchteschäden</a></li>
+            <li><a class="text-link" href="/leistungen/wasserschaden-gutachten/">Wasserschäden</a></li>
+            <li><a id="leistung-versicherungsgutachten" class="text-link" href="/leistungen/versicherer/">Versicherungsgutachten</a></li>
+            <li><a id="leistung-gerichtsgutachten" class="text-link" href="/leistungen/gerichte-versicherer/">Gerichtsgutachten</a></li>
+            <li><a class="text-link" href="/leistungen/privatgutachten-bauprozess/">Privatgutachten im Bauprozess</a></li>
+          </ul>
+        </li>
+        <li class="leistungsgruppe">
+          <h3>Gebäudezustand vor Bauarbeiten dokumentieren</h3>
+          <ul class="leistung-links" role="list">
+            <li><a id="leistung-beweissicherung" class="text-link" href="/leistungen/technische-beweissicherung/">Technische Beweissicherung</a></li>
+          </ul>
+        </li>
+        <li class="leistungsgruppe">
+          <h3>Bau und Abnahme begleiten</h3>
+          <ul class="leistung-links" role="list">
+            <li><a id="leistung-baubegleitung" class="text-link" href="/leistungen/baubegleitung-bauabnahme/">Baubegleitung und Bauabnahme</a></li>
+            <li><a id="leistung-objektueberwachung" class="text-link" href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung</a></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="leistung-fuss"><a class="text-link" href="/leistungen/">Alle Leistungen <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  <!-- ================= ARBEITSWEISE ================= -->
   <section id="arbeitsweise" class="section section-alt" aria-labelledby="arbeitsweiseTitle">
     <div class="wrap">
-      <div class="section-kopf">
-        <h2 id="arbeitsweiseTitle">So entsteht ein Gutachten</h2>
-        <p class="section-intro">Was nicht zugänglich oder nicht messbar war, steht im Bericht.</p>
-      </div>
-      <ol class="masskette reveal" role="list">
-        <li style="--i:0">
-          <span class="mk-linie" aria-hidden="true"></span>
-          <span class="mk-text"><strong>Ortstermin</strong>Begehung des Gebäudes, soweit zugänglich, und Gespräch mit den Beteiligten.</span>
-        </li>
-        <li style="--i:1">
-          <span class="mk-linie" aria-hidden="true"></span>
-          <span class="mk-text"><strong>Messen und dokumentieren</strong>Fotos, Risse, Feuchte – je nach Auftrag auch Wärmebilder oder Proben für das Labor.</span>
-        </li>
-        <li style="--i:2">
-          <span class="mk-linie" aria-hidden="true"></span>
-          <span class="mk-text"><strong>Ursache und Bewertung</strong>Befund und Bewertung bleiben getrennt, damit jeder nachvollziehen kann, worauf ein Ergebnis beruht.</span>
-        </li>
-        <li style="--i:3">
-          <span class="mk-linie" aria-hidden="true"><span class="mk-ende"></span></span>
-          <span class="mk-text"><strong>Schriftlicher Bericht</strong>Mit Fotos und Messwerten.</span>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= FACHWISSEN ================= -->
-  <section id="fachwissen" class="section" aria-labelledby="fachwissenTitle">
-    <div class="wrap">
-      <!-- Die Beiträge liegen als eigene, statische Seiten unter /fachwissen/.
-           Bewusst echte Links statt JavaScript: KI-Crawler führen kein JavaScript
-           aus und sehen sonst weder Titel noch Text. -->
-      <div class="section-kopf">
-        <h2 id="fachwissenTitle">Fachwissen</h2>
-        <p class="section-intro">Mit Quellenangaben und ohne Anmeldung.</p>
-      </div>
-      <ul class="werkzeuge" role="list">
-        <li><a href="/fachwissen/"><span class="wz-titel">Fachbeiträge</span><span class="wz-text">Bauphysik, Bauschäden und Baurecht</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="/fachwissen/vorlagen/"><span class="wz-titel">Checklisten und Vorlagen</span><span class="wz-text">Zum Herunterladen als PDF, Word oder Excel</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <h2 id="arbeitsweiseTitle">Das Ingenieurbüro</h2>
+      <p class="buero-text">Wir trennen im Gutachten, was wir vor Ort feststellen, von unserer fachlichen Bewertung. Zuständige Kammer ist die Baukammer Berlin.</p>
+      <ul id="fachwissen" class="buero-links" role="list">
+        <li><a class="text-link" href="/fachwissen/">Fachwissen</a></li>
+        <li><a class="text-link" href="/fachwissen/vorlagen/">Checklisten und Vorlagen</a></li>
       </ul>
     </div>
   </section>
@@ -1006,12 +744,12 @@
     <div class="wrap contact-grid">
       <div class="contact-info">
         <h2 id="kontaktTitle">Anfrage per E-Mail</h2>
-        <p class="contact-lead">Beschreiben Sie Ihr Anliegen, gern mit Fotos und Unterlagen. Sie erhalten eine Einschätzung, ob und in welchem Umfang ein Gutachten sinnvoll ist, und ein schriftliches Angebot mit Leistungsumfang. Antwort in der Regel innerhalb eines Werktags.</p>
+        <p class="contact-lead">Schreiben Sie uns kurz, worum es geht. Wir antworten in der Regel innerhalb eines Werktags.</p>
         <ul class="contact-list">
           <li>
             <a class="contact-row" href="mailto:info@ing-bassam.de">
               <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <span><span class="contact-k">E-Mail</span><span class="contact-v">info@ing-bassam.de</span></span>
+              <span class="contact-v">info@ing-bassam.de</span>
             </a>
           </li>
           <li>
@@ -1027,18 +765,18 @@
         <!-- Kontaktformular: öffnet das E-Mail-Programm (mailto). Es werden keine Daten auf dem Webserver gespeichert. -->
         <form id="kontaktForm" action="mailto:info@ing-bassam.de" method="post" enctype="text/plain" novalidate>
           <div id="formFields">
-            <h3>Oder über das Formular</h3>
+            <h3>E-Mail mit Formular vorbereiten</h3>
             <p class="form-sub">Felder mit <span aria-hidden="true">*</span><span class="sr-only">Stern</span> sind Pflichtfelder.</p>
 
             <div class="field-row">
               <div class="field">
                 <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="Ihr Name" required aria-describedby="nameError" data-required="Bitte geben Sie Ihren Namen ein.">
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="nameError" data-required="Bitte geben Sie Ihren Namen ein.">
                 <span class="field-error" id="nameError" aria-live="polite"></span>
               </div>
               <div class="field">
                 <label for="email">E-Mail <span class="req" aria-hidden="true">*</span></label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ihre@email.de" required aria-describedby="emailError" data-required="Bitte geben Sie Ihre E-Mail-Adresse ein.">
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="emailError" data-required="Bitte geben Sie Ihre E-Mail-Adresse ein.">
                 <span class="field-error" id="emailError" aria-live="polite"></span>
               </div>
             </div>
@@ -1061,21 +799,20 @@
 
             <div class="field">
               <label for="msg">Nachricht <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="msg" name="nachricht" placeholder="Beschreiben Sie kurz Ihr Anliegen" required aria-describedby="msgError" data-required="Bitte beschreiben Sie kurz Ihr Anliegen."></textarea>
+              <textarea id="msg" name="nachricht" required aria-describedby="msgError" data-required="Bitte beschreiben Sie kurz Ihr Anliegen."></textarea>
               <span class="field-error" id="msgError" aria-live="polite"></span>
             </div>
 
             <div class="form-foot">
-              <button class="btn btn-primary" type="submit">Nachricht senden <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="form-note">Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Ihre Eingaben werden nicht auf dieser Website gespeichert. Mehr in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+              <button class="btn btn-primary" type="submit">E-Mail vorbereiten <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="form-note">Das Formular öffnet einen Entwurf in Ihrem E-Mail-Programm. Hinweise in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
             </div>
           </div>
 
-          <!-- Hinweis nach dem Absenden (anfangs ausgeblendet) -->
+          <!-- Hinweis nach dem Öffnen des E-Mail-Entwurfs -->
           <div id="formSuccess" class="form-success" hidden>
             <span class="form-success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <h3 tabindex="-1" id="formSuccessTitle">Vielen Dank für Ihre Anfrage.</h3>
-            <p>Ihr E-Mail-Programm wurde mit einer vorbereiteten Nachricht geöffnet. Bitte senden Sie die E-Mail dort ab. Sie erhalten in der Regel innerhalb eines Werktags eine Antwort per E-Mail.</p>
+            <h3 tabindex="-1" id="formSuccessTitle">Bitte senden Sie den E-Mail-Entwurf ab.</h3>
             <p>Falls sich kein E-Mail-Programm geöffnet hat, erreichen Sie uns direkt unter <a href="mailto:info@ing-bassam.de">info@ing-bassam.de</a>.</p>
             <button type="button" class="btn btn-outline" id="formBack">Zurück zum Formular</button>
           </div>
@@ -1110,7 +847,7 @@
     </div>
     <div class="footer-col">
       <h4>Wissen und Kontakt</h4>
-      <a href="#fachwissen">Fachwissen</a>
+      <a href="/fachwissen/">Fachwissen</a>
       <a href="/fachwissen/vorlagen/">Vorlagen</a>
       <!-- beta-software:anfang -->
       <a href="/software/">Software (Beta)</a>
@@ -1223,8 +960,6 @@
 
 <script>
   (() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     /* ---------- Header beim Scrollen ---------- */
     const header = document.getElementById('siteHeader');
     const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -1249,7 +984,7 @@
     if (breit.addEventListener) breit.addEventListener('change', beiBreite); else breit.addListener(beiBreite);
 
     /* ---------- Aktiver Menüpunkt ---------- */
-    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
     if ('IntersectionObserver' in window) {
       const spy = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1259,22 +994,6 @@
       }, { rootMargin: '-45% 0px -50% 0px' });
       document.querySelectorAll('main > section[id]').forEach((s) => spy.observe(s));
     }
-
-    /* ---------- Linien ziehen, sobald Leistungen und Maßkette ins Bild kommen ---------- */
-    const revealEls = document.querySelectorAll('.reveal');
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      revealEls.forEach((el) => revealObserver.observe(el));
-    }
-
 
     /* ---------- Impressum & Datenschutz über Links öffnen ---------- */
     const openLegal = (hash) => {
