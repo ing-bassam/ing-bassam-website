@@ -147,16 +147,16 @@ class AndereSeiten(unittest.TestCase):
         self.assertIn('href="/en/pre-purchase-inspection-berlin/"', UEBERSICHTEN["en"].read_text(encoding="utf-8"))
 
     def test_startseite_fuehrt_zur_kaufbegutachtung(self):
-        # Die Kaufbegutachtung hat eine eigene Karte; der Anker #leistung-objektueberwachung
-        # bleibt für ältere Links aus Fachbeiträgen erhalten und führt zur Karte
-        # „Vergabe und Objektüberwachung“ (HOAI-Leistungsphasen 6 bis 8).
+        # Die Listeneinträge bleiben über ihre bisherigen Sprungmarken erreichbar.
         start = (WURZEL / "index.html").read_text(encoding="utf-8")
-        karte = re.search(r'<article class="leistung[^"]*"[^>]*id="leistung-kaufbegutachtung">(.*?)</article>', start, re.S)
-        self.assertIsNotNone(karte)
-        self.assertIn("Kaufbegutachtung", karte.group(1))
-        self.assertIn('href="/leistungen/kaufbegutachtung/"', karte.group(1))
-        self.assertIn('id="leistung-objektueberwachung"', start)
-        self.assertNotRegex(start, r'<h3>Objektüberwachung')
+        for anker, seite, titel in (
+            ("kaufbegutachtung", "kaufbegutachtung", "Kaufbegutachtung"),
+            ("objektueberwachung", "vergabe-objektueberwachung", "Vergabe und Objektüberwachung"),
+        ):
+            self.assertRegex(
+                start,
+                rf'<a id="leistung-{anker}"[^>]*href="/leistungen/{seite}/">{titel}</a>',
+            )
         self.assertIn('"url": "https://ing-bassam.de/leistungen/kaufbegutachtung/"', start)
 
 
