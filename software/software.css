@@ -23,6 +23,7 @@ details.dateien{margin-top:12px;} details.dateien summary{cursor:pointer;} detai
 .rechtstext p{max-width:72ch;}
 .rechtstext strong{font-weight:600;}
 @media (max-width:560px){
+  .bib-plan .pruefliste{grid-template-columns:minmax(0, 1fr); overflow-wrap:anywhere;}
   .download-box{padding:16px;}
   .download-aktion .btn{width:100%;}
 }
