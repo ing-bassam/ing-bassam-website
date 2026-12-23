@@ -1,5 +1,5 @@
 /* Entschlüsselt die Vorschau mit dem Schlüssel aus dem Link (#…&k=…) und startet sie. */
-import paket from "./paket.js?v=e6b003243d";
+import paket from "./paket.js?v=202901c0dc";
 
 const bytes = (text) => Uint8Array.from(atob(text), (z) => z.charCodeAt(0));
 const melden = () => { document.getElementById("stand").hidden = true; document.getElementById("fehlt").hidden = false; };

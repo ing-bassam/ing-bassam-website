@@ -30,7 +30,7 @@ import website_bauen  # noqa: E402
 ORDNER = WURZEL / "vorschau"
 DATEIEN = ["index.html", "oeffnen.js", "paket.js", "seite.css"]
 SICHTBAR = (
-    "Geschützte Vorschau Die Seite wird geöffnet. Dieser Link ist nicht vollständig. Bitte verwenden Sie den Link "
+    "Geschützte Seite Die Seite wird geöffnet. Dieser Link ist nicht vollständig. Bitte verwenden Sie den Link "
     "aus unserer E-Mail oder schreiben Sie an info@ing-bassam.de. Diese Seite braucht JavaScript."
 )
 # Verweise auf den Ordner, nicht auf Bilder wie /vorschau.png.
