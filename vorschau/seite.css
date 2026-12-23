@@ -1,0 +1,5 @@
+/* Hülle der geschützten Vorschau, sichtbar ohne vollständigen Link. */
+body { margin: 0; background: #f4f3ef; color: #0f1a28; font: 400 1.0625rem/1.6 "Inter", "Segoe UI", sans-serif; }
+.huelle { max-width: 620px; margin: 0 auto; padding: 18vh 24px; }
+.huelle h1 { margin: 0 0 16px; font: 600 2rem/1.15 "Fira Sans", "Segoe UI", sans-serif; }
+.huelle a { color: #2b5a86; }

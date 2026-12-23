@@ -65,6 +65,9 @@ ORDNER = {
     # verschlüsselt in paket.js (tools/angebot_verschluesseln.mjs). Nicht verlinkt,
     # nicht in Sitemap oder llms.txt (tests/test_angebot.py).
     "angebot": {".html", ".js", ".css"},
+    # Geschützte Vorschau: nur über einen privaten Link lesbar, Inhalt verschlüsselt in
+    # paket.js. Nicht verlinkt, nicht in Sitemap oder llms.txt (tests/test_vorschau.py).
+    "vorschau": {".html", ".js", ".css"},
     "fonts": {".woff2"},
     # Nur die Downloads; die .yml-Quellen der Vorlagen bleiben intern.
     "vorlagen": {".pdf", ".docx", ".xlsx"},
