@@ -12,6 +12,7 @@ Aufruf: python -m unittest discover -s tests
 """
 from __future__ import annotations
 
+import json
 import posixpath
 import re
 import sys
@@ -19,7 +20,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "tools"))
@@ -127,6 +128,38 @@ class Auslieferung(unittest.TestCase):
                      "fachwissen/index.html", "fachwissen/artikel.css", "leistungen/index.html",
                      "en/index.html", "en/guides/index.html", "leistungen/seiten.css"):
             self.assertIn(pfad, self.website, pfad)
+
+    def test_bib_plan_altes_setup_auch_aus_suchmaschinen_entfernt(self):
+        seite = (WURZEL / "software/maengelmanagement-software/index.html").read_text(encoding="utf-8")
+        uebersicht = (WURZEL / "software/index.html").read_text(encoding="utf-8")
+        for inhalt in (seite, uebersicht):
+            self.assertNotIn("BIBPlanBeta-Setup.exe", inhalt)
+            self.assertNotIn("0.3.76", inhalt)
+            self.assertNotIn("Trotzdem ausführen", inhalt)
+        self.assertIn('id="download"', seite)
+        self.assertIn("Download pausiert", uebersicht)
+        self.assertNotRegex(seite, r'(?i)href\s*=\s*["\'][^"\']*(?:releases/|\.exe|\.msi)')
+        daten = re.findall(r'<script type="application/ld\+json">(.*?)</script>', seite, re.S)
+        software = [
+            eintrag for block in daten for eintrag in json.loads(block)["@graph"]
+            if eintrag["@type"] == "SoftwareApplication"
+        ]
+        self.assertEqual(len(software), 1)
+        for feld in ("downloadUrl", "installUrl", "softwareVersion", "offers"):
+            self.assertNotIn(feld, software[0])
+
+    def test_bib_plan_fehlerbericht_ohne_anlagen_oder_automatischen_versand(self):
+        seite = (WURZEL / "software/maengelmanagement-software/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="mailto:sicherheit@ing-bassam.de"', seite)
+        self.assertNotIn("<form", seite.lower())
+        links = re.findall(r'href="(mailto:beta@ing-bassam.de\?[^"]*)"', seite)
+        self.assertEqual(len(links), 1)
+        link = urlsplit(links[0].replace("&amp;", "&"))
+        felder = parse_qs(link.query, strict_parsing=True)
+        self.assertEqual(set(felder), {"subject", "body"})
+        self.assertEqual(len(felder["body"]), 1)
+        for wort in ("Version", "Schritte", "Ergebnis", "keine Projektdaten"):
+            self.assertIn(wort, felder["body"][0])
 
     def test_entfernte_rechner_werden_nicht_ausgeliefert(self):
         # November 2026: Wertrechner, Gewährleistungsfrist- und Taupunkt-Rechner
