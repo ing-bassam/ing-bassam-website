@@ -5,6 +5,7 @@ Website des Bassam Ingenieurbüros für Bauwesen in Berlin: statische Seiten auf
 ## Aufbau
 - `index.html`, `leistungen/` (mit dem gemeinsamen Stylesheet `leistungen/seiten.css`), `en/` (ohne `en/guides/`), `werkzeuge/maengelanzeige/`, `fachwissen/artikel.css` – von Hand gepflegt
 - `angebot/` – private Angebotsseiten, nur per persönlichem Link nutzbar: Inhalte verschlüsselt in `paket.js` (`tools/angebot_verschluesseln.mjs`), Schlüssel und Klartext nie im Repo; nie verlinken, nicht in Sitemap oder llms.txt
+- `vorschau/` – geschützte Vorschau, fertig verschlüsselt von außerhalb übernommen: nicht von Hand ändern, nie verlinken, nicht in Sitemap, `llms.txt` oder `robots.txt`; Schlüssel und Klartext nie im Repo
 - `entwuerfe/`, `entwuerfe-en/` – Markdown-Quellen der Beiträge; `status:` im Dateikopf steuert die Veröffentlichung
 - `fachwissen/`, `en/guides/`, `sitemap.xml`, `llms.txt`, `entwuerfe/README.md` – vom Seitenbau erzeugt, nie von Hand ändern
 - `vorlagen/<kurzform>.yml` – Quelle der Downloads; PDF, Word und Excel daneben erzeugt `tools/vorlage_bauen.py`
