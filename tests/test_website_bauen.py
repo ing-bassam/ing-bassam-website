@@ -20,6 +20,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "tools"))
@@ -36,6 +37,8 @@ class Verweise(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ziele: list[str] = []
+        self.kanonisch: list[str] = []
+        self.indexierung: list[str] = []
         self._im_stil = False
 
     def handle_starttag(self, tag, attrs):
@@ -43,6 +46,10 @@ class Verweise(HTMLParser):
         for name, wert in attrs:
             if name in ATTRIBUTE and wert:
                 self.ziele.append(wert)
+        if tag == "link" and werte.get("rel", "").lower() == "canonical":
+            self.kanonisch.append(werte.get("href", ""))
+        if tag == "meta" and werte.get("name", "").lower() in {"robots", "bingbot", "googlebot", "oai-searchbot"}:
+            self.indexierung.append(werte.get("content", ""))
         # Vorschaubild und Seitenadresse für Suchmaschinen und soziale Netze
         if tag == "meta" and werte.get("content", "").startswith(f"https://{HOST}/"):
             self.ziele.append(werte["content"])
@@ -279,11 +286,22 @@ class Auslieferung(unittest.TestCase):
         self.assertEqual(treffer, [], "Verweis auf eine entfernte Seite – bitte streichen oder auf die neue Seite zeigen "
                                       "(Tabelle WEITERLEITUNGEN in tools/website_bauen.py)")
 
-    def test_sitemap_nur_ausgelieferte_seiten(self):
-        text = (WURZEL / "sitemap.xml").read_text(encoding="utf-8")
-        fehlend = [url for url in re.findall(r"<loc>(.*?)</loc>", text)
-                   if aufloesen("sitemap.xml", url.strip()) not in self.website]
-        self.assertEqual(fehlend, [])
+    def test_sitemap_enthaelt_nur_kanonische_indexierbare_seiten(self):
+        sitemap = ElementTree.parse(WURZEL / "sitemap.xml")
+        urls = [ort.text.strip() for ort in sitemap.findall(".//{*}url/{*}loc")]
+        self.assertTrue(urls)
+        self.assertEqual(len(urls), len(set(urls)), "Doppelte Sitemap-Adresse")
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertEqual(urlsplit(url).netloc, HOST)
+                self.assertEqual(urlsplit(url).scheme, "https")
+                datei = aufloesen("sitemap.xml", url)
+                self.assertIn(datei, self.website)
+                verweise = Verweise()
+                verweise.feed((WURZEL / datei).read_text(encoding="utf-8"))
+                self.assertEqual(verweise.kanonisch, [url])
+                for regel in verweise.indexierung:
+                    self.assertNotRegex(regel.lower(), r"\b(noindex|none)\b")
 
     def test_bauen(self):
         with tempfile.TemporaryDirectory() as tmp:

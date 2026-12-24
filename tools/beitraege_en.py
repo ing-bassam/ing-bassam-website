@@ -51,6 +51,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leistungen  # noqa: E402
+import autoren  # noqa: E402
+from autoren import AUTOR_VORGABE  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parent.parent
 ORDNER = WURZEL / "entwuerfe-en"
@@ -61,7 +63,6 @@ UEBERSICHT_URL = f"{BASIS_URL}/{PFAD}"
 VORSCHAUBILD = BASIS_URL + "/vorschau.png"
 FIRMA = "Bassam Ingenieurbüro für Bauwesen GmbH"
 FIRMA_ID = BASIS_URL + "/#organization"
-AUTOR_VORGABE = "M. Sc. Karim Abu Elkheir"
 STATUS_OEFFENTLICH = "veröffentlicht"
 FAQ_UEBERSCHRIFT = "Frequently asked questions"
 
@@ -437,6 +438,7 @@ def fuss(deutsch: str, deutsch_text: str) -> str:
 
 
 def strukturierte_daten(l: Leitfaden) -> str:
+    autor_profil = autoren.profil_url(l.autor_name)
     knoten: list[dict] = [
         {
             "@type": "Article",
@@ -447,6 +449,7 @@ def strukturierte_daten(l: Leitfaden) -> str:
             "datePublished": l.erstellt,
             "dateModified": l.geaendert,
             "author": {"@type": "Person", "name": l.autor_name, "honorificPrefix": l.autor_grad or None,
+                       "@id": autor_profil + "#person" if autor_profil else None, "url": autor_profil,
                        "worksFor": {"@id": FIRMA_ID}},
             "publisher": {"@id": FIRMA_ID},
             "mainEntityOfPage": {"@type": "WebPage", "@id": l.url},
@@ -565,7 +568,7 @@ def seite(l: Leitfaden, oeffentlich: list[Leitfaden]) -> str:
         <span class="marke">Guide</span>
         <h1>{html.escape(l.titel)}</h1>
         <p class="artikel-meta">
-          By {html.escape(l.autor)} ·
+          By {autoren.autorenlink(l.autor, l.autor_name)} ·
           <time datetime="{l.erstellt}">{datum_en(l.erstellt)}</time>{stand} ·
           about {l.lesezeit} minutes to read{herkunft}
         </p>

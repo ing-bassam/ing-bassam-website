@@ -7,11 +7,12 @@
   (hreflang in beide Richtungen), steht in Übersicht, Sitemap und llms.txt.
 - Unter en/guides/ liegt keine Seite ohne Entwurf.
 
-Braucht nur PyYAML; markdown lädt beitraege_en erst beim Bauen.
+Benötigt PyYAML und markdown für die Prüfung der erzeugten Seiten.
 Aufruf: python -m unittest discover -s tests
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -25,6 +26,8 @@ WURZEL = Path(__file__).resolve().parent.parent
 BASIS = "https://ing-bassam.de/"
 sys.path.insert(0, str(WURZEL / "tools"))
 
+import artikel_generator  # noqa: E402
+import autoren  # noqa: E402
 import beitraege_en  # noqa: E402
 
 LINK = re.compile(r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*/?>')
@@ -84,6 +87,34 @@ class Leitfaeden(unittest.TestCase):
                 self.assertIn(f'href="{l.adresse}"', uebersicht)
                 self.assertIn(f"<loc>{l.url}</loc>", sitemap)
                 self.assertIn(f"({l.url})", llms)
+
+    def test_autorenprofil_ist_sprachuebergreifend_eindeutig(self):
+        profil = (WURZEL / "buero" / "index.html").read_text(encoding="utf-8")
+        person = self.strukturdaten(profil)[0]["mainEntity"]
+        self.assertEqual(person["url"], autoren.PROFIL)
+        self.assertEqual(person["name"], autoren.AUTOR_NAME)
+        self.assertIn(f'<loc>{person["url"]}</loc>', artikel_generator.sitemap_bauen([], "2026-12-24"))
+        self.assertIn(f'({person["url"]})', artikel_generator.llms_bauen([]))
+
+        leitfaden = self.oeffentlich[0]
+        original = next(pfad for pfad in artikel_generator.entwurfsdateien()
+                        if artikel_generator.kurzform_aus_dateiname(pfad) == leitfaden.original)
+        beitrag = artikel_generator.Artikel(original)
+        for seite in (beitraege_en.seite(leitfaden, self.oeffentlich),
+                      artikel_generator.artikelseite(beitrag)):
+            with self.subTest(titel=self.strukturdaten(seite)[0]["headline"]):
+                autor = self.strukturdaten(seite)[0]["author"]
+                self.assertEqual(autor["@id"], person["@id"])
+                self.assertEqual(autor["url"], person["url"])
+                self.assertIn(f'href="{person["url"]}" rel="author"', seite)
+
+        self.assertEqual(autoren.autorenlink("Anderer Autor", "Anderer Autor"), "Anderer Autor")
+
+    @staticmethod
+    def strukturdaten(seite: str) -> list:
+        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', seite, re.S)
+        daten = json.loads(block.group(1))
+        return daten.get("@graph", [daten])
 
     def test_keine_verwaisten_seiten(self):
         ordner = WURZEL / "en" / "guides"
