@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ing-bassam.de/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <!-- inhalt:1:b7adac3adb8c -->
+    <!-- inhalt:1:cb8f0fb4e636 -->
   </url>
   <url>
     <loc>https://ing-bassam.de/fachwissen/</loc>
@@ -26,6 +26,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <!-- inhalt:1:ae39041298d1 -->
+  </url>
+  <url>
+    <loc>https://ing-bassam.de/buero/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <!-- inhalt:1:8c348e3819da -->
   </url>
   <url>
     <loc>https://ing-bassam.de/leistungen/</loc>
@@ -71,10 +78,10 @@
   </url>
   <url>
     <loc>https://ing-bassam.de/leistungen/kaufbegutachtung/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <!-- inhalt:1:0aaf5a7462b8 -->
+    <!-- inhalt:1:7ebc4f85afc9 -->
   </url>
   <url>
     <loc>https://ing-bassam.de/leistungen/technische-due-diligence/</loc>
