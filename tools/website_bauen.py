@@ -56,6 +56,7 @@ MUSTER = (
 # Ordner der Website und die Dateiarten, die daraus ausgeliefert werden.
 ORDNER = {
     "fachwissen": {".html", ".css"},
+    "buero": {".html"},
     # seiten.css: gemeinsames Stylesheet der Leistungsseiten, der englischen
     # Seiten, des Mängelanzeige-Generators und der Angebotsseite.
     "leistungen": {".html", ".css"},

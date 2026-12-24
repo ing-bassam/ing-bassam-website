@@ -39,6 +39,8 @@ on:
       # Download-Dateien der Vorlagen: Größe und Liste im Download-Kasten
       - 'vorlagen/**'
       - 'tools/artikel_generator.py'
+      - 'tools/autoren.py'
+      - 'buero/**'
       # Englische Leitfäden und die Liste der Leistungsseiten (Kasten „Passende Leistung“)
       - 'entwuerfe-en/**'
       - 'tools/beitraege_en.py'

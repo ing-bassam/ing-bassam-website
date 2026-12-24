@@ -48,6 +48,8 @@ except ImportError:  # pragma: no cover
 # diesem Skript, damit die Regeln ohne markdown und PyYAML getestet werden können.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leistungen  # noqa: E402
+import autoren  # noqa: E402
+from autoren import AUTOR_GRAD, AUTOR_NAME, AUTOR_VORGABE  # noqa: E402
 # Englische Fassungen ausgewählter Beiträge (entwuerfe-en/ -> en/guides/).
 import beitraege_en  # noqa: E402
 # Änderungsdatum der von Hand gepflegten Seiten in der Sitemap.
@@ -82,6 +84,7 @@ LLMS = WURZEL / "llms.txt"
 WEITERE_SEITEN = [
     ("https://ing-bassam.de/werkzeuge/maengelanzeige/", "monthly", "0.8"),
     ("https://ing-bassam.de/fachwissen/vorlagen/", "weekly", "0.8"),
+    (autoren.PROFIL, "yearly", "0.6"),
 ] + [
     # Die Leistungsseiten unter /leistungen/ (Übersicht und je Leistung eine Seite).
     (f"{BASIS_URL}/{seite.pfad}", "monthly", "0.8") for seite in leistungen.alle()
@@ -103,14 +106,6 @@ WEITERE_SEITEN += [
 # <!-- beta-software:ende -->
 FIRMA = "Bassam Ingenieurbüro für Bauwesen GmbH"
 KURZNAME = "BIB Ingenieurbüro für Bauwesen"
-# Autorenname, wie ihn der Auftraggeber festgelegt hat (21.09.2026): überall
-# „M. Sc. Karim Abu Elkheir“. Steht im Entwurf eine andere Schreibweise
-# desselben Namens („Karim Abu Elkheir“, „M.Sc. …“), gilt trotzdem diese –
-# Suchmaschinen und KI-Systeme ordnen Urheberschaft über den Namen zu, und
-# dafür muss er auf jeder Seite gleich lauten.
-AUTOR_NAME = "Karim Abu Elkheir"
-AUTOR_GRAD = "M. Sc."
-AUTOR_VORGABE = f"{AUTOR_GRAD} {AUTOR_NAME}"
 EMAIL = "info@ing-bassam.de"
 
 # Nur dieser Status erscheint öffentlich.
@@ -375,8 +370,11 @@ def strukturierte_daten(artikel: "Artikel") -> str:
     firma_id = BASIS_URL + "/#organization"
     firma = {"@type": "Organization", "@id": firma_id, "name": FIRMA,
              "url": BASIS_URL + "/", "logo": VORSCHAUBILD}
+    autor_profil = autoren.profil_url(artikel.autor_name)
     autor = {
         "@type": "Person",
+        "@id": autor_profil + "#person" if autor_profil else None,
+        "url": autor_profil,
         "name": artikel.autor_name,
         "honorificPrefix": artikel.autor_grad or None,
         "jobTitle": artikel.qualifikation or None,
@@ -948,7 +946,7 @@ def artikelseite(artikel: Artikel) -> str:
         {marken_html}
         <h1>{html.escape(artikel.titel)}</h1>
         <p class="artikel-meta">
-          Von {html.escape(artikel.autor)}{qualifikation} ·
+          Von {autoren.autorenlink(artikel.autor, artikel.autor_name)}{qualifikation} ·
           <time datetime="{artikel.veroeffentlicht}">{datum_deutsch(artikel.veroeffentlicht)}</time>{stand} ·
           etwa {artikel.lesezeit} Minuten Lesezeit{englisch_link}
         </p>
@@ -1180,6 +1178,8 @@ def llms_bauen(oeffentlich: list["Artikel"], leitfaeden: list = ()) -> str:
         "technische Beweissicherung, Kaufbegutachtung vor dem Haus- oder Wohnungskauf und Objektüberwachung "
         "(LP 8). Fachbeiträge zu Bauschäden, Bauphysik, Baubetrieb und baurechtlichen Fragen.",
         "",
+        f"- [Autor und Ingenieurbüro]({autoren.PROFIL}): Karim Abu Elkheir, Bauingenieur und Geschäftsführer.",
+        "",
         f"Kontakt und Impressum: {BASIS_URL}/#kontakt · {BASIS_URL}/#impressum",
         "",
         f"## Leistungen ({BASIS_URL}/leistungen/)",
@@ -1188,8 +1188,6 @@ def llms_bauen(oeffentlich: list["Artikel"], leitfaeden: list = ()) -> str:
         f"- [{seite.name}]({BASIS_URL}/{seite.pfad}): {seite.kurztext}"
         for seite in leistungen.alle()
     ] + [
-        f"- [Objektüberwachung (LP 8)]({BASIS_URL}/#leistung-objektueberwachung): Bauherrenvertretung während der "
-        "Bauausführung nach Angebot.",
         "",
         f"## English ({BASIS_URL}/en/)",
         "",
