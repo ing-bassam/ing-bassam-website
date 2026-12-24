@@ -347,19 +347,28 @@
   }
   .leistungsgruppe + .leistungsgruppe{border-top:1px solid var(--line-strong);}
   .leistungsgruppe h3{padding-block:10px; font-size:1.1875rem; text-wrap:wrap;}
-  .leistung-links{display:flex; flex-wrap:wrap; gap:0 24px;}
-  .leistung-links a,
-  .buero-links a{
-    background:none; font-size:1rem; color:var(--accent);
-    text-decoration:underline; text-underline-offset:.2em;
+  .leistung-links,
+  .buero-links{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;}
+  .seitenlink{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    height:100%; min-height:50px; padding:10px 14px;
+    border:1px solid var(--line); border-radius:var(--radius-sm);
+    background:var(--surface); color:var(--text); font-weight:500; line-height:1.4;
+    overflow-wrap:anywhere;
+    transition:background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
-  .leistung-links a:hover, .buero-links a:hover{color:var(--accent-hover);}
-  .leistung-links a:target{font-weight:600;}
+  .seitenlink .icon{width:17px; height:17px; color:var(--accent);}
+  .seitenlink:hover,
+  .seitenlink:focus-visible,
+  .seitenlink:target{background:var(--accent-soft); border-color:var(--accent);}
   .leistung-fuss{margin-top:12px;}
   .leistung-fuss a{color:var(--accent);}
 
   .buero-text{max-width:62ch; margin-top:14px; color:var(--text-2);}
-  .buero-links{display:flex; flex-wrap:wrap; gap:0 24px; margin-top:12px;}
+  .buero-links{max-width:700px; gap:12px; margin-top:22px;}
+  .buero-links .seitenlink{min-height:58px; background:var(--paper);}
+  .buero-links .seitenlink:hover,
+  .buero-links .seitenlink:focus-visible{background:var(--accent-soft);}
 
   /* =====================================================================
      KONTAKT
@@ -523,12 +532,17 @@
 
   }
 
+  @media (max-width:860px){
+    .leistung-links{grid-template-columns:1fr;}
+  }
+
   @media (max-width:700px){
     .hero-grid, .leistungsgruppe{grid-template-columns:minmax(0,1fr);}
     .hero h1{font-size:clamp(1.625rem, 8.2vw, 2rem);}
     .hero-drawing{display:none;}
-    .leistungsgruppe h3{padding-block:2px 6px;}
-    .leistung-links{flex-direction:column;}
+    .leistungsgruppe h3{padding-block:2px 10px;}
+    .buero-links{grid-template-columns:1fr;}
+
     .field-row{grid-template-columns:1fr;}
     .legal-grid{grid-template-columns:1fr;}
     .footer-top{grid-template-columns:repeat(2, minmax(0,1fr)); padding-block:56px 40px;}
@@ -697,30 +711,30 @@
         <li class="leistungsgruppe">
           <h3>Immobilie kaufen</h3>
           <ul class="leistung-links" role="list">
-            <li><a id="leistung-kaufbegutachtung" class="text-link" href="/leistungen/kaufbegutachtung/">Kaufbegutachtung</a></li>
+            <li><a id="leistung-kaufbegutachtung" class="seitenlink" href="/leistungen/kaufbegutachtung/">Kaufbegutachtung <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </li>
         <li class="leistungsgruppe">
           <h3>Bauschaden klären</h3>
           <ul class="leistung-links" role="list">
-            <li><a id="leistung-feuchte" class="text-link" href="/leistungen/schimmelgutachten/">Schimmel und Feuchteschäden</a></li>
-            <li><a class="text-link" href="/leistungen/wasserschaden-gutachten/">Wasserschäden</a></li>
-            <li><a id="leistung-versicherungsgutachten" class="text-link" href="/leistungen/versicherer/">Versicherungsgutachten</a></li>
-            <li><a id="leistung-gerichtsgutachten" class="text-link" href="/leistungen/gerichte-versicherer/">Gerichtsgutachten</a></li>
-            <li><a class="text-link" href="/leistungen/privatgutachten-bauprozess/">Privatgutachten im Bauprozess</a></li>
+            <li><a id="leistung-feuchte" class="seitenlink" href="/leistungen/schimmelgutachten/">Schimmel und Feuchteschäden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="seitenlink" href="/leistungen/wasserschaden-gutachten/">Wasserschäden <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a id="leistung-versicherungsgutachten" class="seitenlink" href="/leistungen/versicherer/">Versicherungsgutachten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a id="leistung-gerichtsgutachten" class="seitenlink" href="/leistungen/gerichte-versicherer/">Gerichtsgutachten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="seitenlink" href="/leistungen/privatgutachten-bauprozess/">Privatgutachten im Bauprozess <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </li>
         <li class="leistungsgruppe">
           <h3>Gebäudezustand vor Bauarbeiten dokumentieren</h3>
           <ul class="leistung-links" role="list">
-            <li><a id="leistung-beweissicherung" class="text-link" href="/leistungen/technische-beweissicherung/">Technische Beweissicherung</a></li>
+            <li><a id="leistung-beweissicherung" class="seitenlink" href="/leistungen/technische-beweissicherung/">Technische Beweissicherung <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </li>
         <li class="leistungsgruppe">
           <h3>Bau und Abnahme begleiten</h3>
           <ul class="leistung-links" role="list">
-            <li><a id="leistung-baubegleitung" class="text-link" href="/leistungen/baubegleitung-bauabnahme/">Baubegleitung und Bauabnahme</a></li>
-            <li><a id="leistung-objektueberwachung" class="text-link" href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung</a></li>
+            <li><a id="leistung-baubegleitung" class="seitenlink" href="/leistungen/baubegleitung-bauabnahme/">Baubegleitung und Bauabnahme <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a id="leistung-objektueberwachung" class="seitenlink" href="/leistungen/vergabe-objektueberwachung/">Vergabe und Objektüberwachung <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </li>
       </ul>
@@ -733,8 +747,8 @@
       <h2 id="arbeitsweiseTitle">Das Ingenieurbüro</h2>
       <p class="buero-text">Wir trennen im Gutachten, was wir vor Ort feststellen, von unserer fachlichen Bewertung. Zuständige Kammer ist die Baukammer Berlin.</p>
       <ul id="fachwissen" class="buero-links" role="list">
-        <li><a class="text-link" href="/fachwissen/">Fachwissen</a></li>
-        <li><a class="text-link" href="/fachwissen/vorlagen/">Checklisten und Vorlagen</a></li>
+        <li><a class="seitenlink" href="/fachwissen/">Fachwissen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="seitenlink" href="/fachwissen/vorlagen/">Checklisten und Vorlagen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
     </div>
   </section>
