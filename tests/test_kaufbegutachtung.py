@@ -155,7 +155,7 @@ class AndereSeiten(unittest.TestCase):
         ):
             self.assertRegex(
                 start,
-                rf'<a id="leistung-{anker}"[^>]*href="/leistungen/{seite}/">{titel}</a>',
+                rf'<a id="leistung-{anker}"[^>]*href="/leistungen/{seite}/">{titel}\s*(?:<svg[^>]*>.*?</svg>)?</a>',
             )
         self.assertIn('"url": "https://ing-bassam.de/leistungen/kaufbegutachtung/"', start)
 
