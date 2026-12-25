@@ -1,0 +1,139 @@
+titel: Checkliste Übergabe Neubau-Eigentumswohnung
+untertitel: Übergabe der Wohnung vom Bauträger (Sondereigentum) – für Käufer
+kurzform: uebergabe-neubauwohnung-sondereigentum
+typ: Checkliste
+stand: 2026-12-22
+dateien: [pdf, pdf-ausfuellbar]
+einleitung: >
+  Mit dieser Checkliste bereiten Sie die Übergabe Ihrer neuen Eigentumswohnung vor
+  und gehen die Wohnung selbst Raum für Raum durch. Sie halten fest, was Ihnen
+  auffällt, und lassen es vor Ihrer Unterschrift ins Protokoll aufnehmen. Das
+  gemeinsame Eigentum des Hauses, etwa Dach, Treppenhaus und Tiefgarage, ist nicht
+  Teil dieser Liste.
+kopffelder:
+  - Wohnung (Lage im Haus, Nummer laut Aufteilungsplan) und Anschrift
+  - Bauträger und Ansprechpartner
+  - Kaufvertrag vom
+  - Datum und Uhrzeit der Übergabe
+  - Anwesende und ihre Rolle (Käufer, Begleitung, Bauträger)
+bewertung:
+  stufen:
+    - {kurz: "unauffällig", lang: "unauffällig", beschreibung: "fertig, nichts Auffälliges erkennbar"}
+    - {kurz: "auffällig", lang: "auffällig – Fachmann fragen", beschreibung: "ins Protokoll aufnehmen, bei Unsicherheit Fachmann fragen"}
+    - {kurz: "n. p.", lang: "nicht prüfbar – nachfragen", beschreibung: "verdeckt, verschlossen oder noch nicht fertig – als offen vermerken"}
+abschnitte:
+  - titel: Vor dem Termin – Vertrag, Unterlagen und Begleitung
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: Kaufvertrag, Baubeschreibung, Nachträge und Sonderwünsche liegen griffbereit vor
+        ja_nein: true
+        hinweis: "Maßstab ist, was vertraglich vereinbart wurde. Nehmen Sie die Unterlagen zum Termin mit."
+      - text: Der Termin ist schriftlich bestätigt; eine Vorbegehung mit unabhängiger Begleitung ist geplant
+        ja_nein: true
+        hinweis: "Eine Begleitung, die nicht vom Bauträger beauftragt ist, sieht mit fremdem Blick. Wer begleitet, sollte vertraglich oder schriftlich festgelegt sein."
+      - text: Technische Unterlagen sind angefordert, möglichst schon vor dem Termin
+        ja_nein: true
+        hinweis: "Fehlende Unterlagen schriftlich nachfordern und im Protokoll als offen vermerken."
+      - text: Sie wissen, ob die Übergabe der Wohnung und die Übergabe des Gemeinschaftseigentums getrennt stattfinden
+        auswahl: [getrennt, am selben Tag, unbekannt]
+        hinweis: "Fragen Sie den Bauträger. Die Unterschrift zur Wohnung gilt nicht automatisch für das Haus."
+      - text: Termin bei Tageslicht, Wohnung ist besenrein und beleuchtet, Strom und Wasser sind angeschlossen
+        ja_nein: true
+      - text: "Mitgebracht: Taschenlampe, Zollstock, Kamera oder Handy, Block, Stift, Kopie des Protokollformulars"
+        ja_nein: true
+
+  - titel: Wohnungstür, Fenster und Innentüren
+    notizen: 2
+    punkte:
+      - text: Wohnungseingangstür schließt leicht, Schloss und Türspion funktionieren, Dichtungen sitzen
+        hinweis: "Öffnen und schließen Sie die Tür mehrmals und prüfen Sie, ob alle übergebenen Schlüssel passen."
+      - text: Alle Fenster und Balkontüren lassen sich öffnen, kippen und schließen, Griffe sitzen fest
+        hinweis: "Achten Sie auch auf Zugluft, Spalten und Kratzer im Glas oder Rahmen."
+      - text: Fensterbänke innen und außen sind vollständig und unbeschädigt
+      - text: Innentüren schließen ohne Schleifen, Zargen, Beschläge und Oberflächen sind in Ordnung
+      - text: Rollläden oder Jalousien laufen gleichmäßig und lassen sich vollständig öffnen und schließen
+        hinweis: "Sofern vorhanden. Prüfen Sie Gurt, Kurbel oder Schalter."
+
+  - titel: Wände, Decken und Böden
+    notizen: 3
+    punkte:
+      - text: Wände und Decken wirken im Streiflicht gleichmäßig, ohne Risse, Löcher oder Verschmutzung
+        hinweis: "Leuchten Sie flach an der Fläche entlang. Fotografieren Sie Auffälliges mit Zollstock im Bild."
+      - text: Verputz und Anstrich sind vollständig, ohne Flecken, Streifen oder Abplatzungen
+      - text: Bodenbeläge liegen sauber, ohne Kratzer, Dellen, Hohlstellen oder offene Fugen
+        hinweis: "Gehen Sie langsam über den Boden und achten Sie auf Knarren, Wackeln und Höhenunterschiede."
+      - text: Sockelleisten und Übergänge zwischen Räumen sind vollständig und fest montiert
+      - text: Feuchte Stellen, Verfärbungen oder muffiger Geruch fallen nirgends auf
+        hinweis: "Fotografieren Sie feuchte Flecken und notieren Sie Ort und Datum."
+
+  - titel: Bad und Küche
+    notizen: 3
+    punkte:
+      - text: Fliesen sind unbeschädigt, ohne Hohlklang, Risse oder fehlende Stücke
+        hinweis: "Klopfen Sie leicht auf einige Fliesen; stark abweichender Klang gehört ins Protokoll."
+      - text: Fugen und Silikonanschlüsse an Wanne, Dusche, Waschtisch und Boden sind lückenlos
+      - text: Armaturen, Brause und Abflüsse arbeiten einwandfrei, das Wasser läuft zügig ab
+        hinweis: "Lassen Sie Wasser laufen und achten Sie auf Tropfen unter dem Waschtisch."
+      - text: WC, Spülkasten und Waschtisch sitzen fest und sind dicht
+      - text: Warm- und Kaltwasser kommen an jeder Zapfstelle an, auch an Küchenanschlüssen
+        hinweis: "Nehmen Sie Küchenanschlüsse für Spüle und Geschirrspüler nur in Augenschein."
+      - text: Lüftung oder Fenster im Bad sorgen sichtbar für Luftaustausch
+        hinweis: "Sofern ein Ventilator eingebaut ist, einschalten und hören, ob er läuft."
+
+  - titel: Heizung, Lüftung, Warmwasser und Elektro
+    notizen: 3
+    punkte:
+      - text: Heizungsart der Wohnung
+        auswahl: [Fußbodenheizung, Heizkörper, beides, unbekannt]
+        bewertung: false
+      - text: Heizkörper oder Heizkreise werden warm, Thermostate lassen sich verstellen
+        hinweis: "Bei Neubauten ist die Heizung im Sommer manchmal nicht in Betrieb; dann nachfragen."
+      - text: Bedienung der Heizung und der Lüftung wurde Ihnen vor Ort erklärt
+        hinweis: "Lassen Sie sich die Bedienung zeigen und die Einweisung im Protokoll vermerken."
+      - text: Steckdosen, Lichtschalter und Leuchtstellen sind vollständig und festgeschraubt
+        hinweis: "Prüfen Sie nur mit Ihrem eigenen Tischlicht oder Handyladegerät. Öffnen Sie nichts."
+      - text: Sicherungskasten ist beschriftet, Klingel und Sprechanlage funktionieren
+      - text: Rauchmelder sind in den erforderlichen Räumen montiert
+        hinweis: "Fragen Sie, wer die Rauchmelder wartet und wo das im Vertrag steht."
+      - text: Prüf- und Einstellprotokolle für Elektro, Heizung und Trinkwasser sind angefordert
+        bewertung: false
+
+  - titel: Balkon, Keller und Stellplatz
+    notizen: 2
+    punkte:
+      - text: Balkon oder Terrasse haben einen sichtbar fertigen Belag mit Gefälle vom Haus weg
+        hinweis: "Nach Regen oder mit einer Gießkanne prüfen, ob Wasser vom Haus weg abläuft."
+      - text: Geländer sitzt fest, Türschwelle und Anschluss am Haus zeigen keine Spalten oder Risse
+      - text: Kellerabteil ist trocken, verschließbar und mit Ihrer Nummer gekennzeichnet
+      - text: Stellplatz oder Tiefgaragenplatz ist markiert, zugänglich und stimmt mit dem Aufteilungsplan überein
+
+  - titel: Übergabe, Zählerstände und Protokoll
+    bewertung: false
+    notizen: 4
+    punkte:
+      - text: Alle Schlüssel sind gezählt und im Protokoll mit Anzahl und Art genannt
+        ja_nein: true
+      - text: Zählerstände für Strom, Wasser und Wärme sind gemeinsam abgelesen und mit Foto festgehalten
+        ja_nein: true
+      - text: Jeder Mangel steht im Protokoll mit Ort, Beschreibung und Foto-Nummer
+        ja_nein: true
+        hinweis: "Wer bekannte Mängel nicht vorbehält, kann Rechte verlieren."
+      - text: Für jeden Mangel ist eine Frist zur Beseitigung eingetragen
+        ja_nein: true
+      - text: Die Rechte wegen der aufgeführten Mängel sind ausdrücklich vorbehalten
+        ja_nein: true
+      - text: Abweichende Ansichten des Bauträgers stehen getrennt im Protokoll
+        ja_nein: true
+      - text: Sie haben eine unterschriebene Kopie bekommen
+        ja_nein: true
+auswertung:
+  - "Bei auffälligen Punkten oder offenen Fragen vor der Unterschrift einen unabhängigen Sachverständigen hinzuziehen."
+  - "Ob und wie Sie die Abnahme erklären oder verweigern, klärt ein Rechtsanwalt für Ihren Vertrag."
+unterschriften: [Käufer, Bauträger]
+hinweise:
+  - "Diese Checkliste ersetzt kein Gutachten und keine Rechtsberatung. Sie hilft Ihnen, Ihre Beobachtungen zu ordnen."
+  - "Mit dem Protokoll können Rechte verloren gehen. Unterschreiben Sie nichts, was Sie nicht verstehen."
+quellen:
+  - "Bauherren-Schutzbund: Abnahme der neuen Eigentumswohnung (bsb-ev.de)"
+  - "Verband Privater Bauherren: Glossar Bauabnahme (vpb.de)"
