@@ -1,0 +1,129 @@
+titel: Stundenlohnzettel nach § 15 VOB/B
+untertitel: Protokoll für Stundenlohnarbeiten auf der Baustelle
+kurzform: stundenlohnzettel-vob-b
+typ: Protokoll
+stand: 2026-12-08
+dateien:
+  - xlsx
+  - pdf-ausfuellbar
+einleitung: >-
+  Mit diesem Zettel halten Sie als Auftragnehmer Stundenlohnarbeiten eines
+  Arbeitstags fest und legen sie dem Auftraggeber zur Bescheinigung vor. Füllen
+  Sie für jede Stundenlohnarbeit einen eigenen Zettel am selben Tag aus. Tragen
+  Sie ein, wer was wo und wie lange gearbeitet hat und was an Stoffen und
+  Geräten gebraucht wurde. Lassen Sie den Zettel gegenzeichnen und behalten Sie
+  eine Kopie.
+kopffelder:
+  - Bauvorhaben und Anschrift
+  - Zettel-Nr.
+  - Auftraggeber
+  - Auftragnehmer
+  - Bauvertrag vom (Datum)
+  - Vereinbarung des Stundenlohns vom (Datum)
+  - Ausführungsdatum
+  - Ausgefüllt von
+abschnitte:
+  - titel: 1 Vereinbarung und Anzeige
+    bewertung: false
+    punkte:
+      - text: Der Stundenlohn für diese Arbeit ist mit dem Auftraggeber ausdrücklich vereinbart
+        ja_nein: true
+        hinweis: "Fehlt die Vereinbarung, kann der Anspruch auf Vergütung entfallen. Die Vereinbarung am besten schriftlich festhalten."
+      - text: Die Stundensätze sind vereinbart oder im Vertrag genannt
+        ja_nein: true
+      - text: Die Stundenlohnarbeit wurde dem Auftraggeber vor Beginn angezeigt
+        ja_nein: true
+        hinweis: "Anzeige mit Datum und Empfänger notieren."
+      - text: Der Vertrag enthält die VOB/B
+        ja_nein: true
+        hinweis: "Die Regeln des § 15 VOB/B gelten nur, wenn die VOB/B vereinbart ist."
+  - titel: 2 Wo und was wurde gearbeitet
+    bewertung: false
+    notizen: 3
+    punkte:
+      - text: Ort der Arbeit (Gebäude, Geschoss, Raum, Achse oder Bauteil) ist eingetragen
+        ja_nein: true
+      - text: Die Tätigkeit ist so beschrieben, dass ein Dritter sie nachvollziehen kann
+        ja_nein: true
+        hinweis: "Nicht nur „Regiearbeiten“, sondern was konkret getan wurde."
+      - text: Der Grund der Arbeit ist vermerkt (z. B. Anordnung des Auftraggebers, Datum)
+        ja_nein: true
+      - text: Pro Stundenlohnarbeit wird ein eigener Zettel geführt
+        ja_nein: true
+  - titel: 3 Arbeitskräfte und Stunden
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: Alle Arbeitskräfte sind mit Namen und Berufsgruppe oder Lohngruppe eingetragen
+        ja_nein: true
+      - text: Beginn, Ende und Pausen sind je Arbeitskraft notiert
+        ja_nein: true
+      - text: Die Stunden sind je Arbeitskraft und insgesamt addiert
+        ja_nein: true
+      - text: Eine Aufsicht durch Polier oder Vorarbeiter, falls verlangt, ist gesondert vermerkt
+        ja_nein: true
+  - titel: 4 Stoffe, Geräte und weitere Kosten
+    bewertung: false
+    notizen: 3
+    punkte:
+      - text: Verbrauchte Stoffe und Bauteile sind der jeweiligen Arbeit zugeordnet
+        ja_nein: true
+      - text: Eingesetzte Maschinen und Geräte sind mit Einsatzdauer eingetragen
+        ja_nein: true
+      - text: Fracht, Fuhr- und Ladeleistungen sowie Gebühren sind gesondert aufgeführt
+        ja_nein: true
+        hinweis: "Nur eintragen, was vereinbart ist oder besonders vergütet werden soll."
+      - text: Belege (Lieferschein, Quittung) liegen bei
+        ja_nein: true
+  - titel: 5 Einreichen beim Auftraggeber
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: Der Zettel geht täglich oder wöchentlich an den Auftraggeber, je nach Verkehrssitte
+        ja_nein: true
+      - text: Übergabe mit Datum und Empfänger ist dokumentiert
+        ja_nein: true
+      - text: Die Person, die bescheinigt, ist vom Auftraggeber dazu befugt
+        ja_nein: true
+        hinweis: "Im Zweifel beim Auftraggeber nachfragen, ob die Bauleitung bescheinigen darf."
+      - text: Eine Kopie des Zettels bleibt beim Auftragnehmer
+        ja_nein: true
+  - titel: 6 Rückgabe und Einwendungen
+    bewertung: false
+    notizen: 3
+    punkte:
+      - text: Der bescheinigte Zettel kam zurück, mit Datum der Rückgabe
+        ja_nein: true
+      - text: Einwendungen oder Vorbehalte des Auftraggebers sind vermerkt
+        ja_nein: true
+      - text: Ist der Zettel nicht zurückgekommen, ist das Datum der Übergabe festgehalten
+        ja_nein: true
+        hinweis: "Bei Rückfragen oder Streit rechtzeitig einen Rechtsanwalt hinzuziehen."
+  - titel: 7 Abrechnung
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: Die Zettel sind in der Stundenlohnrechnung mit Nummer und Datum aufgeführt
+        ja_nein: true
+      - text: Die Rechnung geht nach Abschluss der Arbeiten zeitnah hinaus
+        ja_nein: true
+      - text: Spätestens nach vier Wochen ist für laufende Arbeiten eine Rechnung gestellt
+        ja_nein: true
+      - text: Der Vorgang ist im Bautagebuch vermerkt
+        ja_nein: true
+tabelle:
+  titel: Arbeitskräfte und Stunden
+  spalten: [Nr., Name, Berufs- oder Lohngruppe, Beginn, Ende, Pause, Stunden]
+  breiten: [1, 4, 3, 2, 2, 2, 2]
+  leerzeilen: 8
+auswertung:
+  - "Bei fehlender Vereinbarung, Einwendungen des Auftraggebers oder offenen Fragen zur Abrechnung vor dem weiteren Vorgehen einen Rechtsanwalt oder Sachverständigen hinzuziehen."
+unterschriften:
+  - Auftragnehmer (Name, Datum)
+  - Auftraggeber oder Bevollmächtigter (Name, Datum, ggf. Vorbehalt)
+hinweise:
+  - "Je Stundenlohnarbeit einen eigenen Zettel führen und Fehler durchstreichen, nicht überschreiben."
+  - "Ein Vorbehalt auf dem Zettel hält Einwendungen des Auftraggebers fest, ohne dass er die Bescheinigung verweigern muss."
+quellen:
+  - "§ 2 Abs. 10 und § 15 Abs. 3 und 4 VOB/B (öffentlich einsehbar, Fassung 2016)"
+  - "Fachbeitrag des Bauprofessor-Lexikons zum Stundenlohnzettel (Stand 2024)"
