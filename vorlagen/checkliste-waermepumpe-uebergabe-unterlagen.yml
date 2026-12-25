@@ -1,0 +1,103 @@
+titel: Checkliste Wärmepumpe Übergabe
+untertitel: "Unterlagen und Nachweise nach dem Einbau"
+kurzform: checkliste-waermepumpe-uebergabe-unterlagen
+typ: Checkliste
+stand: 2026-12-22
+dateien: [pdf, pdf-ausfuellbar]
+einleitung: "Diese Checkliste hilft Ihnen, bei der Übergabe Ihrer neuen Wärmepumpe nichts zu vergessen. Sie gehen Unterlagen, Einstellungen, Zähler und Anmeldungen durch und halten fest, was die Fachfirma Ihnen ausgehändigt hat. Fehlt etwas, fragen Sie schriftlich nach."
+kopffelder:
+  - Objekt und Anschrift
+  - Datum der Übergabe
+  - Fachfirma und Ansprechperson
+  - Gerätetyp laut Typenschild
+abschnitte:
+  - titel: Inbetriebnahme und Einstellungen
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: "Ein Inbetriebnahmeprotokoll mit Datum und Unterschrift der Fachfirma liegt vor."
+        ja_nein: true
+        hinweis: "Bewahren Sie es dauerhaft auf; es zeigt später, wie die Anlage ausgeliefert wurde."
+      - text: "Die eingestellte Heizkurve und die Einstellung für das Warmwasser sind aufgeschrieben."
+        ja_nein: true
+        hinweis: "Werkseinstellungen sind oft nicht auf Ihr Haus abgestimmt."
+      - text: "Der elektrische Heizstab ist erklärt, und Sie wissen, wann er läuft."
+        ja_nein: true
+      - text: "Die Fachfirma hat Ihnen die Bedienung am Gerät gezeigt."
+        ja_nein: true
+        hinweis: "Lassen Sie sich Einstellungen für Betriebszeiten und Absenkung vorführen."
+  - titel: Planung und hydraulischer Abgleich
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: "Eine Heizlastberechnung für das Gebäude liegt schriftlich vor."
+        ja_nein: true
+        hinweis: "Die Heizlast sagt, wie viel Wärme das Haus braucht. Sie sollte berechnet und nicht geschätzt sein."
+      - text: "Die Bestätigung des hydraulischen Abgleichs von der Fachfirma liegt vor."
+        ja_nein: true
+        hinweis: "Beim Abgleich wird die Wärme so auf die Heizkörper oder Flächenheizungen verteilt, dass alle Räume gleichmäßig warm werden."
+      - text: "Die eingestellten Werte der Heizkörper-Ventile oder Heizkreise sind festgehalten."
+        ja_nein: true
+      - text: "Die geplante Vorlauftemperatur ist notiert."
+        ja_nein: true
+        hinweis: "Die Vorlauftemperatur ist die Temperatur, mit der das Heizwasser die Wärmepumpe verlässt. Niedrig ist meist besser für die Effizienz."
+  - titel: Betrieb und Pflege
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: "Bedienungsanleitung, Datenblatt und Schaltplan des Geräts liegen vor."
+        ja_nein: true
+      - text: "Die Garantiebedingungen des Herstellers und der Fachfirma liegen schriftlich vor."
+        ja_nein: true
+        hinweis: "Notieren Sie, was die Garantie abdeckt und was Sie dafür tun müssen, etwa regelmäßige Wartung."
+      - text: "Ein Wartungsplan oder ein Wartungsangebot ist besprochen."
+        ja_nein: true
+      - text: "Ein Ansprechpartner für Störungen mit Telefonnummer ist notiert."
+        ja_nein: true
+      - text: "Angaben zum Kältemittel des Geräts sind erfragt und notiert."
+        ja_nein: true
+        hinweis: "Fragen Sie die Fachfirma, ob für Ihre Anlage Aufzeichnungen zu führen sind, und bewahren Sie diese auf."
+  - titel: Netzbetreiber und Zähler
+    bewertung: false
+    notizen: 2
+    punkte:
+      - text: "Die Wärmepumpe ist beim örtlichen Stromnetzbetreiber angemeldet, und die Bestätigung liegt vor."
+        ja_nein: true
+        hinweis: "Die Anmeldung gehört vor die Inbetriebnahme. Klären Sie, ob die Fachfirma oder Sie selbst sie übernehmen."
+      - text: "Die gewählte Ansteuerungsart und eine mögliche Netzentgelt-Ermäßigung sind besprochen."
+        ja_nein: true
+      - text: "Für den Wärmepumpenstrom ist die Zählerlösung geklärt."
+        auswahl: ["eigener Zähler", "Hauszähler", "unbekannt"]
+        hinweis: "Ein eigener Stromzähler erleichtert die Verbrauchskontrolle."
+      - text: "Ein Wärmemengenzähler ist eingebaut."
+        auswahl: ["ja", "nein", "unbekannt"]
+        hinweis: "Er zeigt, wie viel Wärme die Pumpe abgibt; so lässt sich nach einem Jahr die Jahresarbeitszahl prüfen."
+      - text: "Die Zählerstände von Strom und Wärme zum Übergabetag sind fotografiert."
+        ja_nein: true
+  - titel: Rechnung und Förderung
+    bewertung: false
+    notizen: 3
+    punkte:
+      - text: "Die Schlussrechnung mit Rechnungsnummer, Datum und Anschrift des Objekts liegt vor."
+        ja_nein: true
+        hinweis: "Für eine Förderung zählen Angebote, Auftragsbestätigungen und Teilrechnungen nicht."
+      - text: "Die Bestätigung nach Durchführung für die Förderung ist von der Fachfirma ausgestellt."
+        ja_nein: true
+        hinweis: "Sie enthält eine Kennnummer, die Sie im Förderportal brauchen."
+      - text: "Die Frist zum Hochladen der Nachweise steht in Ihrer Förderzusage und ist im Kalender eingetragen."
+        ja_nein: true
+      - text: "Alle Unterlagen sind als Kopie oder Scan an einem Ort abgelegt."
+        ja_nein: true
+auswertung:
+  - "Fehlt ein Dokument oder bleibt ein Punkt unklar, fordern Sie es schriftlich bei der Fachfirma an und setzen Sie sich eine Frist."
+  - "Bei offenen technischen Fragen oder Zweifeln an der Ausführung holen Sie vor Zahlung der Schlussrechnung einen Sachverständigen hinzu."
+unterschriften: [Auftraggeber, Fachfirma]
+hinweise:
+  - "Diese Checkliste ist eine allgemeine Hilfe. Welche Unterlagen für Ihre Förderung und Ihren Netzbetreiber gelten, steht in deren aktuellen Merkblättern und Ihrer Zusage."
+  - "Arbeiten an Elektro- und Heizungsanlage gehören ausschließlich in die Hand der Fachfirma."
+quellen:
+  - "Umweltbundesamt: Umweltfreundlich heizen dank effizienter Wärmepumpen (Umwelttipps)"
+  - "Verbraucherzentrale: Technik und Ausstattung, Was gehört alles zu einer Wärmepumpen-Anlage?"
+  - "Bundesnetzagentur: Integration von steuerbaren Verbrauchseinrichtungen"
+  - "KfW: Checkliste Nachweiseinreichung 458 für Eigentümer"
+  - "Umweltbundesamt: Fragen zur F-Gas-Verordnung, Abschnitt 3 Aufzeichnungen"
