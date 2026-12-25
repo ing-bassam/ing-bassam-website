@@ -79,7 +79,7 @@
       "screenshot": [
         "https://ing-bassam.de/software/ava-software/leistungsverzeichnis-musterprojekt.png"
       ],
-      "softwareVersion": "0.7.7",
+      "softwareVersion": "0.7.8",
       "downloadUrl": "https://github.com/bib-ingenieurbuero/BIBAVABeta-releases/releases/latest/download/BIBAVABeta-Setup.exe",
       "datePublished": "2026-12-25"
     },
@@ -246,12 +246,12 @@
       <div class="download-box">
         <dl class="eckdaten-liste">
           <div><dt>Programm</dt><dd>BIB AVA (Beta)</dd></div>
-          <div><dt>Version</dt><dd>0.7.7</dd></div>
+          <div><dt>Version</dt><dd>0.7.8</dd></div>
           <div><dt>Stand</dt><dd>25.12.2026</dd></div>
           <div><dt>Dateigröße</dt><dd>95,2 MB</dd></div>
           <div><dt>System</dt><dd>Windows 10 und 11, 64 Bit</dd></div>
           <div><dt>Signatur</dt><dd>Nicht digital signiert. Diese Testversion ist noch nicht digital signiert. Windows zeigt deshalb beim Start des Installers „Der Computer wurde durch Windows geschützt“ bzw. „Unbekannter Herausgeber“. Prüfen Sie vor der Installation die SHA-256-Prüfsumme (siehe unten) und wählen Sie dann „Weitere Informationen“ › „Trotzdem ausführen“.</dd></div>
-          <div class="breit"><dt>SHA-256-Prüfsumme</dt><dd><code class="hash">82b65a0c0d93fe07dcb66128b0f77588d11d4a2af3ec8e0e27ce2e4d3d3a0b6e</code></dd></div>
+          <div class="breit"><dt>SHA-256-Prüfsumme</dt><dd><code class="hash">a45f3846fb1b7120f351567ec5c6658d8988050ac76939f66be3f0c3fa3f0bcf</code></dd></div>
         </dl>
         <div class="download-aktion">
           <a class="btn btn-primary" href="https://github.com/bib-ingenieurbuero/BIBAVABeta-releases/releases/latest/download/BIBAVABeta-Setup.exe" rel="noopener">Installationsdatei laden (BIBAVABeta-Setup.exe)</a>
@@ -267,12 +267,12 @@
         <table>
           <thead><tr><th>Datei</th><th>Größe</th><th>SHA-256-Prüfsumme</th></tr></thead>
           <tbody>
-            <tr><td>BIBAVABeta-Setup.exe</td><td>95,2 MB</td><td><code class="hash">82b65a0c0d93fe07dcb66128b0f77588d11d4a2af3ec8e0e27ce2e4d3d3a0b6e</code></td></tr>
+            <tr><td>BIBAVABeta-Setup.exe</td><td>95,2 MB</td><td><code class="hash">a45f3846fb1b7120f351567ec5c6658d8988050ac76939f66be3f0c3fa3f0bcf</code></td></tr>
             <tr><td>Lizenzen-BIBAVABeta.txt</td><td>221 KB</td><td><code class="hash">b6f8218f8a93445a7e2b72a3158d37cec0a38c0c5bd80811e219abc132b2a416</code></td></tr>
-            <tr><td>herkunft.json</td><td>1 KB</td><td><code class="hash">64372a5740356b877d6e496a11a55e8fc6d59f77b4412804618d7b6854bdd810</code></td></tr>
-            <tr><td>latest.yml</td><td>1 KB</td><td><code class="hash">40b8c44ebdfaafd289ced09364d2a093482d45e84ce836df5ebb9e5f61b24546</code></td></tr>
+            <tr><td>herkunft.json</td><td>1 KB</td><td><code class="hash">35336cdaac2bcd9704f69031e6c9647d1cdb88ca08614462747229fc91e26da4</code></td></tr>
+            <tr><td>latest.yml</td><td>1 KB</td><td><code class="hash">030f585881035d6423edc55185e361fbd334d2e0dc17b8896033715733fed08d</code></td></tr>
             <tr><td>stueckliste.json</td><td>8 KB</td><td><code class="hash">8846c841eb8894c7593af2c83ef8ba8c95246f6ae2ee58e91307275b88f8cbab</code></td></tr>
-            <tr><td>SHA256SUMS.txt</td><td>1 KB</td><td><code class="hash">54d0dc08ca01083e07cd1b0e93e1df6b7aad1cc1b97e76dc8f4c67c184c7b34f</code></td></tr>
+            <tr><td>SHA256SUMS.txt</td><td>1 KB</td><td><code class="hash">cca7c3f42f28c27d1a45b71207a4eca4de9f73f2b8957a217c7fc6088cb242b5</code></td></tr>
           </tbody>
         </table>
       </details>
@@ -309,18 +309,13 @@
         </div>
       </div>
       <p class="hilfe abstand">Die vollständigen Regeln stehen in den <a href="/software/nutzungsbedingungen/">Nutzungsbedingungen</a>, den Umgang mit Daten erklärt der <a href="/software/datenschutz/">Datenschutz zur Beta</a>.</p>
-      <h2 id="aenderungen">Änderungen in Version 0.7.7</h2>
+      <h2 id="aenderungen">Änderungen in Version 0.7.8</h2>
       <ul>
-      <li>Sehr große oder fast leere Anlagen, zum Beispiel weiße Skizzen als BMP, führten dazu, dass beim nächsten Speichern alle Anlagen aus der Projektdatei verschwanden. Das ist behoben. Fehlen in einem Projekt schon Anlagen, öffnen Sie eine ältere Fassung aus dem Ordner „Zwischenstände“ neben der Projektdatei.</li>
-      <li>Ist eine einzelne Anlage in der Projektdatei beschädigt, bleiben die übrigen erhalten. Das Programm erkennt den Schaden beim Speichern und nennt die Anlage. Die bisherige Fassung bleibt im Ordner „Zwischenstände“ liegen und wird nicht automatisch gelöscht.</li>
-      <li>Hat ein anderes Programm die Projektdatei geändert und Sie wählen „Trotzdem speichern“, bleibt die fremde Fassung jetzt immer im Ordner „Zwischenstände“ liegen, auch wenn nur eine Anlage ersetzt wurde. Das Programm löscht sie nicht mehr automatisch.</li>
-      <li>Speichern ohne Änderung und abgebrochene Versuche verdrängen keine älteren automatischen Sicherungen mehr.</li>
-      <li>Wählen Sie nach einem Absturz „Später entscheiden“, bleibt die automatische Sicherung liegen, bis Sie sie wiederherstellen oder verwerfen. Bisher konnte sie beim Weiterarbeiten verloren gehen. Die wiederhergestellte Arbeit gilt nicht mehr als ältere Fassung des Projekts.</li>
-      <li>Im Lesemodus bleibt eine automatische Sicherung liegen. Das Programm bietet sie an, sobald Sie den Nutzungsbedingungen zugestimmt haben.</li>
-      <li>Ist die Projektdatei beim Speichern kurz gesperrt, zum Beispiel durch einen Virenscanner oder ein Cloud-Laufwerk, gehen keine Anlagen mehr verloren. Das Programm wartet oder speichert nicht und nennt den Grund.</li>
-      <li>Zwischenstände, in denen Sie mit einer älteren Fassung weitergearbeitet haben, löscht das Programm beim Aufräumen nicht mehr.</li>
-      <li>Lassen sich die Firmendaten nicht lesen, sagen das jetzt auch die Druckdialoge.</li>
-      <li>Nehmen Sie die Zustimmung zum Zählen der Projekte zurück, entfernt das Programm die Marke sofort auch aus automatischen Sicherungen, die noch auf eine Entscheidung warten.</li>
+      <li>War nur das Inhaltsverzeichnis der Projektdatei beschädigt, konnten beim Speichern Anlagen verloren gehen, obwohl sie noch lesbar waren. In vielen Fällen liest das Programm sie jetzt trotzdem. Gelingt das nicht, nennt es die Anlage und hebt die bisherige Fassung auf.</li>
+      <li>Passen Prüfsumme und Inhalt einer Anlage nicht zusammen, nennt das Programm sie beim Speichern. Die bisherige Fassung bleibt im Ordner „Zwischenstände“ liegen und wird nicht automatisch gelöscht. Bitte sehen Sie sich die genannten Anlagen an.</li>
+      <li>Haben Sie eine beschädigte Anlage vor dem Speichern angesehen oder gedruckt, wurde sie bisher ohne Hinweis falsch gespeichert. Jetzt weist das Programm schon beim Ansehen auf den Schaden hin, und beim Speichern bleibt die bisherige Fassung erhalten.</li>
+      <li>Beim Wiederherstellen nach einem Absturz wird eine beschädigte Anlage gemeldet. Die bisherige Sicherung bleibt dann liegen, und das Programm nennt den Speicherort.</li>
+      <li>Hat ein anderes Programm die Projektdatei neu gepackt und dabei die Namen der Anlagen anders geschrieben (auch bei Umlauten), meldet das Programm das jetzt, statt die Anlagen ohne diesen Hinweis wegzulassen.</li>
       </ul>
       <h2 id="einschraenkungen">Bekannte Einschränkungen</h2>
       <ul>
