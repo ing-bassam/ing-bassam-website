@@ -23,10 +23,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 WURZEL = Path(__file__).resolve().parent.parent
 SCHRIFT = WURZEL / "tools" / "schriften" / "FiraSans-300.ttf"
-INK, WEISS, AKZENT = (10, 18, 29), (255, 255, 255), (242, 107, 42)
+INK, WEISS, AKZENT = (10, 18, 29), (255, 255, 255), (143, 184, 222)  # Akzent = --accent-bright #8fb8de
 
-# Dasselbe Zeichen wie bisher im Seitencode (dunkles Quadrat, „BIB“, orangefarbene Linie)
-SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a121d"/><path d="M16 46h32" stroke="#f26b2a" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="'Fira Sans',Arial,sans-serif" font-size="22" font-weight="300" fill="#ffffff">BIB</text></svg>
+# Dasselbe Zeichen wie bisher im Seitencode (dunkles Quadrat, „BIB“, Linie in --accent-bright #8fb8de;
+# bis 20.12.2026 Orange #f26b2a. #2b5a86 hätte auf der dunklen Kachel nur 2,6:1 Kontrast)
+SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a121d"/><path d="M16 46h32" stroke="#8fb8de" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="'Fira Sans',Arial,sans-serif" font-size="22" font-weight="300" fill="#ffffff">BIB</text></svg>
 """
 
 

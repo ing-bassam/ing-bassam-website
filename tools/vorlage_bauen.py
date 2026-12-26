@@ -100,8 +100,8 @@ INK = (0x0a, 0x12, 0x1d)
 INK_TEXT = (0x0f, 0x1a, 0x28)
 TEXT_2 = (0x47, 0x52, 0x62)
 LINIE = (0xc9, 0xc5, 0xbb)
-AKZENT = (0xf2, 0x6b, 0x2a)
-AKZENT_DUNKEL = (0xc2, 0x41, 0x0c)
+AKZENT = (0x8f, 0xb8, 0xde)          # --accent-bright: Linie des Logos auf der dunklen Kachel
+AKZENT_DUNKEL = (0x2b, 0x5a, 0x86)   # --accent: Linien und Überschriften auf hellem Grund
 
 TYPEN = {"Checkliste", "Protokoll", "Musterschreiben", "Tabelle"}
 FORMATE = {"pdf", "pdf-ausfuellbar", "docx", "xlsx"}
@@ -242,7 +242,7 @@ EIGENES_LOGO = WURZEL / "assets" / "logo.png"
 
 def logo_png(ziel: Path, hoehe: int = 240) -> Path:
     """Wort-Bild-Marke wie im Kopf der Website: dunkles Quadrat mit „BIB“
-    und orangefarbener Linie, daneben der Name des Büros.
+    und blauer Linie (#8fb8de), daneben der Name des Büros.
 
     Liegt unter assets/logo.png ein eigenes Logo (Querformat, transparenter
     Hintergrund), wird es statt der gezeichneten Marke verwendet.
